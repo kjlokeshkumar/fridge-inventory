@@ -51,7 +51,7 @@ export default function Navigation() {
     };
 
     const handleFocusIn = (e: FocusEvent) => {
-      if (isTextInput(e.target as Element)) {
+      if (window.innerWidth <= 768 && isTextInput(e.target as Element)) {
         document.body.classList.add('keyboard-open');
       }
     };

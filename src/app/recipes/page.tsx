@@ -1185,6 +1185,10 @@ export default function RecipesPage() {
   };
 
   const openCatalogRecipeModal = (recipe: Recipe, e?: React.MouseEvent) => {
+    (document.activeElement as HTMLElement)?.blur();
+    if (typeof document !== 'undefined') {
+      document.body.classList.remove('keyboard-open');
+    }
     if (e) triggerSparklesAtElement(e.currentTarget as HTMLElement, 'open');
     else triggerSparkles(window.innerWidth / 2, window.innerHeight / 3, 'open');
     setModalScrolled(false);
@@ -3067,31 +3071,35 @@ ${groceryList}
         <>
           {/* 1. SEARCH & CATEGORY FILTER HERO PANEL (Front and Center) */}
           <section className="catalog-search-hero-panel glass-pane mb-20">
-            <div className="search-hero-header">
-              <div className="search-hero-title-group">
-                <h3 className="search-hero-title">
-                  🔍 {language === 'Tamil' ? 'சௌராஷ்டிர சமையல் தேடல்' : 'Search Sourashtra Recipes'}
-                </h3>
-                <p className="search-hero-subtitle">
-                  {language === 'Tamil'
-                    ? 'உணவுப் பெயர், பொருட்கள் அல்லது வகையின் அடிப்படையில் தேடலாம்'
-                    : 'Search 329 authentic recipes by dish name, ingredient, or Tamil title'}
-                </p>
+            {!searchQuery.trim() && (
+              <div className="search-hero-header">
+                <div className="search-hero-title-group">
+                  <h3 className="search-hero-title">
+                    🔍 {language === 'Tamil' ? 'சௌராஷ்டிர சமையல் தேடல்' : 'Search Sourashtra Recipes'}
+                  </h3>
+                  <p className="search-hero-subtitle">
+                    {language === 'Tamil'
+                      ? 'உணவுப் பெயர், பொருட்கள் அல்லது வகையின் அடிப்படையில் தேடலாம்'
+                      : 'Search 329 authentic recipes by dish name, ingredient, or Tamil title'}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="btn-secondary btn-sm bhurko-quick-trigger"
+                  onClick={() => setShowBhurkoModal(true)}
+                >
+                  🥣 {t.bhurkoSpiceGuide || 'Bhurko Spice Guide'}
+                </button>
               </div>
-              <button
-                type="button"
-                className="btn-secondary btn-sm bhurko-quick-trigger"
-                onClick={() => setShowBhurkoModal(true)}
-              >
-                🥣 {t.bhurkoSpiceGuide || 'Bhurko Spice Guide'}
-              </button>
-            </div>
+            )}
 
             {/* Dedicated Search Input */}
             <div className="recipe-search-box-wrap">
               <span className="recipe-search-icon" aria-hidden="true">🔍</span>
               <input
-                type="text"
+                type="search"
+                inputMode="search"
+                enterKeyHint="search"
                 className="recipe-search-input"
                 placeholder={
                   language === 'Tamil'
@@ -3099,7 +3107,11 @@ ${groceryList}
                     : 'Search recipes (e.g. Dosa, Budith, Ounty, Pilchar, Biryani, Sambar, தக்காளி)...'
                 }
                 value={searchQuery}
-                onFocus={() => document.body.classList.add('keyboard-open')}
+                onFocus={() => {
+                  if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+                    document.body.classList.add('keyboard-open');
+                  }
+                }}
                 onBlur={() => {
                   setTimeout(() => {
                     const active = document.activeElement;
@@ -3107,6 +3119,11 @@ ${groceryList}
                       document.body.classList.remove('keyboard-open');
                     }
                   }, 120);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    (e.target as HTMLInputElement).blur();
+                  }
                 }}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
@@ -3162,26 +3179,28 @@ ${groceryList}
               </div>
             </div>
 
-            {/* Sleek Horizontal Scrollable Category Filter Strip */}
-            <div className="category-scroll-strip" role="tablist" aria-label="Recipe categories">
-              {categoryList.map(([cat, count]) => (
-                <button
-                  key={cat}
-                  type="button"
-                  className={`category-chip ${selectedCategory === cat ? 'active' : ''}`}
-                  onClick={() => {
-                    setSelectedCategory(cat);
-                    setVisibleCount(60);
-                  }}
-                >
-                  {formatCategory(cat, language)} ({count})
-                </button>
-              ))}
-            </div>
+            {/* Sleek Horizontal Scrollable Category Filter Strip (shown when not actively searching) */}
+            {!searchQuery.trim() && (
+              <div className="category-scroll-strip" role="tablist" aria-label="Recipe categories">
+                {categoryList.map(([cat, count]) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    className={`category-chip ${selectedCategory === cat ? 'active' : ''}`}
+                    onClick={() => {
+                      setSelectedCategory(cat);
+                      setVisibleCount(60);
+                    }}
+                  >
+                    {formatCategory(cat, language)} ({count})
+                  </button>
+                ))}
+              </div>
+            )}
           </section>
 
-          {/* 2. COLLAPSIBLE FRIDGE INGREDIENTS FILTER ACCORDION */}
-          {isAuthenticated && (
+          {/* 2. COLLAPSIBLE FRIDGE INGREDIENTS FILTER ACCORDION (shown when not actively searching) */}
+          {isAuthenticated && !searchQuery.trim() && (
             <section className="fridge-accordion-panel glass-pane mb-20">
               <button
                 type="button"

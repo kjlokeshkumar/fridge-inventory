@@ -3182,6 +3182,44 @@
     padding: 12px 42px 12px 42px !important;
     scroll-margin-top: calc(75px + env(safe-area-inset-top, 24px)) !important;
   }
+
+  /* When software keyboard is active on mobile, collapse non-search UI to bring results directly under search input */
+  body.keyboard-open .dashboard-header,
+  body.keyboard-open .recipe-view-tabs {
+    display: none !important;
+  }
+
+  body.keyboard-open .catalog-search-hero-panel {
+    padding: 10px 12px 8px !important;
+    gap: 8px !important;
+    margin-bottom: 8px !important;
+    border-radius: 10px !important;
+    scroll-margin-top: calc(56px + env(safe-area-inset-top, 16px)) !important;
+  }
+
+  body.keyboard-open .search-hero-header {
+    display: none !important;
+  }
+
+  body.keyboard-open .category-scroll-strip {
+    display: none !important;
+  }
+
+  body.keyboard-open .fridge-accordion-panel {
+    display: none !important;
+  }
+
+  body.keyboard-open .recipe-search-input {
+    min-height: 44px !important;
+    padding: 10px 38px !important;
+    font-size: 0.95rem !important;
+    scroll-margin-top: calc(56px + env(safe-area-inset-top, 16px)) !important;
+  }
+
+  body.keyboard-open .recipes-grid {
+    margin-top: 8px !important;
+    gap: 12px !important;
+  }
 }
 
 /* Floating Circular Close Button on Recipe Modal Image Hero */
