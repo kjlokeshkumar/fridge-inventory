@@ -611,3 +611,356 @@
   border: 2px solid var(--control-border, #8fa5a7);
   border-radius: 4px;
 }
+
+/* Pantry Staples Suggestions & Inline Editing Styles */
+.pantry-suggestions-box {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(254, 249, 235, 0.95), rgba(255, 255, 255, 0.98));
+  border: 1.5px solid rgba(217, 119, 6, 0.22);
+  box-shadow: 0 3px 12px rgba(217, 119, 6, 0.06);
+}
+
+.pantry-suggestions-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pantry-suggestions-title-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.pantry-suggestions-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.pantry-suggestions-title {
+  margin: 0 0 3px 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #92400e;
+}
+
+.pantry-suggestions-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #78350f;
+  opacity: 0.88;
+  line-height: 1.4;
+}
+
+.pantry-suggestions-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.pantry-suggestion-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(217, 119, 6, 0.28);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  transition: all 0.15s ease;
+}
+
+.pantry-suggestion-chip.chip-added {
+  border-color: rgba(45, 110, 119, 0.35);
+  background: rgba(45, 110, 119, 0.05);
+}
+
+.chip-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.chip-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-main);
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip-bulk-qty {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 10px;
+  background: rgba(217, 119, 6, 0.12);
+  color: #b45309;
+}
+
+.chip-add-btn {
+  padding: 3px 9px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  border-radius: 14px;
+  border: 1px solid #d97706;
+  background: #fffbeb;
+  color: #b45309;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.chip-add-btn:hover {
+  background: #d97706;
+  color: #ffffff;
+}
+
+.chip-add-btn.btn-added {
+  background: #2d6e77;
+  color: #ffffff;
+  border-color: #2d6e77;
+}
+
+/* Pantry Checklist Item Add Button */
+.pantry-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.pantry-add-shopping-btn {
+  padding: 4px 10px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid rgba(45, 110, 119, 0.35);
+  background: #ffffff;
+  color: #2d6e77;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pantry-add-shopping-btn:hover {
+  background: rgba(45, 110, 119, 0.1);
+}
+
+.pantry-add-shopping-btn.is-added {
+  background: #2d6e77;
+  color: #ffffff;
+}
+
+/* Shopping List Item Badges and Layout */
+.plan-shopping-name-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.pantry-staple-tag {
+  align-self: flex-start;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(217, 119, 6, 0.12);
+  color: #b45309;
+  border: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.custom-item-tag {
+  align-self: flex-start;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(37, 99, 235, 0.1);
+  color: #1d4ed8;
+  border: 1px solid rgba(37, 99, 235, 0.25);
+}
+
+.plan-shopping-right-col {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.qty-display-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.plan-shopping-days.editable-qty {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.plan-shopping-days.editable-qty:hover {
+  background: rgba(45, 110, 119, 0.16);
+  border-color: rgba(45, 110, 119, 0.38);
+}
+
+.qty-edit-icon {
+  font-size: 0.72rem;
+  opacity: 0.65;
+}
+
+.btn-remove-shopping-item {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(185, 28, 28, 0.25);
+  background: rgba(254, 242, 242, 0.8);
+  color: #b91c1c;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-remove-shopping-item:hover {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+
+/* Inline Quantity Editing */
+.inline-edit-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: #ffffff;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1.5px solid var(--primary-teal);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.inline-edit-input {
+  width: 130px;
+  padding: 4px 8px;
+  font-size: 0.82rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.inline-edit-input:focus {
+  border-color: var(--primary-teal);
+}
+
+.inline-edit-presets {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.preset-btn {
+  padding: 2px 5px;
+  font-size: 0.68rem;
+  border-radius: 4px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  color: #374151;
+  cursor: pointer;
+}
+
+.preset-btn:hover {
+  background: #e5e7eb;
+}
+
+.inline-edit-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.btn-save-edit {
+  padding: 3px 8px;
+  font-size: 0.82rem;
+  font-weight: bold;
+  border-radius: 4px;
+  background: #15803d;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-cancel-edit {
+  padding: 3px 8px;
+  font-size: 0.82rem;
+  font-weight: bold;
+  border-radius: 4px;
+  background: #6b7280;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+}
+
+/* Add Custom Item Bar */
+.add-custom-item-bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px dashed rgba(45, 110, 119, 0.35);
+}
+
+.custom-item-name-input {
+  flex: 2 1 180px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  outline: none;
+}
+
+.custom-item-name-input:focus {
+  border-color: var(--primary-teal);
+}
+
+.custom-item-qty-input {
+  flex: 1 1 110px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  outline: none;
+}
+
+.custom-item-qty-input:focus {
+  border-color: var(--primary-teal);
+}
+
+.custom-add-btn {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}

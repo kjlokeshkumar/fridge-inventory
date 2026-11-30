@@ -112,3 +112,18 @@ test('formats a clear seven-day share list without fake checkboxes or day clutte
   );
   assert.equal(formatWeeklyShoppingShareText('List', [], 'unknown'), '');
 });
+
+test('suggests authentic Indian kitchen bulk packaging quantities for pantry items', async () => {
+  const { getDefaultPantryBulkQuantity } = await import('../src/lib/weekly-shopping.ts');
+
+  assert.equal(getDefaultPantryBulkQuantity('Toor Dal'), '500g');
+  assert.equal(getDefaultPantryBulkQuantity('Idli / Parboiled Rice'), '1 kg');
+  assert.equal(getDefaultPantryBulkQuantity('Gingelly / Sesame Oil'), '1 L');
+  assert.equal(getDefaultPantryBulkQuantity('Ghee'), '500 ml');
+  assert.equal(getDefaultPantryBulkQuantity('Mustard Seeds'), '100g');
+  assert.equal(getDefaultPantryBulkQuantity('Cumin Seeds'), '100g');
+  assert.equal(getDefaultPantryBulkQuantity('Sambar Powder / Bhurko'), '200g');
+  assert.equal(getDefaultPantryBulkQuantity('Turmeric Powder'), '200g');
+  assert.equal(getDefaultPantryBulkQuantity('Salt'), '1 kg');
+  assert.equal(getDefaultPantryBulkQuantity('Jaggery (Gullu)'), '500g');
+});

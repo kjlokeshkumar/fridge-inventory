@@ -4,7 +4,8 @@ import { doesInventorySatisfyRecipeIngredient } from '@/lib/weekly-shopping';
 import {
   MADURAI_SOURASHTRA_BHURKOS,
   MADURAI_SOURASHTRA_RECIPES,
-  PANTRY_ADDITIVES_CATALOG
+  PANTRY_ADDITIVES_CATALOG,
+  deduplicateSourashtraRecipes
 } from '@/lib/sourashtra-recipes';
 
 interface IngredientCalorieItem {
@@ -20,6 +21,11 @@ interface FormulatedRecipe {
   sourceAttribution: string;
   youtubeUrl?: string;
   webUrl?: string;
+  additionalVideos?: {
+    source: string;
+    youtubeUrl: string;
+    webUrl?: string;
+  }[];
   fridgeIngredientsUsed: string[];
   pantryAdditives: string[];
   bhurkoNote: string;
@@ -138,8 +144,12 @@ function formulateSourashtraRecipesFromFridge(
     .map((s) => s.trim().toLowerCase())
     .filter(Boolean);
 
+  // Deduplicate recipes canonically so each authentic Sourashtra dish appears once,
+  // consolidating duplicate kitchen video tutorials into additionalVideos!
+  const canonicalCatalog = deduplicateSourashtraRecipes(MADURAI_SOURASHTRA_RECIPES);
+
   // Filter recipes by dietary preference and allergies
-  const eligible = MADURAI_SOURASHTRA_RECIPES.filter((r) => {
+  const eligible = canonicalCatalog.filter((r) => {
     if (userDiet === 'Vegetarian' || userDiet === 'Vegan' || userDiet === 'Jain') {
       if (r.dietaryType !== 'Vegetarian') return false;
     } else if (userDiet === 'Eggitarian') {
@@ -244,6 +254,7 @@ function formulateSourashtraRecipesFromFridge(
       sourceAttribution: recipe.sourceAttribution,
       youtubeUrl: recipe.youtubeUrl,
       webUrl: recipe.webUrl,
+      additionalVideos: recipe.additionalVideos || [],
       fridgeIngredientsUsed: usedFridge,
       pantryAdditives: cleanAdditives,
       bhurkoNote: recipe.bhurkoUsed
@@ -347,7 +358,7 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json({
       recipes: formulatedRecipes,
-      totalCatalogCount: MADURAI_SOURASHTRA_RECIPES.length,
+      totalCatalogCount: formulatedRecipes.length,
       isUsingSampleBasket,
       fridgeItemsUsed: fridgeItemNames,
       bhurkoGuide: MADURAI_SOURASHTRA_BHURKOS,
@@ -362,7 +373,7 @@ export async function GET(req: NextRequest) {
     );
     return NextResponse.json({
       recipes: fallback,
-      totalCatalogCount: MADURAI_SOURASHTRA_RECIPES.length,
+      totalCatalogCount: fallback.length,
       isUsingSampleBasket: true,
       fridgeItemsUsed: ['Tomato (Takkali)', 'Brinjal (Vangi)', 'Potato (Batata)', 'Onion (Kando)'],
       bhurkoGuide: MADURAI_SOURASHTRA_BHURKOS

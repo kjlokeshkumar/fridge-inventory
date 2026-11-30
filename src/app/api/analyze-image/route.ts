@@ -93,11 +93,30 @@ export async function POST(req: NextRequest) {
        - Boiled eggs -> Suggest "Boiled Eggs (Anda)" (category: "Meat")
        Provide these candidates under "suggestions" so the user can easily tap to add them with 1 click!
 
+    6. STRICT RULE ON GREEN LEAFY HERBS / NEVER MAKE UNSUPPORTED WESTERN ASSUMPTIONS:
+       This is a South Indian / Sourashtra household kitchen.
+       - Bunches of green leafy herbs with thin stems or stalks are almost ALWAYS Fresh Coriander Leaves (Kothmir / கொத்தமல்லி), Fresh Curry Leaves (Kariveppilai), Fresh Mint Leaves (Pudina / புதினா), Fenugreek Leaves (Methi), or Spinach / Green Amaranth (Keerai / Bhajji).
+       - NEVER assume or classify loose leafy bunches as Western salad greens like "Lettuce" or "Iceberg Lettuce" unless it is undeniably a whole spherical head of iceberg or romaine lettuce.
+       - If there is ANY visual uncertainty between green herbs (e.g. looks like coriander, mint, or methi), DO NOT MAKE A LOOSE BLIND GUESS:
+         - Set "needsReview": true
+         - Set "confidence": "medium" (or "low")
+         - Set "alternatives": ["Fresh Coriander Leaves (Kothmir)", "Fresh Mint Leaves (Pudina)", "Fresh Curry Leaves", "Fenugreek Leaves (Methi)", "Spinach / Greens (Keerai)", "Lettuce"]
+         - Default "name" to the most likely South Indian culinary herb: "Fresh Coriander Leaves (Kothmir)" and "sourashtraName": "Kothmir".
+
     Respond STRICTLY with a valid JSON object. Do not include markdown formatting like \`\`\`json. Just the JSON object:
     {
       "rejected": false,
       "items": [
-        { "name": "Tomato", "sourashtraName": "Takkali", "quantity": 3, "category": "Produce", "expirationDate": "2026-11-12" }
+        { 
+          "name": "Fresh Coriander Leaves (Kothmir)", 
+          "sourashtraName": "Kothmir", 
+          "quantity": 1, 
+          "category": "Produce", 
+          "confidence": "medium",
+          "needsReview": true,
+          "alternatives": ["Fresh Coriander Leaves (Kothmir)", "Fresh Mint Leaves (Pudina)", "Fresh Curry Leaves", "Fenugreek Leaves (Methi)", "Spinach / Greens (Keerai)", "Lettuce"],
+          "expirationDate": "2026-11-12" 
+        }
       ],
       "suggestions": [
         { "name": "Idli / Dosa Batter", "sourashtraName": "Maavu", "quantity": 1, "category": "Pantry", "hint": "White batter in vessel" }
@@ -201,7 +220,14 @@ export async function POST(req: NextRequest) {
         RETURNING *
       `;
       insertedCount++;
-      if (inserted) insertedItems.push(inserted);
+      if (inserted) {
+        insertedItems.push({
+          ...inserted,
+          needsReview: Boolean(item.needsReview),
+          confidence: item.confidence || 'high',
+          alternatives: Array.isArray(item.alternatives) ? item.alternatives : []
+        });
+      }
     }
 
     return NextResponse.json({ 

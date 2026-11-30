@@ -210,6 +210,11 @@ interface BhurkoGuideItem {
   preparation: string;
   youtubeUrl?: string;
   webUrl?: string;
+  additionalVideos?: {
+    source: string;
+    youtubeUrl: string;
+    webUrl?: string;
+  }[];
 }
 
 interface Recipe {
@@ -219,6 +224,11 @@ interface Recipe {
   sourceAttribution?: string;
   youtubeUrl?: string;
   webUrl?: string;
+  additionalVideos?: {
+    source: string;
+    youtubeUrl: string;
+    webUrl?: string;
+  }[];
   fridgeIngredientsUsed?: string[];
   pantryAdditives?: string[];
   bhurkoNote?: string;
@@ -957,6 +967,7 @@ export default function RecipesPage() {
   const [visibleCount, setVisibleCount] = useState(60);
   const [isUsingSampleBasket, setIsUsingSampleBasket] = useState(false);
   const [showBhurkoModal, setShowBhurkoModal] = useState(false);
+  const [showFridgeFilter, setShowFridgeFilter] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [authChecked, setAuthChecked] = useState(false);
   const [activeRecipesTab, setActiveRecipesTab] = useState<'planner' | 'shopping' | 'recipes'>('planner');
@@ -1226,7 +1237,7 @@ export default function RecipesPage() {
         e.preventDefault();
         setActiveRecipesTab('recipes');
         setTimeout(() => {
-          const searchInput = document.querySelector<HTMLInputElement>('input.search-input, input[type="search"]');
+          const searchInput = document.querySelector<HTMLInputElement>('input.recipe-search-input, input.search-input, input[type="search"]');
           if (searchInput) {
             searchInput.focus();
             searchInput.select();
@@ -1818,26 +1829,200 @@ ${groceryList}
     }
   };
 
+  // Canonical culinary synonym mapping for rich, resilient Sourashtra search
+  const SOURASHTRA_SEARCH_SYNONYMS: Record<string, string[]> = useMemo(() => ({
+    // Tiffin & Breakfast
+    dosa: ['diido', 'dosa', 'dosai', 'thosai', 'தோசை', 'phalar', 'appam'],
+    dosai: ['diido', 'dosa', 'dosai', 'thosai', 'தோசை', 'phalar'],
+    diido: ['dosa', 'dosai', 'diido', 'தோசை', 'phalar'],
+    தோசை: ['dosa', 'dosai', 'diido', 'தோசை'],
+    idli: ['phalar', 'idli', 'idly', 'இட்லி', 'batter'],
+    idly: ['phalar', 'idli', 'idly', 'இட்லி'],
+    phalar: ['idli', 'phalar', 'இட்லி', 'dosa'],
+    இட்லி: ['idli', 'phalar', 'idly', 'இட்லி'],
+    appam: ['appam', 'loni', 'அப்பம்'],
+    அப்பம்: ['appam', 'loni', 'அப்பம்'],
+    poori: ['poori', 'puri', 'பூரி', 'lovule'],
+    puri: ['poori', 'puri', 'பூரி', 'lovule'],
+    பூரி: ['poori', 'puri', 'பூரி'],
+    vadai: ['vadai', 'vada', 'bhairi', 'வடை', 'பைரி', 'pakoda', 'bonda'],
+    vada: ['vadai', 'vada', 'bhairi', 'வடை', 'பைரி'],
+    bhairi: ['bhairi', 'bhaeri', 'vadai', 'vada', 'பைரி'],
+    வடை: ['vadai', 'vada', 'bhairi', 'வடை', 'பைரி'],
+    upma: ['upma', 'uppuma', 'kichadi', 'உப்மா', 'கிச்சடி', 'semiya'],
+    கிச்சடி: ['kichadi', 'upma', 'கிச்சடி'],
+
+    // Gravies, Curries & Stews
+    ounty: ['ounty', 'avundi', 'avunti', 'ownty', 'அவுண்டி', 'அவ்வுண்டி', 'gravy', 'curry'],
+    avundi: ['ounty', 'avundi', 'அவுண்டி'],
+    அவுண்டி: ['ounty', 'avundi', 'அவுண்டி', 'அவ்வுண்டி'],
+    kolkar: ['kolkar', 'kolkhaar', 'கொல்கார்', 'kulambu', 'kozhambu', 'kuzhambu', 'குழம்பு'],
+    kulambu: ['kolkar', 'kulambu', 'kozhambu', 'kuzhambu', 'குழம்பு', 'curry'],
+    kozhambu: ['kolkar', 'kulambu', 'kozhambu', 'kuzhambu', 'குழம்பு'],
+    kuzhambu: ['kolkar', 'kulambu', 'kozhambu', 'kuzhambu', 'குழம்பு'],
+    குழம்பு: ['kolkar', 'kulambu', 'kozhambu', 'kuzhambu', 'குழம்பு', 'ounty'],
+    curry: ['curry', 'gravy', 'kolkar', 'ounty', 'ambat', 'pitla', 'குழம்பு'],
+    gravy: ['gravy', 'curry', 'kolkar', 'ounty', 'ambat', 'pitla'],
+    sambar: ['sambar', 'sambhar', 'sambaar', 'சாம்பார்', 'bela'],
+    sambhar: ['sambar', 'sambhar', 'சாம்பார்'],
+    சாம்பார்: ['sambar', 'sambhar', 'சாம்பார்'],
+    ambat: ['ambat', 'ambath', 'அம்பட்', 'curry', 'stew'],
+    அம்பட்: ['ambat', 'அம்பட்'],
+    pitla: ['pitla', 'pithla', 'பிட்லா'],
+    பிட்லா: ['pitla', 'பிட்லா'],
+
+    // Chutneys & Mashes
+    chutney: ['chutney', 'chutni', 'budith', 'losto', 'thuvaiyal', 'thovaiyal', 'thokku', 'சட்னி', 'துவையல்'],
+    chutni: ['chutney', 'chutni', 'budith', 'losto', 'சட்னி'],
+    சட்னி: ['chutney', 'chutni', 'budith', 'losto', 'சட்னி'],
+    budith: ['budith', 'budeeth', 'புடித்', 'chutney', 'masiyal', 'smash', 'thokku', 'brinjal', 'vangi'],
+    புடித்: ['budith', 'புடித்', 'chutney'],
+    losto: ['losto', 'losuto', 'லொஸ்தோ', 'லோஸ்டோ', 'chutney', 'thuvaiyal'],
+    polte: ['polte', 'பொல்தே', 'masiyal', 'keerai', 'greens'],
+
+    // Rasam & Broths
+    rasam: ['rasam', 'pilchar', 'charu', 'chaaru', 'ரசம்', 'சாரூ', 'பில்கார்'],
+    pilchar: ['pilchar', 'pulchar', 'rasam', 'charu', 'பில்கார்', 'ரசம்'],
+    charu: ['charu', 'chaaru', 'rasam', 'pilchar', 'சாரூ', 'ரசம்'],
+    ரசம்: ['rasam', 'pilchar', 'charu', 'ரசம்', 'சாரூ'],
+
+    // Rice Varieties
+    rice: ['rice', 'bhaath', 'sadam', 'saadu', 'சோறு', 'சாதம்', 'பாத்', 'pongal'],
+    bhaath: ['bhaath', 'bath', 'baath', 'rice', 'பாத்', 'சாதம்'],
+    pongal: ['pongal', 'mudha', 'பொங்கல்', 'ven pongal'],
+    பொங்கல்: ['pongal', 'mudha', 'பொங்கல்'],
+    biryani: ['biryani', 'briyani', 'pulao', 'pulav', 'kuska', 'பிரியாணி'],
+    பிரியாணி: ['biryani', 'briyani', 'பிரியாணி'],
+
+    // Produce & Ingredients
+    tomato: ['tomato', 'thakkali', 'takkali', 'தக்காளி'],
+    thakkali: ['tomato', 'thakkali', 'takkali', 'தக்காளி'],
+    தக்காளி: ['tomato', 'thakkali', 'தக்காளி'],
+    onion: ['onion', 'kando', 'kandha', 'shallots', 'vengayam', 'வெங்காயம்', 'கந்தா'],
+    kando: ['onion', 'kando', 'kandha', 'வெங்காயம்'],
+    vengayam: ['onion', 'vengayam', 'வெங்காயம்'],
+    வெங்காயம்: ['onion', 'vengayam', 'வெங்காயம்'],
+    potato: ['potato', 'batata', 'urulaikilangu', 'urulai', 'aloo', 'உருளைக்கிழங்கு', 'படாடா'],
+    batata: ['potato', 'batata', 'உருளைக்கிழங்கு'],
+    urulai: ['potato', 'urulaikilangu', 'urulai', 'உருளைக்கிழங்கு'],
+    உருளைக்கிழங்கு: ['potato', 'batata', 'உருளைக்கிழங்கு'],
+    brinjal: ['brinjal', 'vangi', 'eggplant', 'kathirikai', 'baingan', 'கத்திரிக்காய்', 'வாங்கி', 'budith'],
+    vangi: ['brinjal', 'vangi', 'eggplant', 'kathirikai', 'வாங்கி', 'கத்திரிக்காய்', 'budith'],
+    eggplant: ['brinjal', 'vangi', 'eggplant', 'கத்திரிக்காய்', 'வாங்கி'],
+    kathirikai: ['brinjal', 'vangi', 'kathirikai', 'கத்திரிக்காய்', 'வாங்கி'],
+    கத்திரிக்காய்: ['brinjal', 'vangi', 'kathirikai', 'கத்திரிக்காய்'],
+    வாங்கி: ['brinjal', 'vangi', 'வாங்கி', 'கத்திரிக்காய்'],
+    garlic: ['garlic', 'losan', 'lasan', 'poondu', 'பூண்டு', 'லோசன்'],
+    losan: ['garlic', 'losan', 'lasan', 'பூண்டு'],
+    poondu: ['garlic', 'poondu', 'பூண்டு'],
+    பூண்டு: ['garlic', 'poondu', 'பூண்டு', 'losan'],
+    ginger: ['ginger', 'alla', 'allam', 'inji', 'இஞ்சி', 'அல்லா'],
+    alla: ['ginger', 'alla', 'inji', 'இஞ்சி'],
+    inji: ['ginger', 'inji', 'இஞ்சி'],
+    இஞ்சி: ['ginger', 'inji', 'இஞ்சி'],
+    drumstick: ['drumstick', 'sengu', 'murungakkai', 'முருங்கைக்காய்', 'செங்கு'],
+    sengu: ['drumstick', 'sengu', 'murungakkai', 'செங்கு'],
+    curd: ['curd', 'dheim', 'dhi', 'yogurt', 'buttermilk', 'taak', 'more', 'மோர்', 'தயிர்'],
+    dheim: ['curd', 'dheim', 'buttermilk', 'மோர்', 'தயிர்'],
+    மோர்: ['curd', 'dheim', 'buttermilk', 'மோர்', 'தயிர்'],
+    தயிர்: ['curd', 'dheim', 'தயிர்'],
+    coconut: ['coconut', 'nalar', 'thengai', 'தேங்காய்', 'நளர்'],
+    nalar: ['coconut', 'nalar', 'thengai', 'நளர்'],
+    தேங்காய்: ['coconut', 'thengai', 'தேங்காய்'],
+    mint: ['mint', 'pudina', 'புதினா'],
+    pudina: ['mint', 'pudina', 'புதினா'],
+    புதினா: ['mint', 'pudina', 'புதினா'],
+    coriander: ['coriander', 'kothmir', 'kothamalli', 'கொத்தமல்லி'],
+    greens: ['greens', 'keerai', 'bhajji', 'polte', 'கீரை'],
+    keerai: ['greens', 'keerai', 'bhajji', 'polte', 'கீரை'],
+    கீரை: ['greens', 'keerai', 'கீரை'],
+    tamarind: ['tamarind', 'amli', 'puli', 'புளி'],
+    puli: ['tamarind', 'puli', 'புளி'],
+    புளி: ['tamarind', 'puli', 'புளி'],
+    lemon: ['lemon', 'limbu', 'elumichai', 'எலுமிச்சை'],
+
+    // Non-Veg
+    mutton: ['mutton', 'chaino', 'mansa', 'kari', 'meat', 'மட்டன்', 'கறி', 'சைனோ'],
+    chaino: ['mutton', 'chaino', 'mansa', 'மட்டன்', 'கறி'],
+    மட்டன்: ['mutton', 'chaino', 'மட்டன்', 'கறி'],
+    chicken: ['chicken', 'koli', 'kudi', 'kozhi', 'சிக்கன்', 'கோழி', 'கோலி'],
+    koli: ['chicken', 'koli', 'கோழி', 'சிக்கன்'],
+    கோழி: ['chicken', 'koli', 'கோழி', 'சிக்கன்'],
+    சிக்கன்: ['chicken', 'koli', 'சிக்கன்', 'கோழி'],
+    fish: ['fish', 'meen', 'koddi', 'karuvadu', 'மீன்'],
+    meen: ['fish', 'meen', 'மீன்'],
+    மீன்: ['fish', 'meen', 'மீன்'],
+    egg: ['egg', 'eggs', 'anda', 'muttai', 'முட்டை', 'அண்டா'],
+    muttai: ['egg', 'muttai', 'முட்டை'],
+    anda: ['egg', 'anda', 'muttai', 'முட்டை'],
+    முட்டை: ['egg', 'muttai', 'முட்டை'],
+
+    // Sweets & Desserts
+    sweet: ['sweet', 'halwa', 'laddu', 'kesari', 'payasam', 'gullu', 'இனிப்பு'],
+    halwa: ['halwa', 'அல்வா'],
+    laddu: ['laddu', 'boondi', 'லட்டு'],
+    kesari: ['kesari', 'கேசரி'],
+    payasam: ['payasam', 'kheer', 'paes', 'பாயாசம்'],
+    bhurko: ['bhurko', 'burko', 'masala', 'podi', 'powder', 'மசாலா', 'பொடி']
+  }), []);
+
+  const getRecipeSearchHaystack = (r: Recipe): string => {
+    const enTitle = (r.title || '').toLowerCase();
+    const taTitle = formatDishTitle(r.title, 'Tamil').toLowerCase();
+    const enCategory = (r.category || '').toLowerCase();
+    const taCategory = formatRecipeCategory(r.category || '', 'Tamil').toLowerCase();
+    const author = (r.sourceAttribution || '').toLowerCase();
+    const frIngredients = (r.fridgeIngredientsUsed || []).join(' ').toLowerCase();
+    const paIngredients = (r.pantryAdditives || []).join(' ').toLowerCase();
+    const bhurko = (r.bhurkoNote || '').toLowerCase();
+    const missing = (r.missingIngredients || []).join(' ').toLowerCase();
+    const difficulty = (r.difficulty || '').toLowerCase();
+    return `${enTitle} ${taTitle} ${enCategory} ${taCategory} ${author} ${frIngredients} ${paIngredients} ${bhurko} ${missing} ${difficulty}`;
+  };
+
+  const isRecipeMatch = (haystack: string, queryWords: string[]): boolean => {
+    if (queryWords.length === 0) return true;
+    return queryWords.every((word) => {
+      const syns = SOURASHTRA_SEARCH_SYNONYMS[word] || [];
+      const terms = [word, ...syns];
+      return terms.some((term) => haystack.includes(term));
+    });
+  };
+
   const categoryList = useMemo(() => {
-    const counts: Record<string, number> = { All: recipes.length };
-    for (const r of recipes) {
+    const rawQ = searchQuery.trim().toLowerCase();
+    const queryWords = rawQ ? rawQ.split(/[\s,+/–-]+/).map((w) => w.trim()).filter((w) => w.length > 0) : [];
+
+    const baseList = queryWords.length > 0
+      ? recipes.filter((r) => isRecipeMatch(getRecipeSearchHaystack(r), queryWords))
+      : recipes;
+
+    const counts: Record<string, number> = { All: baseList.length };
+    for (const r of baseList) {
       const cat = r.category || 'Other';
       counts[cat] = (counts[cat] || 0) + 1;
     }
     return Object.entries(counts);
-  }, [recipes]);
+  }, [recipes, searchQuery, SOURASHTRA_SEARCH_SYNONYMS]);
 
   const filteredRecipes = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return recipes.filter((r) => {
-      if (selectedCategory !== 'All' && r.category !== selectedCategory) {
-        return false;
-      }
-      if (!q) return true;
-      const haystack = `${r.title} ${r.category || ''} ${r.sourceAttribution || ''} ${(r.fridgeIngredientsUsed || []).join(' ')} ${(r.pantryAdditives || []).join(' ')}`.toLowerCase();
-      return haystack.includes(q);
-    });
-  }, [recipes, selectedCategory, searchQuery]);
+    const rawQ = searchQuery.trim().toLowerCase();
+    const queryWords = rawQ ? rawQ.split(/[\s,+/–-]+/).map((w) => w.trim()).filter((w) => w.length > 0) : [];
+
+    if (queryWords.length === 0) {
+      if (selectedCategory === 'All') return recipes;
+      return recipes.filter((r) => r.category === selectedCategory);
+    }
+
+    const matchesQuery = (r: Recipe) => isRecipeMatch(getRecipeSearchHaystack(r), queryWords);
+
+    if (selectedCategory !== 'All') {
+      const inCat = recipes.filter((r) => r.category === selectedCategory && matchesQuery(r));
+      return inCat;
+    }
+
+    return recipes.filter(matchesQuery);
+  }, [recipes, selectedCategory, searchQuery, SOURASHTRA_SEARCH_SYNONYMS]);
 
   const displayedRecipes = useMemo(
     () => filteredRecipes.slice(0, visibleCount),
@@ -2032,6 +2217,27 @@ ${groceryList}
                   >
                     🌐 {language === 'Tamil' ? 'இணைய சமையல் குறிப்பு' : 'Web Recipe Reference'}
                   </a>
+                )}
+                {Array.isArray(modalRecipe.additionalVideos) && modalRecipe.additionalVideos.length > 0 && (
+                  <div className="additional-kitchen-videos" style={{ width: '100%', marginTop: '8px' }}>
+                    <span style={{ fontSize: '0.80rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
+                      🎥 {language === 'Tamil' ? 'பிற சமையல்கலைஞர்களின் செய்முறை:' : 'Also cooked by other kitchens:'}
+                    </span>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '4px' }}>
+                      {modalRecipe.additionalVideos.map((vid, vIdx) => (
+                        <a
+                          key={vIdx}
+                          href={vid.youtubeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="source-link-btn source-link-yt"
+                          style={{ fontSize: '0.78rem', padding: '3px 8px' }}
+                        >
+                          ▶️ {safeString(vid.source || 'Kitchen')}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
                 )}
               </div>
             )}
@@ -2508,6 +2714,22 @@ ${groceryList}
               >
                 🥣 {t.bhurkoSpiceGuide || 'Bhurko Spice Guide'}
               </button>
+              <button
+                type="button"
+                className="planner-quick-search-btn"
+                onClick={() => {
+                  setActiveRecipesTab('recipes');
+                  setTimeout(() => {
+                    const searchInput = document.querySelector<HTMLInputElement>('input.recipe-search-input');
+                    if (searchInput) {
+                      searchInput.focus();
+                      searchInput.select();
+                    }
+                  }, 80);
+                }}
+              >
+                🔍 {language === 'Tamil' ? '329 குறிப்புகளைத் தேடு' : 'Search All 329 Recipes'} →
+              </button>
             </div>
           </div>
 
@@ -2843,124 +3065,220 @@ ${groceryList}
 
       {authChecked && activeRecipesTab === 'recipes' && (
         <>
-          <div className="recipe-tools-row">
-            <p className="selector-sub">
-              {language === 'Tamil' ? 'உங்கள் சரக்கிற்குப் பொருந்தும் குறிப்புகளைக் கண்டறியவும், அல்லது அனைத்தையும் பார்க்கவும்.' : 'Match recipes to your fridge, or browse and search the full collection.'}
-            </p>
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={() => setShowBhurkoModal(true)}
-            >
-              🥣 {t.bhurkoSpiceGuide || 'Sourashtra Bhurko Spice Guide'}
-            </button>
-          </div>
-      {/* Interactive Fridge Veggies & Meat Selector */}
-      {isAuthenticated && (
-        <section className="fridge-selector-panel glass-pane mb-24">
-        <div className="selector-header">
-          <div>
-            <h3>{t.fridgeNow}</h3>
-            <p className="selector-sub">
-                {t.fridgeSelectionIntro}
-            </p>
-          </div>
-          {selectedFridgeItems.length > 0 && (
-            <div className="selector-actions">
+          {/* 1. SEARCH & CATEGORY FILTER HERO PANEL (Front and Center) */}
+          <section className="catalog-search-hero-panel glass-pane mb-20">
+            <div className="search-hero-header">
+              <div className="search-hero-title-group">
+                <h3 className="search-hero-title">
+                  🔍 {language === 'Tamil' ? 'சௌராஷ்டிர சமையல் தேடல்' : 'Search Sourashtra Recipes'}
+                </h3>
+                <p className="search-hero-subtitle">
+                  {language === 'Tamil'
+                    ? 'உணவுப் பெயர், பொருட்கள் அல்லது வகையின் அடிப்படையில் தேடலாம்'
+                    : 'Search 329 authentic recipes by dish name, ingredient, or Tamil title'}
+                </p>
+              </div>
               <button
-                className="btn-secondary btn-sm"
-                onClick={() => {
-                  setSelectedFridgeItems([]);
-                  setShuffleSeed(0);
-                  fetchRecipes([], 0);
-                }}
-                disabled={loading}
+                type="button"
+                className="btn-secondary btn-sm bhurko-quick-trigger"
+                onClick={() => setShowBhurkoModal(true)}
               >
-                Reset to Saved Inventory ({selectedFridgeItems.length} selected)
+                🥣 {t.bhurkoSpiceGuide || 'Bhurko Spice Guide'}
               </button>
             </div>
-          )}
-        </div>
 
-        <div className="fridge-pills-grid">
-          {FRIDGE_QUICK_ITEMS.map((item) => {
-            const active = selectedFridgeItems.includes(item);
-            return (
-              <button
-                key={item}
-                type="button"
-                className={`fridge-pill ${active ? 'active' : ''}`}
-                onClick={() => toggleFridgeItem(item)}
-              >
-                {active ? '✓ ' : '+ '}
-                {language === 'Tamil' ? toTamilItemName(item) : item}
-              </button>
-            );
-          })}
-        </div>
-
-        {isUsingSampleBasket && (
-          <div className="sample-basket-banner">
-            💡 Ranking all <strong>{recipes.length} Sourashtra recipes</strong> for a classic Madurai fridge basket (<strong>Tomato, Brinjal, Potato, Onion, Mint &amp; Coriander</strong>). Tap any fridge items above to re-rank and update your 7-day shopping list!
-          </div>
-        )}
-        </section>
-      )}
-
-      {/* Search & Category Filter Bar across all 320+ Sourashtra Recipes */}
-      <section className="catalog-filter-panel glass-pane mb-24">
-        <div className="search-stats-row">
-          <input
-            type="text"
-            className="recipe-search-input"
-            placeholder={language === 'Tamil'
-              ? t.searchRecipesPlaceholder
-              : "🔍 Search 320+ Sourashtra recipes (e.g. Ounty, Budith, Pilchar, Ambat, Pongal, Bhairi, Chaino, Rani's, Sugi)..."}
-            value={searchQuery}
-            onFocus={() => document.body.classList.add('keyboard-open')}
-            onBlur={() => {
-              setTimeout(() => {
-                const active = document.activeElement;
-                if (!active || (active.tagName !== 'INPUT' && active.tagName !== 'TEXTAREA')) {
-                  document.body.classList.remove('keyboard-open');
+            {/* Dedicated Search Input */}
+            <div className="recipe-search-box-wrap">
+              <span className="recipe-search-icon" aria-hidden="true">🔍</span>
+              <input
+                type="text"
+                className="recipe-search-input"
+                placeholder={
+                  language === 'Tamil'
+                    ? 'சமையல் குறிப்பு, பொருள் அல்லது வகையைத் தேடுங்கள் (எ.கா. தோசை, சாம்பார், தக்காளி, ரசம், பிரியாணி)...'
+                    : 'Search recipes (e.g. Dosa, Budith, Ounty, Pilchar, Biryani, Sambar, தக்காளி)...'
                 }
-              }, 120);
-            }}
-            onChange={(e) => {
-              setSearchQuery(e.target.value);
-              setVisibleCount(60);
-            }}
-          />
-          <span className="catalog-count-badge">
-            Showing {displayedRecipes.length} of {filteredRecipes.length} Recipes
-          </span>
-          {visibleCount < filteredRecipes.length && (
-            <button
-              type="button"
-              className="btn-secondary btn-sm"
-              onClick={() => setVisibleCount(filteredRecipes.length)}
-            >
-              Show All {filteredRecipes.length} Recipes
-            </button>
-          )}
-        </div>
+                value={searchQuery}
+                onFocus={() => document.body.classList.add('keyboard-open')}
+                onBlur={() => {
+                  setTimeout(() => {
+                    const active = document.activeElement;
+                    if (!active || (active.tagName !== 'INPUT' && active.tagName !== 'TEXTAREA')) {
+                      document.body.classList.remove('keyboard-open');
+                    }
+                  }, 120);
+                }}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setVisibleCount(60);
+                }}
+              />
+              {searchQuery.length > 0 && (
+                <button
+                  type="button"
+                  className="recipe-search-clear-btn"
+                  aria-label="Clear search"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setSelectedCategory('All');
+                    setVisibleCount(60);
+                  }}
+                >
+                  ✕
+                </button>
+              )}
+            </div>
 
-        <div className="category-tabs-row">
-          {categoryList.map(([cat, count]) => (
-            <button
-              key={cat}
-              type="button"
-              className={`category-tab-btn ${selectedCategory === cat ? 'active' : ''}`}
-              onClick={() => {
-                setSelectedCategory(cat);
-                setVisibleCount(60);
-              }}
-            >
-              {formatCategory(cat, language)} ({count})
-            </button>
-          ))}
-        </div>
-      </section>
+            {/* Clean Search Status Row */}
+            <div className="search-meta-bar">
+              <span className="search-count-pill">
+                {searchQuery.trim().length > 0
+                  ? (language === 'Tamil' ? `தேடல் முடிவு: ${filteredRecipes.length} குறிப்புகள்` : `Found ${filteredRecipes.length} recipes matching "${searchQuery}"`)
+                  : (language === 'Tamil' ? `${recipes.length} குறிப்புகள்` : `Showing ${displayedRecipes.length} of ${filteredRecipes.length} Recipes`)}
+              </span>
+              <div className="search-meta-actions">
+                {searchQuery.trim().length > 0 && (
+                  <button
+                    type="button"
+                    className="btn-secondary btn-xs"
+                    onClick={() => {
+                      setSearchQuery('');
+                      setSelectedCategory('All');
+                      setVisibleCount(60);
+                    }}
+                  >
+                    ✕ Clear Search
+                  </button>
+                )}
+                {visibleCount < filteredRecipes.length && (
+                  <button
+                    type="button"
+                    className="btn-secondary btn-xs"
+                    onClick={() => setVisibleCount(filteredRecipes.length)}
+                  >
+                    Show All ({filteredRecipes.length})
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Sleek Horizontal Scrollable Category Filter Strip */}
+            <div className="category-scroll-strip" role="tablist" aria-label="Recipe categories">
+              {categoryList.map(([cat, count]) => (
+                <button
+                  key={cat}
+                  type="button"
+                  className={`category-chip ${selectedCategory === cat ? 'active' : ''}`}
+                  onClick={() => {
+                    setSelectedCategory(cat);
+                    setVisibleCount(60);
+                  }}
+                >
+                  {formatCategory(cat, language)} ({count})
+                </button>
+              ))}
+            </div>
+          </section>
+
+          {/* 2. COLLAPSIBLE FRIDGE INGREDIENTS FILTER ACCORDION */}
+          {isAuthenticated && (
+            <section className="fridge-accordion-panel glass-pane mb-20">
+              <button
+                type="button"
+                className="fridge-accordion-header-btn"
+                onClick={() => setShowFridgeFilter((prev) => !prev)}
+                aria-expanded={showFridgeFilter}
+              >
+                <div className="fridge-accordion-title-wrap">
+                  <span className="fridge-accordion-icon">🥗</span>
+                  <div>
+                    <span className="fridge-accordion-label">
+                      {language === 'Tamil' ? 'இருப்பில் உள்ள பொருட்களைக் கொண்டு வடிகட்டவும்' : 'Filter by Ingredients on Hand'}
+                    </span>
+                    {selectedFridgeItems.length > 0 ? (
+                      <span className="fridge-active-count-tag">
+                        {selectedFridgeItems.length} {language === 'Tamil' ? 'தேர்வு' : 'active'}
+                      </span>
+                    ) : (
+                      <span className="fridge-accordion-hint">
+                        ({language === 'Tamil' ? 'தட்டி 31 பொருட்களைக் காணவும்' : 'Tap to expand 31 ingredients'})
+                      </span>
+                    )}
+                  </div>
+                </div>
+                <span className="fridge-accordion-arrow">{showFridgeFilter ? '▲' : '▼'}</span>
+              </button>
+
+              {showFridgeFilter && (
+                <div className="fridge-accordion-body">
+                  <div className="fridge-accordion-actions-row">
+                    <p className="fridge-accordion-desc">{t.fridgeSelectionIntro}</p>
+                    {selectedFridgeItems.length > 0 && (
+                      <button
+                        type="button"
+                        className="btn-secondary btn-xs"
+                        onClick={() => {
+                          setSelectedFridgeItems([]);
+                          setShuffleSeed(0);
+                          fetchRecipes([], 0);
+                        }}
+                        disabled={loading}
+                      >
+                        ✕ Reset Selection
+                      </button>
+                    )}
+                  </div>
+                  <div className="fridge-pills-grid">
+                    {FRIDGE_QUICK_ITEMS.map((item) => {
+                      const active = selectedFridgeItems.includes(item);
+                      return (
+                        <button
+                          key={item}
+                          type="button"
+                          className={`fridge-pill ${active ? 'active' : ''}`}
+                          onClick={() => toggleFridgeItem(item)}
+                        >
+                          {active ? '✓ ' : '+ '}
+                          {language === 'Tamil' ? toTamilItemName(item) : item}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Compact active chips row when accordion is collapsed */}
+              {!showFridgeFilter && selectedFridgeItems.length > 0 && (
+                <div className="fridge-compact-active-row">
+                  <span className="compact-active-label">Filtering with:</span>
+                  {selectedFridgeItems.map((item) => (
+                    <span key={item} className="compact-active-chip">
+                      {language === 'Tamil' ? toTamilItemName(item) : item}
+                      <button
+                        type="button"
+                        onClick={() => toggleFridgeItem(item)}
+                        className="chip-remove-btn"
+                        aria-label={`Remove ${item}`}
+                      >
+                        ✕
+                      </button>
+                    </span>
+                  ))}
+                  <button
+                    type="button"
+                    className="compact-clear-all-btn"
+                    onClick={() => {
+                      setSelectedFridgeItems([]);
+                      setShuffleSeed(0);
+                      fetchRecipes([], 0);
+                    }}
+                  >
+                    Clear All
+                  </button>
+                </div>
+              )}
+            </section>
+          )}
 
       {/* Collapsible Sourashtra Bhurko (Spice Blend) Reference */}
       {isAuthenticated && showBhurkoModal && bhurkoGuide.length > 0 && (
@@ -3018,8 +3336,22 @@ ${groceryList}
       ) : displayedRecipes.length === 0 && !error ? (
         <div className="empty-state glass-pane">
           <div className="card-icon">🍳</div>
-          <h2>{t.noMatchingRecipes}</h2>
-          <p>{t.noMatchingRecipesHint}</p>
+          <h2>{searchQuery ? `No recipes found matching "${searchQuery}"` : t.noMatchingRecipes}</h2>
+          <p>{searchQuery ? 'Try another keyword (e.g. Dosa, Budith, Ounty, Pilchar, Mutton, Sambar) or tap below to reset:' : t.noMatchingRecipesHint}</p>
+          {searchQuery && (
+            <button
+              type="button"
+              className="btn-primary"
+              style={{ marginTop: '14px' }}
+              onClick={() => {
+                setSearchQuery('');
+                setSelectedCategory('All');
+                setVisibleCount(60);
+              }}
+            >
+              ✕ Clear Search & Show All Recipes
+            </button>
+          )}
         </div>
       ) : (
         <>

@@ -598,3 +598,106 @@ export function formatWeeklyShoppingShareText(
     ...items.map((item) => `• ${item.item} — ${item.quantity || unspecifiedQuantity}`)
   ].join('\n');
 }
+
+export function getDefaultPantryBulkQuantity(itemName: string): string {
+  if (!itemName) return '500g';
+  const lower = itemName.toLowerCase();
+
+  // 1. Bulk Grains & Flours
+  if (
+    lower.includes('rice') ||
+    lower.includes('atta') ||
+    lower.includes('wheat') ||
+    lower.includes('maida') ||
+    lower.includes('flour') ||
+    lower.includes('rava') ||
+    lower.includes('sooji')
+  ) {
+    return '1 kg';
+  }
+
+  // 2. Dals, Pulses & Legumes
+  if (
+    lower.includes('dal') ||
+    lower.includes('lentil') ||
+    lower.includes('gram') ||
+    lower.includes('chickpea') ||
+    lower.includes('peas') ||
+    lower.includes('poha') ||
+    lower.includes('aval')
+  ) {
+    return '500g';
+  }
+
+  // 3. Oils & Ghee
+  if (lower.includes('oil') || lower.includes('ennai')) {
+    return '1 L';
+  }
+  if (lower.includes('ghee') || lower.includes('thup')) {
+    return '500 ml';
+  }
+
+  // 4. Everyday Kitchen Essentials & Sweeteners
+  if (lower.includes('salt') || lower.includes('lenu')) {
+    return '1 kg';
+  }
+  if (
+    lower.includes('sugar') ||
+    lower.includes('jaggery') ||
+    lower.includes('gullu') ||
+    lower.includes('karupatti') ||
+    lower.includes('tamarind') ||
+    lower.includes('puli')
+  ) {
+    return '500g';
+  }
+
+  // 5. Powders, Masalas & Bhurko
+  if (
+    lower.includes('powder') ||
+    lower.includes('masala') ||
+    lower.includes('bhurko') ||
+    lower.includes('turmeric') ||
+    lower.includes('manjal') ||
+    lower.includes('chilli powder')
+  ) {
+    return '200g';
+  }
+
+  // 6. Whole Seeds & Tempering Spices
+  if (
+    lower.includes('mustard') ||
+    lower.includes('kadugu') ||
+    lower.includes('cumin') ||
+    lower.includes('jeera') ||
+    lower.includes('pepper') ||
+    lower.includes('fenugreek') ||
+    lower.includes('methi') ||
+    lower.includes('fennel') ||
+    lower.includes('somph') ||
+    lower.includes('coriander seed') ||
+    lower.includes('dry red chilli')
+  ) {
+    return '100g';
+  }
+
+  // 7. Aromatic Whole Spices, Nuts & Dry Fruits
+  if (
+    lower.includes('cardamom') ||
+    lower.includes('clove') ||
+    lower.includes('cinnamon') ||
+    lower.includes('hing') ||
+    lower.includes('asafoetida') ||
+    lower.includes('cashew') ||
+    lower.includes('mundhiri') ||
+    lower.includes('raisin') ||
+    lower.includes('kismis') ||
+    lower.includes('poppy') ||
+    lower.includes('kas kas')
+  ) {
+    return '100g';
+  }
+
+  return '500g';
+}
+

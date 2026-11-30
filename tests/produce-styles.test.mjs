@@ -32,10 +32,20 @@ test('oils and liquids are correctly matched when oil keyword is intentional', (
   assert.equal(oilRamekin.categoryLabelEn, 'Cooking Oil');
 });
 
-test('unmatched items fall back to beautiful standard svg graphics', () => {
+test('thick poha and aval map to poha image and grain category', () => {
+  assert.equal(getIngredientImage('Thick Poha / Aval'), '/images/ingredients/poha.jpg');
+  assert.equal(getIngredientImage('Poha'), '/images/ingredients/poha.jpg');
+  assert.equal(getIngredientImage('Aval'), '/images/ingredients/poha.jpg');
+
+  const ramekin = getRamekinStyle('Thick Poha / Aval');
+  assert.equal(ramekin.category, 'dal-grain');
+  assert.equal(ramekin.image, '/images/ingredients/poha.jpg');
+});
+
+test('unmatched items fall back to authentic culinary food imagery', () => {
   const fallbackProduce = getIngredientImage('Unusual Exotic Herb', 'Produce');
-  assert.equal(fallbackProduce, '/images/ingredients/standard-produce.svg');
+  assert.ok(fallbackProduce.startsWith('https://images.unsplash.com/'));
 
   const fallbackGeneral = getIngredientImage('Unknown Pantry Specimen');
-  assert.equal(fallbackGeneral, '/images/ingredients/standard-ingredient.svg');
+  assert.ok(fallbackGeneral.startsWith('https://images.unsplash.com/'));
 });

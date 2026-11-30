@@ -6,6 +6,20 @@ import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { Capacitor } from '@capacitor/core';
 import './upload.css';
 import { UI_TRANSLATIONS } from '@/lib/translations';
+import { getIngredientImage } from '@/lib/produce-styles';
+
+interface ScannedReviewItem {
+  id?: number;
+  name: string;
+  sourashtraName?: string;
+  quantity?: number;
+  category?: string;
+  imageUrl?: string;
+  needsReview?: boolean;
+  confidence?: string;
+  alternatives?: string[];
+  customTypedName?: string;
+}
 
 export default function UploadPage() {
   const [files, setFiles] = useState<File[]>([]);
@@ -15,6 +29,9 @@ export default function UploadPage() {
   const [progressMsg, setProgressMsg] = useState<string>('');
   const [language, setLanguage] = useState('English');
   const [isNativePlatform, setIsNativePlatform] = useState(false);
+  const [reviewItems, setReviewItems] = useState<ScannedReviewItem[]>([]);
+  const [deletedItemIds, setDeletedItemIds] = useState<number[]>([]);
+  const [isSavingReview, setIsSavingReview] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
 
@@ -189,6 +206,7 @@ export default function UploadPage() {
       }
 
       // 3. Upload chunks sequentially to avoid rate limits
+      const allScannedItems: ScannedReviewItem[] = [];
       for (let i = 0; i < chunks.length; i++) {
         setProgressMsg(`${t.analyzingBatch} ${i + 1} ${t.of} ${chunks.length}...`);
         
@@ -220,6 +238,9 @@ export default function UploadPage() {
         }
 
         const batchResult = await response.json();
+        if (Array.isArray(batchResult.items)) {
+          allScannedItems.push(...batchResult.items);
+        }
         if (Array.isArray(batchResult.suggestions) && batchResult.suggestions.length > 0) {
           try {
             const existing = JSON.parse(localStorage.getItem('pendingFridgeSuggestions') || '[]');
@@ -232,10 +253,19 @@ export default function UploadPage() {
         }
       }
       
-      setProgressMsg(t.completeRedirecting);
-      // Small delay to show completion message
-      await new Promise(r => setTimeout(r, 800));
-      router.push('/inventory');
+      if (allScannedItems.length > 0) {
+        setReviewItems(
+          allScannedItems.map((item) => ({
+            ...item,
+            imageUrl: item.imageUrl || getIngredientImage(item.name || ''),
+            customTypedName: ''
+          }))
+        );
+      } else {
+        setProgressMsg(t.completeRedirecting);
+        await new Promise((r) => setTimeout(r, 800));
+        router.push('/inventory');
+      }
     } catch (err) {
       console.error(err);
       setError(err instanceof Error ? err.message : 'Failed to analyze images. Please try again.');
@@ -245,17 +275,193 @@ export default function UploadPage() {
     }
   };
 
+  const handleSelectAlternative = (index: number, newName: string) => {
+    setReviewItems((prev) =>
+      prev.map((item, i) => {
+        if (i !== index) return item;
+        return {
+          ...item,
+          name: newName,
+          imageUrl: getIngredientImage(newName),
+          needsReview: false
+        };
+      })
+    );
+  };
+
+  const handleApplyCustomName = (index: number) => {
+    setReviewItems((prev) =>
+      prev.map((item, i) => {
+        if (i !== index) return item;
+        const custom = (item.customTypedName || '').trim();
+        if (!custom) return item;
+        return {
+          ...item,
+          name: custom,
+          imageUrl: getIngredientImage(custom),
+          needsReview: false,
+          customTypedName: ''
+        };
+      })
+    );
+  };
+
+  const handleRemoveReviewItem = (index: number) => {
+    setReviewItems((prev) => {
+      const target = prev[index];
+      if (target?.id) {
+        setDeletedItemIds((del) => [...del, target.id!]);
+      }
+      return prev.filter((_, i) => i !== index);
+    });
+  };
+
+  const handleConfirmReview = async () => {
+    setIsSavingReview(true);
+    try {
+      for (const delId of deletedItemIds) {
+        await fetch('/api/inventory', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: delId })
+        }).catch(() => {});
+      }
+
+      for (const item of reviewItems) {
+        if (item.id) {
+          await fetch('/api/inventory', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              id: item.id,
+              name: item.name,
+              category: item.category,
+              imageUrl: getIngredientImage(item.name)
+            })
+          }).catch(() => {});
+        }
+      }
+      router.push('/inventory');
+    } catch {
+      router.push('/inventory');
+    } finally {
+      setIsSavingReview(false);
+    }
+  };
+
   const t = UI_TRANSLATIONS[language] || UI_TRANSLATIONS.English;
 
   return (
     <div className="upload-container">
       <header className="dashboard-header">
-        <h1 className="page-title">{t.scanTitle}</h1>
-        <p className="page-subtitle">{t.scanSub}</p>
+        <h1 className="page-title">{reviewItems.length > 0 ? (t.verifyScannedTitle || '✨ Verify Scanned Ingredients') : t.scanTitle}</h1>
+        <p className="page-subtitle">{reviewItems.length > 0 ? (t.verifyScannedSub || 'Review the items identified by AI. If anything was misidentified, pick an option or type your own:') : t.scanSub}</p>
       </header>
 
       <div className="upload-content">
-        {previews.length === 0 ? (
+        {reviewItems.length > 0 ? (
+          <div className="scanned-review-panel">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              {reviewItems.map((item, idx) => (
+                <div key={item.id || idx} className={`scanned-review-card ${item.needsReview ? 'needs-review' : ''}`}>
+                  <div className="scanned-review-header">
+                    <img
+                      src={item.imageUrl || getIngredientImage(item.name)}
+                      alt={item.name}
+                      className="scanned-review-thumb"
+                    />
+                    <div className="scanned-review-info">
+                      <h3 className="scanned-review-name">{item.name}</h3>
+                      <p className="scanned-review-sub">
+                        Category: {item.category || 'Produce'} {item.quantity ? `• Qty: ${item.quantity}` : ''}
+                      </p>
+                      {item.needsReview && (
+                        <span className="scanned-review-badge">
+                          🔍 Verify Food Identity
+                        </span>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      className="scanned-remove-btn"
+                      onClick={() => handleRemoveReviewItem(idx)}
+                    >
+                      🗑️ {t.removeScannedItem || 'Remove'}
+                    </button>
+                  </div>
+
+                  {item.alternatives && item.alternatives.length > 0 && (
+                    <div className="scanned-alternatives-box">
+                      <p className="scanned-alternatives-title">
+                        {t.didWeGetThisRight || 'Is this correct? Or pick alternative:'}
+                      </p>
+                      <div className="scanned-alternatives-chips">
+                        {item.alternatives.map((alt, aIdx) => {
+                          const isActive = item.name.toLowerCase() === alt.toLowerCase();
+                          return (
+                            <button
+                              key={aIdx}
+                              type="button"
+                              className={`scanned-alt-chip ${isActive ? 'active' : ''}`}
+                              onClick={() => handleSelectAlternative(idx, alt)}
+                            >
+                              {isActive ? '✓ ' : ''}{alt}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="scanned-custom-input-row">
+                    <input
+                      type="text"
+                      className="scanned-custom-input"
+                      placeholder={t.typeCustomFood || 'Or type food name...'}
+                      value={item.customTypedName || ''}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setReviewItems((prev) =>
+                          prev.map((it, i) => (i === idx ? { ...it, customTypedName: val } : it))
+                        );
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          handleApplyCustomName(idx);
+                        }
+                      }}
+                    />
+                    <button
+                      type="button"
+                      className="btn-secondary btn-sm"
+                      onClick={() => handleApplyCustomName(idx)}
+                      disabled={!item.customTypedName?.trim()}
+                    >
+                      {t.changeNameBtn || 'Apply'}
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="scanned-review-confirm-bar">
+              <button
+                type="button"
+                className="btn-primary"
+                style={{ width: '100%', minHeight: '48px', fontSize: '1rem', fontWeight: 700 }}
+                onClick={handleConfirmReview}
+                disabled={isSavingReview}
+              >
+                {isSavingReview ? (
+                  <span>Saving to Inventory...</span>
+                ) : (
+                  <span>{t.confirmAndSave || '✅ Confirm & Save to Inventory'} ({reviewItems.length})</span>
+                )}
+              </button>
+            </div>
+          </div>
+        ) : previews.length === 0 ? (
           <div 
             className="drop-zone glass-pane"
             onClick={() => fileInputRef.current?.click()}

@@ -50,7 +50,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
 }
 
@@ -255,11 +255,12 @@ body::before {
 
 /* Navbar Styles */
 .navbar {
-  background: var(--bg-main);
+  background: var(--bg-main) !important;
   border-bottom: 1px solid var(--border-color);
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 100;
+  contain: paint;
 }
 
 .nav-content {
@@ -551,6 +552,10 @@ body:has(input:focus, textarea:focus, select:focus) .site-footer {
     align-items: center;
     width: 100%;
     box-sizing: border-box !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 100 !important;
+    background: var(--bg-main) !important;
   }
 
   .logo {

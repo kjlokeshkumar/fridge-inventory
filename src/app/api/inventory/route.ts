@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { toTamilItemName } from '@/lib/translations';
 import { getAuthenticatedUser, isAuthConfigurationError } from '@/lib/session';
+import { getIngredientImage } from '@/lib/produce-styles';
 
 function authError(error?: unknown) {
   const configured = isAuthConfigurationError(error);
@@ -99,25 +100,33 @@ export async function PUT(req: NextRequest) {
   try {
     const user = await getAuthenticatedUser(req);
     if (!user) return authError();
-    const { id, quantity } = await req.json();
-    const itemId = Number(id);
+    const body = await req.json();
+    const itemId = Number(body.id);
     if (!Number.isSafeInteger(itemId) || itemId <= 0) {
       return NextResponse.json({ error: 'Valid ID required' }, { status: 400 });
     }
 
-    const newQty = Math.max(0, Number(quantity) || 0);
-
     const { default: db, initDb } = await import('@/lib/db');
     await initDb();
 
-    if (newQty === 0) {
+    if (body.quantity !== undefined && Number(body.quantity) === 0) {
       await db`DELETE FROM inventory WHERE id = ${itemId} AND "userId" = ${user.id}`;
       return NextResponse.json({ success: true, id: itemId, deleted: true });
     }
 
+    const name = body.name ? String(body.name).trim() : null;
+    const category = body.category ? String(body.category).trim() : null;
+    const imageUrl = name ? getIngredientImage(name) : (body.imageUrl || null);
+    const newQty = body.quantity !== undefined ? Math.max(1, Number(body.quantity) || 1) : null;
+
     const [updated] = await db`
       UPDATE inventory 
-      SET quantity = ${newQty}, "updatedAt" = CURRENT_TIMESTAMP
+      SET 
+        name = COALESCE(${name}, name),
+        category = COALESCE(${category}, category),
+        "imageUrl" = COALESCE(${imageUrl}, "imageUrl"),
+        quantity = COALESCE(${newQty}, quantity),
+        "updatedAt" = CURRENT_TIMESTAMP
       WHERE id = ${itemId} AND "userId" = ${user.id}
       RETURNING *
     `;

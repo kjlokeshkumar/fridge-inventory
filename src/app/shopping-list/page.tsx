@@ -9,6 +9,7 @@ import { toTamilCategory, toTamilItemName, UI_TRANSLATIONS } from '@/lib/transla
 import {
   calculateWeeklyShopping,
   formatWeeklyShoppingShareText,
+  getDefaultPantryBulkQuantity,
   groupPantryItems,
   type WeeklyShoppingDay
 } from '@/lib/weekly-shopping';
@@ -31,6 +32,14 @@ interface ShoppingAlert {
   category: string;
   quantity: number;
   expirationDate: string | null;
+}
+
+interface UserShoppingItem {
+  id: string;
+  item: string;
+  quantity?: string;
+  isPantry?: boolean;
+  isCustom?: boolean;
 }
 
 function isAbortError(error: unknown): boolean {
@@ -129,6 +138,37 @@ export default function ShoppingListPage() {
   const [showClearShoppingModal, setShowClearShoppingModal] = useState(false);
   const [showClearPantryModal, setShowClearPantryModal] = useState(false);
 
+  const [userShoppingItems, setUserShoppingItems] = useState<UserShoppingItem[]>(() => {
+    if (typeof window !== 'undefined') {
+      const stored = localStorage.getItem('userShoppingItemsV1');
+      if (stored) {
+        try {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed)) return parsed;
+        } catch {}
+      }
+    }
+    return [];
+  });
+
+  const [quantityOverrides, setQuantityOverrides] = useState<Record<string, string>>(() => {
+    if (typeof window !== 'undefined') {
+      const stored = localStorage.getItem('shoppingQuantityOverridesV1');
+      if (stored) {
+        try {
+          const parsed = JSON.parse(stored);
+          if (parsed && typeof parsed === 'object') return parsed;
+        } catch {}
+      }
+    }
+    return {};
+  });
+
+  const [editingItemKey, setEditingItemKey] = useState<string | null>(null);
+  const [editingQuantityValue, setEditingQuantityValue] = useState<string>('');
+  const [newCustomItemName, setNewCustomItemName] = useState('');
+  const [newCustomItemQty, setNewCustomItemQty] = useState('');
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -205,15 +245,161 @@ export default function ShoppingListPage() {
     [plan, inventory]
   );
   const checkedSet = useMemo(() => new Set(checkedItems), [checkedItems]);
-  const uncheckedItems = analysis.toPurchase.filter((item) => !checkedSet.has(item.item.toLowerCase()));
   const formatItem = (name: string) => language === 'Tamil' ? toTamilItemName(name) : name;
+
+  const saveUserShoppingItems = (items: UserShoppingItem[]) => {
+    setUserShoppingItems(items);
+    localStorage.setItem('userShoppingItemsV1', JSON.stringify(items));
+  };
+
+  const saveQuantityOverrides = (overrides: Record<string, string>) => {
+    setQuantityOverrides(overrides);
+    localStorage.setItem('shoppingQuantityOverridesV1', JSON.stringify(overrides));
+  };
+
+  const displayShoppingItems = useMemo(() => {
+    const baseItems = analysis.toPurchase.map((item) => {
+      const key = item.item.toLowerCase();
+      return {
+        id: `plan:${key}`,
+        item: item.item,
+        quantity: quantityOverrides[key] !== undefined ? quantityOverrides[key] : item.quantity,
+        isPantry: false,
+        isCustom: false,
+      };
+    });
+
+    const userItemsMapped = userShoppingItems.map((item) => {
+      const key = item.item.toLowerCase();
+      return {
+        ...item,
+        quantity: quantityOverrides[key] !== undefined ? quantityOverrides[key] : item.quantity,
+      };
+    });
+
+    return [...baseItems, ...userItemsMapped];
+  }, [analysis.toPurchase, userShoppingItems, quantityOverrides]);
+
+  const uncheckedItems = displayShoppingItems.filter((item) => !checkedSet.has(item.item.toLowerCase()));
 
   const buildShareText = () => {
     return formatWeeklyShoppingShareText(
       t.shareTitle,
-      uncheckedItems.map((item) => ({ ...item, item: formatItem(item.item) })),
+      uncheckedItems.map((item) => {
+        let suffix = '';
+        if (item.isPantry) suffix = ` (${t.pantryStapleBadge || 'Pantry Staple'})`;
+        return {
+          ...item,
+          item: `${formatItem(item.item)}${suffix}`,
+          quantity: item.quantity,
+        };
+      }),
       t.quantityNotSpecified
     );
+  };
+
+  const isPantryAddedToShopping = useCallback(
+    (stapleName: string) => {
+      const norm = stapleName.toLowerCase();
+      return (
+        userShoppingItems.some((u) => u.item.toLowerCase() === norm) ||
+        analysis.toPurchase.some((p) => p.item.toLowerCase() === norm)
+      );
+    },
+    [userShoppingItems, analysis.toPurchase]
+  );
+
+  const togglePantryInShoppingList = (stapleName: string, e?: React.SyntheticEvent) => {
+    const norm = stapleName.toLowerCase();
+    const existingIndex = userShoppingItems.findIndex((u) => u.item.toLowerCase() === norm);
+    if (existingIndex >= 0) {
+      const updated = userShoppingItems.filter((_, idx) => idx !== existingIndex);
+      saveUserShoppingItems(updated);
+      setNotice(language === 'Tamil' ? `${formatItem(stapleName)} பட்டியலிலிருந்து நீக்கப்பட்டது` : `Removed ${stapleName} from shopping list`);
+    } else {
+      if (e?.currentTarget) {
+        triggerSparklesAtElement(e.currentTarget as HTMLElement, 'celebrate');
+      }
+      const bulkQty = getDefaultPantryBulkQuantity(stapleName);
+      const updated: UserShoppingItem[] = [
+        ...userShoppingItems,
+        {
+          id: `pantry:${norm}`,
+          item: stapleName,
+          quantity: bulkQty,
+          isPantry: true,
+          isCustom: false,
+        },
+      ];
+      saveUserShoppingItems(updated);
+      setNotice(language === 'Tamil' ? `${formatItem(stapleName)} (${bulkQty}) பட்டியலில் சேர்க்கப்பட்டது` : `Added ${stapleName} (${bulkQty}) to shopping list`);
+    }
+  };
+
+  const handleAddAllPantrySuggestions = (e?: React.SyntheticEvent) => {
+    if (e?.currentTarget) {
+      triggerSparklesAtElement(e.currentTarget as HTMLElement, 'celebrate');
+    }
+    const newItems: UserShoppingItem[] = [...userShoppingItems];
+    let addedCount = 0;
+    for (const staple of analysis.pantryChecklist) {
+      const norm = staple.toLowerCase();
+      if (!newItems.some((u) => u.item.toLowerCase() === norm) && !analysis.toPurchase.some((p) => p.item.toLowerCase() === norm)) {
+        newItems.push({
+          id: `pantry:${norm}`,
+          item: staple,
+          quantity: getDefaultPantryBulkQuantity(staple),
+          isPantry: true,
+          isCustom: false,
+        });
+        addedCount++;
+      }
+    }
+    saveUserShoppingItems(newItems);
+    setNotice(
+      addedCount > 0
+        ? (language === 'Tamil' ? `${addedCount} மளிகைப் பொருட்கள் பட்டியலில் சேர்க்கப்பட்டன` : `Added ${addedCount} pantry staples to shopping list`)
+        : t.allPantryAddedNotice
+    );
+  };
+
+  const handleRemoveUserItem = (id: string) => {
+    const updated = userShoppingItems.filter((u) => u.id !== id && u.item.toLowerCase() !== id.toLowerCase());
+    saveUserShoppingItems(updated);
+  };
+
+  const handleStartEdit = (itemName: string, currentQty: string) => {
+    setEditingItemKey(itemName.toLowerCase());
+    setEditingQuantityValue(currentQty || '');
+  };
+
+  const handleSaveEdit = (itemName: string) => {
+    const key = itemName.toLowerCase();
+    const newOverrides = { ...quantityOverrides, [key]: editingQuantityValue.trim() };
+    saveQuantityOverrides(newOverrides);
+    setEditingItemKey(null);
+  };
+
+  const handleAddCustomItem = (e?: React.SyntheticEvent) => {
+    const trimmedName = newCustomItemName.trim();
+    if (!trimmedName) return;
+    if (e?.currentTarget) {
+      triggerSparklesAtElement(e.currentTarget as HTMLElement, 'celebrate');
+    }
+    const updated: UserShoppingItem[] = [
+      ...userShoppingItems,
+      {
+        id: `custom:${Date.now()}`,
+        item: trimmedName,
+        quantity: newCustomItemQty.trim() || undefined,
+        isPantry: false,
+        isCustom: true,
+      },
+    ];
+    saveUserShoppingItems(updated);
+    setNewCustomItemName('');
+    setNewCustomItemQty('');
+    setNotice(language === 'Tamil' ? `${trimmedName} பட்டியலில் சேர்க்கப்பட்டது` : `Added ${trimmedName} to shopping list`);
   };
 
   const handleShare = async () => {
@@ -336,6 +522,10 @@ export default function ShoppingListPage() {
     saveCurrentWeeklyPlan([]);
     setPlan([]);
     setCheckedItems([]);
+    saveUserShoppingItems([]);
+    saveQuantityOverrides({});
+    localStorage.removeItem('userShoppingItemsV1');
+    localStorage.removeItem('shoppingQuantityOverridesV1');
     setShowClearShoppingModal(false);
     setNotice(t.clearShoppingListSuccess || (language === 'Tamil' ? 'ஷாப்பிங் பட்டியல் மற்றும் உணவு திட்டம் அழிக்கப்பட்டது' : 'Shopping list and weekly meal plan cleared'));
   };
@@ -434,62 +624,247 @@ export default function ShoppingListPage() {
           )}
         </div>
 
-        {plan.length === 0 ? (
+        {/* Pantry Staples Suggestions / Reminders Box */}
+        {plan.length > 0 && analysis.pantryChecklist.length > 0 && (
+          <div className="pantry-suggestions-box glass-pane">
+            <div className="pantry-suggestions-header">
+              <div className="pantry-suggestions-title-wrap">
+                <span className="pantry-suggestions-icon" aria-hidden="true">💡</span>
+                <div>
+                  <h3 className="pantry-suggestions-title">{t.pantrySuggestionsTitle}</h3>
+                  <p className="pantry-suggestions-desc">{t.pantrySuggestionsSubtitle}</p>
+                </div>
+              </div>
+              {analysis.pantryChecklist.some((s) => !isPantryAddedToShopping(s)) && (
+                <button
+                  type="button"
+                  className="btn-secondary btn-sm"
+                  onClick={handleAddAllPantrySuggestions}
+                  title={t.addAllPantrySuggestions}
+                  style={{ minHeight: '34px', fontSize: '0.80rem' }}
+                >
+                  ➕ {t.addAllPantrySuggestions}
+                </button>
+              )}
+            </div>
+            <div className="pantry-suggestions-chips">
+              {analysis.pantryChecklist.map((staple) => {
+                const isAdded = isPantryAddedToShopping(staple);
+                const imageSrc = getIngredientImage(staple);
+                const defaultQty = getDefaultPantryBulkQuantity(staple);
+                return (
+                  <div key={staple} className={`pantry-suggestion-chip ${isAdded ? 'chip-added' : ''}`}>
+                    <img
+                      src={imageSrc || '/images/ingredients/standard-ingredient.svg'}
+                      alt={staple}
+                      className="chip-thumb"
+                      loading="lazy"
+                      onError={(e) => {
+                        const target = e.currentTarget as HTMLImageElement;
+                        target.onerror = null;
+                        target.src = '/images/ingredients/standard-ingredient.svg';
+                      }}
+                    />
+                    <span className="chip-name" title={formatItem(staple)}>
+                      {formatItem(staple)}
+                    </span>
+                    <span className="chip-bulk-qty">{defaultQty}</span>
+                    <button
+                      type="button"
+                      className={`chip-add-btn ${isAdded ? 'btn-added' : ''}`}
+                      onClick={(e) => togglePantryInShoppingList(staple, e)}
+                      aria-label={`Add ${formatItem(staple)} to shopping list`}
+                    >
+                      {isAdded ? t.addedToShoppingList : t.addToShoppingList}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {plan.length === 0 && userShoppingItems.length === 0 ? (
           <div className="shopping-empty glass-pane">
             <h3>{t.noWeeklyPlan}</h3>
             <p>{t.createWeeklyPlan}</p>
             <Link href="/recipes" className="btn-primary">{t.recipesTab}</Link>
           </div>
-        ) : analysis.toPurchase.length === 0 ? (
+        ) : displayShoppingItems.length === 0 ? (
           <div className="shopping-empty glass-pane">
             <p>{t.noPlannedItems}</p>
           </div>
         ) : (
-          <ul className="plan-shopping-list">
-            {analysis.toPurchase.map((item) => {
-              const checked = checkedSet.has(item.item.toLowerCase());
-              const imageSrc = getIngredientImage(item.item);
-              return (
-                <li key={item.item} className={`plan-shopping-row ${checked ? 'checked' : ''}`}>
-                  <label className="plan-shopping-label">
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      onChange={(e) => toggleItemChecked(item.item, e)}
-                    />
-                    <div
-                      className="pantry-item-thumb-bowl"
-                      aria-hidden="true"
-                      title="Click to view large photo & visual guide"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        e.preventDefault();
-                        setInspectingIngredient(item.item);
-                      }}
-                    >
-                      <img
-                        src={imageSrc || '/images/ingredients/standard-ingredient.svg'}
-                        alt={item.item}
-                        className="pantry-item-thumb-img"
-                        loading="lazy"
-                        onError={(e) => {
-                          const target = e.currentTarget as HTMLImageElement;
-                          target.onerror = null;
-                          target.src = '/images/ingredients/standard-ingredient.svg';
-                        }}
+          <>
+            <ul className="plan-shopping-list">
+              {displayShoppingItems.map((item) => {
+                const itemKey = item.item.toLowerCase();
+                const checked = checkedSet.has(itemKey);
+                const imageSrc = getIngredientImage(item.item);
+                const currentQty = item.quantity;
+                const isEditing = editingItemKey === itemKey;
+
+                return (
+                  <li key={item.id || item.item} className={`plan-shopping-row ${checked ? 'checked' : ''}`}>
+                    <label className="plan-shopping-label">
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={(e) => toggleItemChecked(item.item, e)}
                       />
+                      <div
+                        className="pantry-item-thumb-bowl"
+                        aria-hidden="true"
+                        title="Click to view large photo & visual guide"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          e.preventDefault();
+                          setInspectingIngredient(item.item);
+                        }}
+                      >
+                        <img
+                          src={imageSrc || '/images/ingredients/standard-ingredient.svg'}
+                          alt={item.item}
+                          className="pantry-item-thumb-img"
+                          loading="lazy"
+                          onError={(e) => {
+                            const target = e.currentTarget as HTMLImageElement;
+                            target.onerror = null;
+                            target.src = '/images/ingredients/standard-ingredient.svg';
+                          }}
+                        />
+                      </div>
+                      <div className="plan-shopping-name-col">
+                        <span className="plan-shopping-name" title={formatItem(item.item)}>
+                          {formatItem(item.item)}
+                        </span>
+                        {item.isPantry && (
+                          <span className="pantry-staple-tag">
+                            {t.pantryStapleBadge}
+                          </span>
+                        )}
+                        {item.isCustom && (
+                          <span className="custom-item-tag">
+                            {t.customItemBadge}
+                          </span>
+                        )}
+                      </div>
+                    </label>
+
+                    <div className="plan-shopping-right-col">
+                      {isEditing ? (
+                        <div className="inline-edit-wrap" onClick={(e) => e.stopPropagation()}>
+                          <input
+                            type="text"
+                            value={editingQuantityValue}
+                            onChange={(e) => setEditingQuantityValue(e.target.value)}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter') handleSaveEdit(item.item);
+                              if (e.key === 'Escape') setEditingItemKey(null);
+                            }}
+                            placeholder="e.g. 500g, 1 kg"
+                            className="inline-edit-input"
+                            autoFocus
+                          />
+                          <div className="inline-edit-presets">
+                            {['250g', '500g', '1 kg', '1 L', '1 pkt'].map((preset) => (
+                              <button
+                                key={preset}
+                                type="button"
+                                className="preset-btn"
+                                onClick={() => setEditingQuantityValue(preset)}
+                              >
+                                {preset}
+                              </button>
+                            ))}
+                          </div>
+                          <div className="inline-edit-actions">
+                            <button
+                              type="button"
+                              className="btn-save-edit"
+                              onClick={() => handleSaveEdit(item.item)}
+                              title={t.saveQuantity}
+                            >
+                              ✓
+                            </button>
+                            <button
+                              type="button"
+                              className="btn-cancel-edit"
+                              onClick={() => setEditingItemKey(null)}
+                              title={t.cancelEdit}
+                            >
+                              ✕
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="qty-display-wrap">
+                          <span
+                            className="plan-shopping-days editable-qty"
+                            title={`${t.quantityNeeded} (Click to edit)`}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleStartEdit(item.item, currentQty || '');
+                            }}
+                          >
+                            {t.quantityNeeded}: {currentQty || t.quantityNotSpecified}
+                            <span className="qty-edit-icon" aria-hidden="true">✏️</span>
+                          </span>
+
+                          {(item.isPantry || item.isCustom) && (
+                            <button
+                              type="button"
+                              className="btn-remove-shopping-item"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleRemoveUserItem(item.id || item.item);
+                              }}
+                              title={t.removeItem}
+                              aria-label={`Remove ${formatItem(item.item)}`}
+                            >
+                              ✕
+                            </button>
+                          )}
+                        </div>
+                      )}
                     </div>
-                    <span className="plan-shopping-name" title={formatItem(item.item)}>
-                      {formatItem(item.item)}
-                    </span>
-                  </label>
-                  <span className="plan-shopping-days">
-                    {t.quantityNeeded}: {item.quantity || t.quantityNotSpecified}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
+                  </li>
+                );
+              })}
+            </ul>
+
+            {/* Quick Add Custom Item Form */}
+            <div className="add-custom-item-bar glass-pane">
+              <input
+                type="text"
+                placeholder={t.itemNamePlaceholder}
+                value={newCustomItemName}
+                onChange={(e) => setNewCustomItemName(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') handleAddCustomItem(e);
+                }}
+                className="custom-item-name-input"
+              />
+              <input
+                type="text"
+                placeholder={t.itemQtyPlaceholder}
+                value={newCustomItemQty}
+                onChange={(e) => setNewCustomItemQty(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') handleAddCustomItem(e);
+                }}
+                className="custom-item-qty-input"
+              />
+              <button
+                type="button"
+                className="btn-primary custom-add-btn"
+                onClick={handleAddCustomItem}
+                disabled={!newCustomItemName.trim()}
+              >
+                {t.addCustomItem || '+ Add'}
+              </button>
+            </div>
+          </>
         )}
 
         {plan.length > 0 && analysis.pantryChecklist.length > 0 && (
@@ -593,15 +968,28 @@ export default function ShoppingListPage() {
                               </span>
                             </div>
 
-                            <span
-                              className={`pantry-stock-pill ${isChecked ? 'pill-in-pantry' : 'pill-check'}`}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                togglePantryChecked(item, e);
-                              }}
-                            >
-                              {isChecked ? `✓ ${t.inPantry}` : t.checkStock}
-                            </span>
+                            <div className="pantry-item-actions">
+                              <span
+                                className={`pantry-stock-pill ${isChecked ? 'pill-in-pantry' : 'pill-check'}`}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  togglePantryChecked(item, e);
+                                }}
+                              >
+                                {isChecked ? `✓ ${t.inPantry}` : t.checkStock}
+                              </span>
+                              <button
+                                type="button"
+                                className={`pantry-add-shopping-btn ${isPantryAddedToShopping(item) ? 'is-added' : ''}`}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  togglePantryInShoppingList(item, e);
+                                }}
+                                title={isPantryAddedToShopping(item) ? t.addedToShoppingList : t.addToShoppingList}
+                              >
+                                {isPantryAddedToShopping(item) ? t.addedToShoppingList : t.addToShoppingList}
+                              </button>
+                            </div>
                           </li>
                         );
                       })}

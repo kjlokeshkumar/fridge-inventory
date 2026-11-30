@@ -15,6 +15,11 @@ export interface SourashtraRecipeReference {
   sourceAttribution: string;
   youtubeUrl?: string;
   webUrl?: string;
+  additionalVideos?: {
+    source: string;
+    youtubeUrl: string;
+    webUrl?: string;
+  }[];
   category:
     | 'Ounty & Kolkar (Tangy Gravies)'
     | 'Ambat & Pitla (Rich Curries)'
@@ -29,6 +34,48 @@ export interface SourashtraRecipeReference {
   pantryAdditives: string[];
   bhurkoUsed?: string;
   processSteps: string[];
+}
+
+export function getCanonicalRecipeKey(r: { name: string; englishSubtitle?: string }): string {
+  const baseName = (r.name || '')
+    .toLowerCase()
+    .replace(/\s*\([^)]*\)/g, '')
+    .replace(/[^a-z0-9]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (!baseName && r.englishSubtitle) {
+    return r.englishSubtitle.toLowerCase().trim();
+  }
+  return baseName;
+}
+
+export function deduplicateSourashtraRecipes(recipes: SourashtraRecipeReference[]): SourashtraRecipeReference[] {
+  const canonicalMap = new Map<string, SourashtraRecipeReference>();
+  for (const r of recipes) {
+    const key = getCanonicalRecipeKey(r);
+    if (!canonicalMap.has(key)) {
+      canonicalMap.set(key, {
+        ...r,
+        additionalVideos: r.additionalVideos ? [...r.additionalVideos] : []
+      });
+    } else {
+      const existing = canonicalMap.get(key)!;
+      if (!existing.additionalVideos) existing.additionalVideos = [];
+      if (
+        r.youtubeUrl &&
+        r.youtubeUrl !== existing.youtubeUrl &&
+        !existing.additionalVideos.some((v) => v.youtubeUrl === r.youtubeUrl)
+      ) {
+        existing.additionalVideos.push({
+          source: r.sourceAttribution,
+          youtubeUrl: r.youtubeUrl,
+          webUrl: r.webUrl
+        });
+      }
+    }
+  }
+  return Array.from(canonicalMap.values());
 }
 
 export const MADURAI_SOURASHTRA_BHURKOS: SourashtraBhurko[] = [

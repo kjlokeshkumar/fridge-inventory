@@ -12,6 +12,9 @@ export interface ScannedFoodItemCandidate {
   quantity?: number;
   category?: string;
   expirationDate?: string | null;
+  needsReview?: boolean;
+  confidence?: string;
+  alternatives?: string[];
 }
 
 // Known compound food names that happen to contain words like "bottle", "pot", "pan", "cup", etc.
@@ -126,6 +129,9 @@ export function sanitizeAndFilterFoodItems(items: unknown): ScannedFoodItemCandi
         quantity: parsedQty,
         category: normalizedCat,
         expirationDate: item.expirationDate ? String(item.expirationDate).trim() : null,
+        needsReview: item.needsReview !== undefined ? Boolean(item.needsReview) : undefined,
+        confidence: item.confidence ? String(item.confidence) : undefined,
+        alternatives: Array.isArray(item.alternatives) ? item.alternatives.map(String) : undefined,
       });
     }
   }
