@@ -42,6 +42,7 @@ try {
         if ($Offline) {
             $gradleArguments += '--offline'
         }
+        $gradleArguments += 'clean'
         $gradleArguments += 'bundleRelease'
 
         & $gradleWrapper @gradleArguments
