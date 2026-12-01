@@ -177,6 +177,11 @@ export function getCanonicalRecipeKey(r: { name: string; englishSubtitle?: strin
     return 'mudha pongal';
   }
 
+  // Rava Pongal (collapse all variations into 'rava pongal')
+  if (text.includes('rava pongal')) {
+    return 'rava pongal';
+  }
+
   // Dhavra / Puli Pongal (collapse all variations into 'dhowra pongal')
   if (
     text.includes('dhowra') ||
@@ -277,6 +282,104 @@ export function getCanonicalRecipeKey(r: { name: string; englishSubtitle?: strin
   return baseName;
 }
 
+export function getCulinarySortOrder(r: SourashtraRecipeReference): number {
+  const name = (r.name || '').toLowerCase();
+  const sub = (r.englishSubtitle || '').toLowerCase();
+  const cat = (r.category || '').toLowerCase();
+  const text = `${name} ${sub} ${cat}`;
+
+  // 1. Ambat Bhaath & Rice Specialties (all grouped together)
+  if (
+    (text.includes('ambat') || text.includes('ambad') || text.includes('puliyodharai') || text.includes('puliyotharai') || text.includes('puliyodarai')) &&
+    (text.includes('bhaath') || text.includes('bhath') || text.includes('bath') || text.includes('puliyodharai') || text.includes('puliyotharai') || text.includes('puliyodarai'))
+  ) {
+    return 10;
+  }
+  if (text.includes('pongal')) {
+    if (text.includes('mudha') || text.includes('muddha') || text.includes('ven')) return 20;
+    if (text.includes('dhowra') || text.includes('dhaura') || text.includes('puli')) return 21;
+    if (text.includes('serki') || text.includes('sakkarai') || text.includes('gullu')) return 22;
+    if (text.includes('limbu') || text.includes('thoop') || text.includes('mhuri') || text.includes('muri')) return 23;
+    if (text.includes('rava')) return 24;
+    return 25;
+  }
+  if (
+    cat.includes('bhaath') || cat.includes('pongal') ||
+    text.includes('biryani') || text.includes('briyani') || text.includes('kuska') ||
+    text.includes('jeera rice') || text.includes('jeera bhaath') || text.includes('dasal') ||
+    text.includes('thali') || (text.includes('rice') && !cat.includes('bhairi'))
+  ) {
+    return 30;
+  }
+
+  // 2. Pilchar & Charu (All Rasams grouped together)
+  if (text.includes('joman pilchar')) return 100;
+  if (
+    cat.includes('pilchar') || cat.includes('charu') ||
+    text.includes('pilchar') || text.includes('rasam') ||
+    text.includes('charu') || text.includes('chaar') || text.includes('saar')
+  ) {
+    return 110;
+  }
+
+  // 3. Sambar (All Lentil Stews grouped together)
+  if (cat.includes('sambar') || text.includes('sambar') || text.includes('sambhar')) {
+    return 200;
+  }
+
+  // 4. Ounty & Kolkar (Tangy Gravies grouped together)
+  if (cat.includes('ounty') || cat.includes('kolkar') || text.includes('kolkar') || (text.includes('ounty') && !cat.includes('non-veg') && r.dietaryType !== 'Non-Veg')) {
+    if (text.includes('thakkali')) return 300;
+    if (text.includes('losan') || text.includes('poondu')) return 305;
+    if (text.includes('mula') || text.includes('mullangi') || text.includes('radish')) return 310;
+    if (text.includes('nalar doodh') || text.includes('coconut milk')) return 315;
+    if (text.includes('dheim') || text.includes('dhein') || text.includes('mor')) return 320;
+    return 330;
+  }
+
+  // 5. Ambat & Pitla (Rich Curries grouped together)
+  if (cat.includes('ambat') || cat.includes('pitla') || text.includes('ambat') || text.includes('pitla') || text.includes('kutkiri')) {
+    return 400;
+  }
+
+  // 6. Budith, Losto & Chutneys (All Chutneys and Mashes grouped together)
+  if (
+    cat.includes('budith') || cat.includes('losto') || cat.includes('chutney') ||
+    text.includes('budith') || text.includes('losto') || text.includes('chutney') ||
+    text.includes('chutni') || text.includes('thovaiyal') || text.includes('kootu') ||
+    text.includes('bhajji') || text.includes('rubbin')
+  ) {
+    return 500;
+  }
+
+  // 7. Bhairi, Appam, Tiffin & Traditional Sweets (All Tiffin & Sweets grouped together)
+  if (
+    cat.includes('bhairi') || cat.includes('appam') || cat.includes('sweet') || cat.includes('tiffin') ||
+    text.includes('dhowlo') || text.includes('halwa') || text.includes('laddu') || text.includes('kesari') ||
+    text.includes('diido') || text.includes('dosa') || text.includes('poori') || text.includes('bhairi') ||
+    text.includes('appam') || text.includes('paes')
+  ) {
+    return 600;
+  }
+
+  // 8. Non-Veg Ounty, Chaino & Kodhi (All Non-Veg grouped together)
+  if (
+    cat.includes('non-veg') || r.dietaryType === 'Non-Veg' || r.dietaryType === 'Eggitarian' ||
+    text.includes('chaino') || text.includes('koli') || text.includes('chicken') ||
+    text.includes('mutton') || text.includes('meen') || text.includes('fish') ||
+    text.includes('anda') || text.includes('egg')
+  ) {
+    return 700;
+  }
+
+  // 9. Bhurko & Spice Blends
+  if (text.includes('bhurko') || text.includes('burko') || text.includes('podi')) {
+    return 800;
+  }
+
+  return 999;
+}
+
 export function deduplicateSourashtraRecipes(recipes: SourashtraRecipeReference[]): SourashtraRecipeReference[] {
   const canonicalMap = new Map<string, SourashtraRecipeReference>();
   for (const r of recipes) {
@@ -302,7 +405,7 @@ export function deduplicateSourashtraRecipes(recipes: SourashtraRecipeReference[
       }
     }
   }
-  return Array.from(canonicalMap.values());
+  return Array.from(canonicalMap.values()).sort((a, b) => getCulinarySortOrder(a) - getCulinarySortOrder(b));
 }
 
 export const MADURAI_SOURASHTRA_BHURKOS: SourashtraBhurko[] = [
