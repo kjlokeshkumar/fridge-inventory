@@ -45,6 +45,39 @@ export function getCanonicalRecipeKey(r: { name: string; englishSubtitle?: strin
   if (nameL.includes('kovil puliyodharai')) return 'kovil puliyodharai';
   if (nameL.includes('kachchana ambat')) return 'kachchana ambat';
 
+  // Mudha Ambat Bhaath & Ambat Bhaath variations (merge duplicates into single master entry)
+  if (
+    (text.includes('ambat') || text.includes('ambad')) &&
+    (text.includes('bhaath') || text.includes('bhath') || text.includes('bath')) &&
+    !text.includes('dhowra')
+  ) {
+    return 'ambat bhaath';
+  }
+
+  // General Sourashtra Rasam variations (consolidate homestyle rasams, strictly preserving Joman Pilchar separately)
+  if (
+    !text.includes('joman') &&
+    !text.includes('koli') &&
+    !text.includes('chicken') &&
+    !text.includes('keera') &&
+    !text.includes('bhajji') &&
+    !text.includes('lemon') &&
+    !text.includes('limbu') &&
+    !text.includes('parupu') &&
+    !text.includes('paruppu') &&
+    !text.includes('bhurko') &&
+    !text.includes('bela') &&
+    !text.includes('pacha') &&
+    !text.includes('raw') &&
+    (text.includes('sourashtra rasam') ||
+      text.includes('quick rasam') ||
+      text.includes('instant pepper rasam') ||
+      text.includes('paati veetu rasam') ||
+      (r.name && r.name.trim().toLowerCase() === 'rasam'))
+  ) {
+    return 'sourashtra rasam';
+  }
+
   // Vangi Budith (Brinjal Chutney) variations
   if (
     (text.includes('vangi') || text.includes('brinjal') || text.includes('eggplant') || text.includes('kathirikai') || text.includes('katrika')) &&
@@ -101,9 +134,27 @@ export function getCanonicalRecipeKey(r: { name: string; englishSubtitle?: strin
     return 'bela ounty';
   }
 
-  // Mudha / Ven Pongal
-  if (text.includes('mudha pongal') || text.includes('ven pongal')) {
+  // Mudha / Ven Pongal (collapse all variations into 'mudha pongal')
+  if (
+    text.includes('mudha pongal') ||
+    text.includes('muddha pongal') ||
+    text.includes('ven pongal') ||
+    text.includes('muddha (ven) pongal') ||
+    (r.name && r.name.trim().toLowerCase() === 'pongal')
+  ) {
     return 'mudha pongal';
+  }
+
+  // Dhavra / Puli Pongal (collapse all variations into 'dhowra pongal')
+  if (
+    text.includes('dhowra') ||
+    text.includes('dhaura') ||
+    text.includes('dhavra') ||
+    (text.includes('puli') && text.includes('pongal'))
+  ) {
+    if (!text.includes('11 varieties') && !text.includes('thali')) {
+      return 'dhowra pongal';
+    }
   }
 
   // Dhowlo / Kozhukattai (Sweet Dumplings) variations
@@ -6909,8 +6960,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-rgMAm-hUlqU",
-    "name": "Sourashtra Dasal Lunch Menu",
-    "englishSubtitle": "Sourashtra Dasal Recipes • Sourashtra Dasal",
+    "name": "Sourashtra Dasal Lunch Thali (Grand Festive Feast)",
+    "englishSubtitle": "Grand Madurai Sourashtra Multi-Course Spread (Saadu, Sambar, Pilchar, Vangi Budith, Batata Roast & Curd)",
     "sourceAttribution": "Sugi cooks - SomethingDifferent, FOR ALL",
     "youtubeUrl": "https://www.youtube.com/watch?v=rgMAm-hUlqU",
     "webUrl": "https://sugi-writes.blogspot.com/search/label/Sourashtra%20Recipes",
@@ -6919,20 +6970,30 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "fridgeTriggers": [
       "Tomato",
       "Onion",
-      "Curry Leaves"
+      "Brinjal",
+      "Potato",
+      "Drumstick",
+      "Curry Leaves",
+      "Coriander Leaves"
     ],
     "pantryAdditives": [
-      "be/t13ugVJQ_Z4 ...",
-      "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Palm Jaggery / Karupatti or Gullu (1 cup)",
-      "Ghee (Thup — 3 tbsp), Cardamom, Cashews & Raisins"
+      "Raw Rice (Saadu — 2 cups)",
+      "Toor Dal (Tuvaram Bela — 1 cup) & Moong Dal (1/2 cup)",
+      "Tamarind (Ambat — medium lemon size)",
+      "Sambar Bhurko & Ounty Bhurko (2 tbsp each)",
+      "Pilchar Bhurko (1 tbsp)",
+      "Gingelly Oil (Nallennai) & Pure Ghee (Thup — 3 tbsp)",
+      "Mustard Seeds (Mhuri), Cumin (Jeera), Hing & Turmeric",
+      "Salt (Lenu — to taste)"
     ],
+    "bhurkoUsed": "Complete festive blend of Sambar Bhurko, Ounty Bhurko & Pilchar Bhurko",
     "processSteps": [
-      "Prep the fresh fridge ingredients (Tomato, Onion, Curry Leaves) by washing, chopping, and measuring as shown by Sugi cooks - SomethingDifferent, FOR ALL.",
-      "Gather the dry Madurai Sourashtra pantry additives: be/t13ugVJQ_Z4 ...; Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal; Palm Jaggery / Karupatti or Gullu (1 cup); Ghee (Thup — 3 tbsp), Cardamom, Cashews & Raisins.",
-      "Cook the raw rice (Saadu) and dal base to the traditional Madurai Sourashtra texture, then prepare the aromatic tempering or tamarind/jaggery reduction.",
-      "Incorporate the signature Sourashtra spice blend (traditional roasted spices & tamarind/dal stock) and simmer until the flavors meld and oil separates.",
-      "Finish with fresh coriander or a drizzle of sesame oil/ghee. Watch the full step-by-step video tutorial by Sugi cooks - SomethingDifferent, FOR ALL via the YouTube link above!"
+      "Steamed Rice & Dal: Wash and cook raw rice (Saadu) in one pot. In a pressure cooker, cook toor dal with turmeric and a drop of castor oil until silky and soft for the sambar and rasam bases.",
+      "Sengu-Vangi-Batata Sambar: In a brass uruli, simmer drumsticks, purple brinjals, shallots, and diced potatoes in tamarind water. Stir in cooked toor dal, 2 tbsp Sambar Bhurko, and temper with mustard, hing, and curry leaves in gingelly oil.",
+      "Joman Pilchar (Rasam): Extract thin tamarind water, add crushed ripe tomatoes, green chillies, garlic, and 1 tbsp Pilchar Bhurko. Bring to a single frothy simmer and temper with cumin seeds and curry leaves in hot ghee.",
+      "Vangi Budith (Brinjal Mash): Flame-roast whole brinjals until tender and charred; peel and mash with chopped onions, green chillies, tamarind extract, and mustard-urad dal tempering.",
+      "Batata Roast: Parboil potato cubes and pan-roast in cast iron with red chilli powder, turmeric, and gingelly oil until crispy and golden brown.",
+      "Assemble Festive Thali: Spread banana leaf and serve piping hot Saadu crowned with melted ghee and dal, surrounded by bowls of Sambar, Joman Pilchar, Vangi Budith, Batata Roast, crisp papad, and fresh curd."
     ]
   },
   {

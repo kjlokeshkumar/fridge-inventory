@@ -1024,13 +1024,231 @@ export function formatPairingNote(note: string, language: string): string {
   return note;
 }
 
+// Canonical Sourashtra Name / Tamil Variation title dictionary
+const SOURASHTRA_EN_TA_TITLES: Record<string, string> = {
+  // Gravies & Curries (Ounty, Kolkar, Ambat)
+  'thakkali ounty': 'Thakkali Ounty / Thakkali Kuzhambu',
+  'losan kolkar': 'Losan Kolkar / Poondu Kulambu',
+  'koduk ounty': 'Koduk Ounty / Pazhaya Sadham Kulambu',
+  'dheim ounty': 'Dheim Ounty / Mor Kulambu',
+  'dhein ounty': 'Dheim Ounty / Mor Kulambu',
+  'mithi kolkar': 'Mithi Kolkar / Vendhaya Kulambu',
+  'bela ounty': 'Bela Ounty / Paruppu Kulambu',
+  'nalar doodh ounty': 'Nalar Doodh Ounty / Thengai Paal Kuzhambu',
+  'sourashtra special coconut milk kulambhu': 'Nalar Doodh Ounty / Thengai Paal Kuzhambu',
+  'mula ambat': 'Mula Ambat / Mullangi Kulambu',
+  'mullangi kulambu': 'Mula Ambat / Mullangi Kulambu',
+  'vendaikai kulambu': 'Bhendi Ounty / Vendakkai Kulambu',
+  'karunakkelangu kulambu': 'Kandhakelangu Ounty / Karunaikizhangu Kulambu',
+  'paruppurundai kulambu': 'Bela Urunda Ounty / Paruppu Urundai Kulambu',
+  'urunda kozhambu in sourashtra': 'Bela Urunda Ounty / Urundai Kuzhambu',
+  'kathrikai murungakai kulambu': 'Sengu Vangi Ounty / Kathirikai Murungakkai Kulambu',
+  'nookal kulambu': 'Nookal Ounty / Nookal Kulambu',
+  'peerkangai kulambu': 'Goshtakayi Ounty / Peerkangai Kulambu',
+  'chicken kulambu': 'Koli Ounty / Kozhi Kulambu',
+  'chicken aumti': 'Koli Ounty / Kozhi Kulambu',
+  'sourashtra cauliflower kulambu': 'Cauliflower Ounty / Cauliflower Kulambu',
+  'beans & batata ambat': 'Beans Batata Ambat / Beans Urulaikilangu Sambar',
+  'kachchana ambat': 'Kachchana Ambat / Kondaikadalai Kulambu',
+  'kalla ambat': 'Kachchana Ambat / Kondaikadalai Kulambu',
+  'kachano ambat': 'Kachchana Ambat / Chana Kulambu',
+  'kallo kachenno ounty': 'Kachchana Ounty / Kala Chana Gravy',
+  'meal maker ambat': 'Meal Maker Ambat / Soya Chunk Curry',
+  'thakali kolambu': 'Thakkali Ounty / Thakkali Kuzhambu',
+  'sourashtra poondu kolambu': 'Losan Kolkar / Poondu Kulambu',
+  'sourashtra kolambu podi': 'Ounty Bhurko / Kulambu Podi',
+  'dhumbrastu kolkar': 'Dhumbrastu Kolkar / Vengaya Puli Kuzhambu',
+  'potato masala gravy': 'Batata Ambat / Urulaikilangu Masala',
+  'butter beans gravy': 'Jinnavara Ambat / Butter Beans Kulambu',
+  'sou sou samayal': 'Chou Chou Ambat / Chow Chow Kootu',
+  'four types of vegetable tamarind': 'Kadamba Ambat / Puli Kuzhambu',
+
+  // Budith, Losto & Chutneys
+  'vangi budith': 'Vangi Budith / Kathirikai Chutney',
+  'katrika chutney': 'Vangi Budith / Kathirikai Chutney',
+  'sourashtra pudina / kothmir losto': 'Pudina / Kothmir Losto / Pudina Thovaiyal',
+  'pudina / kothmir losto': 'Pudina / Kothmir Losto / Pudina Thovaiyal',
+  'sourashtra losto': 'Sourashtra Losto / Paruppu Thovaiyal',
+  'puthina chutni in sourashtra': 'Pudina Losto / Pudina Chutney',
+  'koththamalli chutni recipe in sourashtra': 'Koththamalli Losto / Kothamalli Chutney',
+  'koththamalli chutney': 'Koththamalli Losto / Kothamalli Chutney',
+  'thakkali chutney': 'Thakkali Chutney / Thakkali Chutney',
+  'hotel style losan chutni': 'Losan Chutni / Poondu Chutney',
+  'bela chutney': 'Bela Chutni / Kadalai Paruppu Chutney',
+  'mixture chutney': 'Mixture Chutney / Kadamba Chutney',
+  'bombay chutni': 'Bombay Chutni / Kadalai Maavu Chutney',
+  'sourashtra special chutney': 'Sourashtra Chutni / Madurai Chutney',
+  'coconut chutney made with chana dhal': 'Nalar Bela Chutni / Thengai Chutney',
+  'polte bhajji': 'Polte Bhajji / Keerai Masiyal',
+  'sourashtra keera kootu': 'Bhajji Kootu / Keerai Kootu',
+  'pudalangkai kootu in sourashtra': 'Pudalangai Kootu / Pudalangai Paruppu Kootu',
+  'pudalangai kootu': 'Pudalangai Kootu / Pudalangai Paruppu Kootu',
+  'nellika rubbin': 'Nellika Rubbin / Nellikai Oorugai',
+  'alla chutni': 'Alla Chutni / Inji Chutney',
+  'kandha chutney': 'Kandha Chutney / Vengaya Thanni Chutney',
+  'kovakai kutkiri': 'Kovakai Kutkiri / Kovakkai Poriyal',
+  'sivja udith': 'Sivja Budith / Sevai Mash',
+  'koula raitha in sourashtra': 'Koula Raitha / Vellarikkai Pachadi',
+  'no cook raw mango pachadi': 'Amba Pachadi / Mangai Pachadi',
+
+  // Pitla & Sambar
+  'sourashtra vangi / pavakkai pitla': 'Vangi Pavakkai Pitla / Pavakkai Kathirikai Pitlai',
+  'vangi pavakkai pitla': 'Vangi Pavakkai Pitla / Pavakkai Kathirikai Pitlai',
+  'sengu-vangi-batata-sambar': 'Sengu Vangi Batata Sambar / Murungakkai Kathirikai Sambar',
+  'brinjal, drum stick kuzhambu': 'Sengu Vangi Sambar / Murungakkai Kathirikai Sambar',
+  'neelambela sambar': 'Neelambela Sambar / Pasiparuppu Sambar',
+  'nilambela sambar': 'Neelambela Sambar / Pasiparuppu Sambar',
+  'paasiparuppu sambhar': 'Neelambela Sambar / Pasiparuppu Sambar',
+  'sourashtra tiffin sambar': 'Tiffin Sambar / Idli Sambar',
+  'sambaar': 'Sourashtra Sambar / Sambar',
+  'sambaar sadham': 'Sambar Bhaath / Bisibelabath',
+  'sambhar podi': 'Sambar Burko / Sambar Podi',
+  'sambar powder recipe,sambar podi in tamil,sourashtra sambaar burko,homemade sambar powder,masalapodi': 'Sambar Burko / Sambar Podi',
+  'quick and easy sambar - world famous recipes by sangeetha!  sambar  recipes': 'Sourashtra Sambar / Madurai Sambar',
+  'sambar - world famous recipes by sangeetha!': 'Sourashtra Sambar / Sambar',
+
+  // Pilchar & Charu
+  'joman pilchar': 'Joman Pilchar / Seeraga Milagu Rasam',
+  'bhajji keerai charu': 'Bhajji Charu / Keerai Thanni Sambar',
+  'bhajji chaar': 'Bhajji Charu / Keerai Rasam',
+  'keerai chaar': 'Bhajji Charu / Keerai Rasam',
+  'thakkali chaar': 'Thakkali Charu / Tomato Rasam',
+  'tomato saar': 'Thakkali Charu / Tomato Rasam',
+  'sourashtra instant pepper rasam': 'Miri Pilchar / Milagu Rasam',
+  'sourashtra quick rasam': 'Joman Pilchar / Thakkali Rasam',
+  'parupu rasam': 'Bela Pilchar / Paruppu Rasam',
+  'rasam': 'Joman Pilchar / Rasam',
+  'sourashtra rasam': 'Joman Pilchar / Sourashtra Rasam',
+  'rasa podi': 'Pilchar Bhurko / Rasam Podi',
+  'lemon rasam': 'Limbu Pilchar / Elumichai Rasam',
+  'paati veetu rasam': 'Madurai Pilchar / Gramathu Rasam',
+  'instant raw rasam': 'Pacha Pilchar / Pacha Rasam',
+  'healthy murungai keerai saaru': 'Sengu Bhajji Charu / Murungai Keerai Rasam',
+
+  // Bhaath & Pongal
+  'ambat bhaath & mudha ambat bhaath': 'Ambat Bhaath / Kovil Puliyodharai',
+  'ambat bhaath': 'Ambat Bhaath / Kovil Puliyodharai',
+  'muddha ambatbath': 'Mudha Ambat Bhaath / Puliyodharai',
+  'muddha ambad bhath': 'Mudha Ambat Bhaath / Puliyodharai',
+  'ambad bhaath': 'Ambat Bhaath / Puliyodharai',
+  'ambatbath ambat in sourashtra': 'Ambat Bhaath / Puliyodharai',
+  'puliyodarai': 'Ambat Bhaath / Puliyodharai',
+  'easy puliodharai': 'Ambat Bhaath / Puliyodharai',
+  'puliyotharai mix & puliyotharai': 'Ambat Bhaath / Puliyodharai',
+  'mudha pongal': 'Mudha Pongal / Ven Pongal',
+  'pongal': 'Mudha Pongal / Ven Pongal',
+  'serki bhaath & gullu pongal': 'Serki Bhaath / Sakkarai Pongal',
+  'cotton seed milk rice': 'Serki Bhaath / Paruthi Paal Sadam',
+  'dhowra pongal': 'Dhowra Pongal / Puli Pongal',
+  'puli pongal': 'Dhowra Pongal / Puli Pongal',
+  'muri pongal': 'Mhuri Pongal / Kadugu Thengai Sadam',
+  'limbu pongal, thoop pongal & mhuri pongal': 'Limbu Thoop Pongal / Elumichai Sadam',
+  'dhein pongal': 'Dheim Pongal / Thayir Sadam',
+  'doodhu pongal': 'Doodhum Pongal / Paal Pongal',
+  'green rice tomato pongal': 'Kothmir Thakkali Pongal / Tomato Sadam',
+  'rava pongal in tamil': 'Rava Pongal / Rava Pongal',
+  'rava pongal in sourashtra': 'Rava Pongal / Rava Pongal',
+  'kuska recipe in sourashtra': 'Kuska Bhaath / Madurai Kuska',
+  'madurai urad dal rice': 'Udidu Saadu / Ulundhu Sadam',
+  'vaangi bhaath': 'Vangi Bhaath / Kathirikai Sadam',
+  'jeera rice recipe,restaurant style jeera rice ,sourashtra,ghee rice, cumin rice,variety rice': 'Jeera Bhaath / Jeera Sadam',
+  'healthy broccoli pulao recipe': 'Broccoli Bhaath / Broccoli Pulao',
+  'madurai sourashtra variety rice platter (11 varieties bhaath thali)': 'Sourashtra Bhaath Thali / 11 Varieties Variety Rice Spread',
+  'madurai biryani': 'Madurai Biryani / Seeraga Samba Biryani',
+
+  // Bhairi, Appam & Sweets
+  'pangarapaan bhairi & nalar bhairi': 'Pangarapaan Bhairi / Mullumurungai Vadai',
+  'pangarappan bhairi': 'Pangarapan Bhairi / Mullumurungai Vadai',
+  'nalar bhairi': 'Nalar Bhairi / Thengai Vadai',
+  'miri bhairi': 'Miri Bhairi / Milagu Vadai',
+  'முள்ளு முருங்கை வடை madurai spl roadside snack': 'Pangarapan Bhairi / Mullumurungai Vadai',
+  'sourashtra kanji': 'Kenni Paes / Ulundhu Kanji',
+  'loni appam': 'Loni Appam / Karupatti Appam',
+  'coconut appam': 'Nalar Appam / Thengai Appam',
+  'sweet rava appam recipe': 'Rava Appam / Sweet Appam',
+  'ragi rava dosa in sourashtra language': 'Ragi Diido / Ragi Dosa',
+  'madurai sourashtra halwa': 'Madurai Halwa / Tirunelveli Halwa',
+  'sourashtra boondi laddu': 'Boondi Laddu / Madurai Laddu',
+  'semiya kesari': 'Semiya Kesari / Rava Kesari',
+  'semiya kesari recipe in tamil,vermicelli kesari,seviyaan kesari,,sweet recipes, sourashtra': 'Semiya Kesari / Vermicelli Kesari',
+  'rava uttapam,sooji uttappam,semolina uttapam,rava recipe, sourashtra,appe recipe': 'Rava Diido / Rava Uttapam',
+  'how to make tasty rava upma ❓': 'Rava Upma / Upma',
+  'with only 4 ingredients make yummy sweet bonda': 'Sweet Bonda / Inippu Bonda',
+  'maida ribbon snacks': 'Ribbon Pakoda / Ribbon Murukku',
+  'panchamrutha': 'Panchamrutham / Palani Panchamirtham',
+  'chenna burkho': 'Chenna Bhurko / Pottukadalai Podi',
+  'chenna bhurko': 'Chenna Bhurko / Pottukadalai Podi',
+  'baltin bhurko & khaaru bhurko': 'Baltin & Khaaru Bhurko / Marundhu Podi',
+
+  // Non-Veg
+  'sourashtra polte chaino (mutton uppu kari)': 'Polte Chaino / Mutton Uppu Kari',
+  'chaino kolkar (sourashtra mutton ounty)': 'Chaino Kolkar / Mutton Kulambu',
+  'chaiena ounty': 'Chaino Ounty / Mutton Kulambu',
+  'chaina avudi': 'Chaino Ounty / Mutton Kulambu',
+  'mutton chukka varuval in sourashtra': 'Chaino Sukka / Mutton Chukka',
+  'mutton peratal': 'Chaino Varuval / Mutton Pirattal',
+  'pepper mutton recipe': 'Miri Chaino Varuval / Pepper Mutton',
+  'mutton uppu kari': 'Chaino Uppu Kari / Mutton Uppu Kari',
+  'goat liver fry in sourashtra': 'Chaino Liver Fry / Eral Varuval',
+  'chicken ambat': 'Koli Ambat / Kozhi Kuzhambu',
+  'chettinad style chicken ounty in sourashtra': 'Chettinad Koli Ounty / Kozhi Kuzhambu',
+  'pepper chicken in sourashtra': 'Miri Koli Varuval / Pepper Chicken',
+  'chicken kurma in sourashtra': 'Koli Kurma / Kozhi Kurma',
+  'chicken kurma, chicken korma recipe in tamil, kozhi kurma, chicken recipes, sourashtra': 'Koli Kurma / Kozhi Kurma',
+  'ஈஸியா சிக்கன் கிரேவி ரெடி பன்றது எப்படி சௌராஷ்ட்ரா முறையில்': 'Koli Ounty / Kozhi Kuzhambu',
+  'thirukkai karuvadu gravy': 'Thirukkai Kodhi / Karuvattu Kuzhambu',
+  'sourashtrastyle karuvattu kuzhambu& karuvattu kothu varuval': 'Karuvadu Ounty / Karuvattu Kuzhambu',
+  'egg masala': 'Anda Roast / Muttai Roast'
+};
+
 export function formatDishTitle(title: string, language: string): string {
   if (!title) return '';
   if (language === 'English') {
-    // Clean up dual-script titles: "Losto(sourashtra)/புதினா தொவயல்" -> "Losto (Sourashtra Mint Chutney)"
-    let clean = title.replace(/\s*\/[\u0B80-\u0BFF\s]+/g, '');
-    clean = clean.replace(/Losto\(sourashtra\)/i, 'Losto (Sourashtra Mint Chutney)');
-    return clean.trim();
+    // Clean up dual-script titles: "Losto(sourashtra)/புதினா தொவயல்" -> "Losto"
+    let clean = title.replace(/\s*\/[\u0B80-\u0BFF\s]+/g, '').trim();
+    clean = clean.replace(/Losto\(sourashtra\)/i, 'Losto');
+
+    // 1. Direct dictionary match for Sourashtra Name / Tamil Variation
+    const low = clean.toLowerCase().trim();
+    if (SOURASHTRA_EN_TA_TITLES[low]) {
+      return SOURASHTRA_EN_TA_TITLES[low];
+    }
+
+    // 2. Combos joined by ' & ' or ' + '
+    if (clean.includes(' & ')) {
+      const parts = clean.split(' & ');
+      return parts.map((p) => formatDishTitle(p.trim(), 'English')).join(' & ');
+    }
+    if (clean.includes(' + ')) {
+      const parts = clean.split(' + ');
+      return parts.map((p) => formatDishTitle(p.trim(), 'English')).join(' + ');
+    }
+
+    // 3. Convert parenthetical subtitle: "Sourashtra Name (Tamil Subtitle)" -> "Sourashtra Name / Tamil Subtitle"
+    const paren = clean.match(/^([^(]+)\s*\(([^)]+)\)$/);
+    if (paren) {
+      let head = paren[1].trim();
+      let sub = paren[2].trim();
+      if (sub.includes('/')) {
+        const parts = sub.split('/').map((p) => p.trim());
+        sub = parts[parts.length - 1];
+      }
+      return `${head} / ${sub}`;
+    }
+
+    // 4. If already in dual format "Sourashtra / Tamil"
+    if (clean.includes(' / ')) {
+      return clean;
+    }
+
+    // 5. Keyword match in canonical titles
+    for (const [k, v] of Object.entries(SOURASHTRA_EN_TA_TITLES)) {
+      if (k.length > 6 && low.includes(k)) {
+        return v;
+      }
+    }
+
+    return clean;
   }
 
   // Tamil mode - enforce authentic Tamil script, never leave trailing English transliterations
