@@ -1227,7 +1227,7 @@ export function formatDishTitle(title: string, language: string): string {
     // 3. Convert parenthetical subtitle: "Sourashtra Name (Tamil Subtitle)" -> "Sourashtra Name / Tamil Subtitle"
     const paren = clean.match(/^([^(]+)\s*\(([^)]+)\)$/);
     if (paren) {
-      let head = paren[1].trim();
+      const head = paren[1].trim();
       let sub = paren[2].trim();
       if (sub.includes('/')) {
         const parts = sub.split('/').map((p) => p.trim());
