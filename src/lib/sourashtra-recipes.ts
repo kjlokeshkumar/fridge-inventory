@@ -127,6 +127,59 @@ export function getCanonicalRecipeKey(r: { name: string; englishSubtitle?: strin
     return 'pudina kothmir losto';
   }
 
+  // Thakkali Ounty (Tomato Kulambu)
+  if (
+    (text.includes('thakkali') || text.includes('tomato')) &&
+    (text.includes('ounty') || text.includes('amti') || text.includes('aunty') || text.includes('kuzhambu') || text.includes('kulambu') || text.includes('gravy')) &&
+    !text.includes('chutney') &&
+    !text.includes('chutni') &&
+    !text.includes('rice') &&
+    !text.includes('pongal')
+  ) {
+    return 'thakkali ounty';
+  }
+
+  // Mula Ambat (Radish Curry)
+  if (
+    (text.includes('mula') || text.includes('mullangi') || text.includes('radish')) &&
+    (text.includes('ambat') || text.includes('kulambu') || text.includes('kuzhambu') || text.includes('curry'))
+  ) {
+    return 'mula ambat';
+  }
+
+  // Nalar Doodh Ounty (Coconut Milk Kulambu)
+  if (
+    (text.includes('nalar doodh') || text.includes('coconut milk')) &&
+    (text.includes('ounty') || text.includes('amti') || text.includes('aunty') || text.includes('kulambu') || text.includes('kuzhambu'))
+  ) {
+    return 'nalar doodh ounty';
+  }
+
+  // Sourashtra Losto / Thovaiyal (non-mint coarse roasted lentil mash)
+  if (
+    (text.includes('losto') || text.includes('loshto') || text.includes('thovaiyal')) &&
+    !text.includes('pudina') &&
+    !text.includes('mint')
+  ) {
+    return 'sourashtra losto';
+  }
+
+  // Ounty Bhurko / Kulambu Podi
+  if (
+    (text.includes('ounty') || text.includes('avunti')) &&
+    (text.includes('bhurko') || text.includes('burko') || text.includes('burka'))
+  ) {
+    return 'ounty bhurko';
+  }
+
+  // Pilchar Bhurko / Rasam Podi
+  if (
+    (text.includes('pilchar') || text.includes('rasam')) &&
+    (text.includes('bhurko') || text.includes('burko'))
+  ) {
+    return 'pilchar bhurko';
+  }
+
   // Default clean normalization
   const baseName = (r.name || '')
     .toLowerCase()
@@ -1509,8 +1562,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-i6qHdvVFX4s",
-    "name": "Madurai’s Famous Sourashtra Street Food! 🇮🇳 11 Varieties of Authentic Homemade Rice Every Day",
-    "englishSubtitle": "Madurai’s Famous Sourashtra Street Food! 🇮🇳 11 Varieties of Authentic Homemade Rice Every Day",
+    "name": "Madurai Sourashtra Variety Rice Platter (11 Varieties Bhaath Thali)",
+    "englishSubtitle": "Authentic Madurai Variety Rice Spread (Puliyodharai, Lemon, Thakkali & Pongal)",
     "sourceAttribution": "AK Uncut",
     "youtubeUrl": "https://www.youtube.com/watch?v=i6qHdvVFX4s",
     "webUrl": "https://www.palkar.org/recipes/",

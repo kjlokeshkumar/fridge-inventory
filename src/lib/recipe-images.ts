@@ -20,6 +20,7 @@ const RECIPE_IMAGE_MAP: Record<string, string> = {
   // 2. Budith, Losto & Chutneys
   'vangi-budith': '/images/recipes/vangi-budith.jpg',
   'pudina-kothmir-losto': '/images/recipes/pudina-kothmir-losto.jpg',
+  'sourashtra-losto': '/images/recipes/sourashtra-losto.jpg',
   'polte-bhajji': '/images/recipes/polte-bhajji.jpg',
   'nellika-rubbin': '/images/recipes/nellika-rubbin.jpg',
   'alla-chutni': '/images/recipes/alla-chutni.jpg',
@@ -32,6 +33,8 @@ const RECIPE_IMAGE_MAP: Record<string, string> = {
   // 3. Ambat & Pitla (Rich Stews & Curries)
   'beans-batata-ambat': '/images/recipes/beans-batata-ambat.jpg',
   'kachchana-ambat': '/images/recipes/kachchana-ambat.jpg',
+  'mula-ambat': '/images/recipes/mula-ambat.jpg',
+  'nalar-doodh-ounty': '/images/recipes/nalar-doodh-ounty.jpg',
   'pavakkai-vangi-pitla': '/images/recipes/pavakkai-vangi-pitla.jpg',
   'kajali-ambat': '/images/recipes/kajali-ambat.jpg',
   'meal-maker-ambat': '/images/recipes/meal-maker-ambat.jpg',
@@ -89,14 +92,28 @@ export function getRecipeImageUrl(recipe?: {
   category?: string;
   id?: string;
   dietaryType?: string;
+  youtubeUrl?: string;
 }): string {
   if (!recipe) {
     return RECIPE_IMAGE_MAP['ambat-bhaath'];
   }
 
-  // 1. Direct match by recipe ID
+  // 1. Direct match by recipe ID in curated photography registry
   if (recipe.id && RECIPE_IMAGE_MAP[recipe.id]) {
     return RECIPE_IMAGE_MAP[recipe.id];
+  }
+
+  // 2. Direct match by original YouTube recipe source: 100% authentic, unique image from the dish's actual video
+  let vid: string | null = null;
+  if (recipe.youtubeUrl) {
+    const match = recipe.youtubeUrl.match(/(?:v=|\/embed\/|\/watch\?v=|\/v\/|youtu\.be\/|\/shorts\/)([a-zA-Z0-9_-]{11})/);
+    if (match) vid = match[1];
+  }
+  if (!vid && recipe.id && recipe.id.startsWith('yt-')) {
+    vid = recipe.id.replace('yt-', '');
+  }
+  if (vid) {
+    return `https://img.youtube.com/vi/${vid}/hqdefault.jpg`;
   }
 
   const title = (recipe.title || recipe.name || '').toLowerCase();
