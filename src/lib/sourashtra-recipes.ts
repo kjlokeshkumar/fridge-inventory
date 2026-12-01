@@ -94,6 +94,30 @@ export function getCanonicalRecipeKey(r: { name: string; englishSubtitle?: strin
     return 'losan kolkar';
   }
 
+  // Joman Pilchar (strictly 1 canonical master entry)
+  if (text.includes('joman')) {
+    return 'joman pilchar';
+  }
+
+  // Thakkali Charu / Tomato Saar variations (consolidate into single canonical 'thakkali charu')
+  if (
+    (text.includes('thakkali') && (text.includes('charu') || text.includes('chaar') || text.includes('saar'))) ||
+    text.includes('tomato saar') ||
+    text.includes('tomato saaru')
+  ) {
+    if (!text.includes('joman') && !text.includes('chutney') && !text.includes('chutni') && !text.includes('pongal')) {
+      return 'thakkali charu';
+    }
+  }
+
+  // Kandha Chutney / Onion Chutney variations (consolidate into single canonical 'kandha chutney')
+  if (
+    (text.includes('kandha') || text.includes('kanda') || text.includes('vengaya') || (text.includes('onion') && (text.includes('chutney') || text.includes('chutni')))) &&
+    (text.includes('chutney') || text.includes('chutni') || text.includes('thanni'))
+  ) {
+    return 'kandha chutney';
+  }
+
   // Ginger Chutney (Alla / Inji Chutney)
   if (
     (text.includes('alla') || text.includes('inji') || text.includes('ginger')) &&
@@ -132,6 +156,14 @@ export function getCanonicalRecipeKey(r: { name: string; englishSubtitle?: strin
   // Bela Ounty
   if ((text.includes('bela') || text.includes('paruppu')) && text.includes('ounty')) {
     return 'bela ounty';
+  }
+
+  // Dheim / Dhein Ounty (More Kulambu / Buttermilk Stew)
+  if (
+    (text.includes('dheim') || text.includes('dhein') || text.includes('mor') || text.includes('more')) &&
+    (text.includes('ounty') || text.includes('amti') || text.includes('aunty') || text.includes('kulambu') || text.includes('kuzhambu'))
+  ) {
+    return 'dheim ounty';
   }
 
   // Mudha / Ven Pongal (collapse all variations into 'mudha pongal')
