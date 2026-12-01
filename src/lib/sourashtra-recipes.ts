@@ -47,7 +47,7 @@ export function getCanonicalRecipeKey(r: { name: string; englishSubtitle?: strin
 
   // Vangi Budith (Brinjal Chutney) variations
   if (
-    (text.includes('vangi') || text.includes('brinjal') || text.includes('eggplant') || text.includes('kathirikai')) &&
+    (text.includes('vangi') || text.includes('brinjal') || text.includes('eggplant') || text.includes('kathirikai') || text.includes('katrika')) &&
     (text.includes('budith') || text.includes('bhudid') || text.includes('chutney') || text.includes('chutni') || text.includes('wedding'))
   ) {
     return 'vangi budith';
@@ -104,6 +104,27 @@ export function getCanonicalRecipeKey(r: { name: string; englishSubtitle?: strin
   // Mudha / Ven Pongal
   if (text.includes('mudha pongal') || text.includes('ven pongal')) {
     return 'mudha pongal';
+  }
+
+  // Dhowlo / Kozhukattai (Sweet Dumplings) variations
+  if (
+    text.includes('dhowlo') ||
+    text.includes('dhavolo') ||
+    text.includes('kozhukattai') ||
+    text.includes('kolakkattai') ||
+    text.includes('kandhullo')
+  ) {
+    return 'sourashtra dhowlo';
+  }
+
+  // Pudina / Mint Chutney variations
+  if (
+    (text.includes('pudina') || text.includes('puthina') || text.includes('mint')) &&
+    (text.includes('chutney') || text.includes('chutni') || text.includes('losto')) &&
+    !text.includes('koththamalli') &&
+    !text.includes('coriander')
+  ) {
+    return 'pudina kothmir losto';
   }
 
   // Default clean normalization
@@ -2044,7 +2065,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Sugi cooks - SomethingDifferent, FOR ALL",
     "youtubeUrl": "https://www.youtube.com/watch?v=Ze7sq_9WZuY",
     "webUrl": "https://sugi-writes.blogspot.com/search/label/Sourashtra%20Recipes",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Bhairi & Appam (Fritters & Tiffin)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Coconut",
@@ -2188,12 +2209,10 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Sugi cooks - SomethingDifferent, FOR ALL",
     "youtubeUrl": "https://www.youtube.com/watch?v=_1p-fNJoJNw",
     "webUrl": "https://sugi-writes.blogspot.com/search/label/Sourashtra%20Recipes",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Bhairi & Appam (Fritters & Tiffin)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
-      "Tomato",
-      "Onion",
-      "Curry Leaves"
+      "Coconut"
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
@@ -2244,7 +2263,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Sugi cooks - SomethingDifferent, FOR ALL",
     "youtubeUrl": "https://www.youtube.com/watch?v=hLTNczIjoPY",
     "webUrl": "https://sugi-writes.blogspot.com/search/label/Sourashtra%20Recipes",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Bhairi & Appam (Fritters & Tiffin)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Coconut",
@@ -5365,9 +5384,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "category": "Bhairi & Appam (Fritters & Tiffin)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
-      "Tomato",
-      "Onion",
-      "Curry Leaves"
+      "Coconut"
     ],
     "pantryAdditives": [
       "Idli Rice / Raw Rice (1 cup) & Urad Dal (2 tbsp)",
@@ -6987,12 +7004,10 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Buddy Recipes",
     "youtubeUrl": "https://www.youtube.com/watch?v=lruab7s_to4",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Bhairi & Appam (Fritters & Tiffin)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
-      "Tomato",
-      "Onion",
-      "Curry Leaves"
+      "Coconut"
     ],
     "pantryAdditives": [
       "5 cups sugar -1 cup caradamon powder ...",
@@ -7015,12 +7030,10 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Buddy Recipes",
     "youtubeUrl": "https://www.youtube.com/watch?v=S03us-rPjH4",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Bhairi & Appam (Fritters & Tiffin)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
-      "Tomato",
-      "Onion",
-      "Curry Leaves"
+      "Coconut"
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",

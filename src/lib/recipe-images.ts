@@ -25,6 +25,9 @@ const RECIPE_IMAGE_MAP: Record<string, string> = {
   'alla-chutni': '/images/recipes/alla-chutni.jpg',
   'kandha-chutney': '/images/recipes/kandha-chutney.jpg',
   'thakkali-chutney': '/images/recipes/thakkali-chutney.jpg',
+  'koththamalli-chutney': '/images/recipes/koththamalli-chutney.jpg',
+  'mixture-chutney': '/images/recipes/mixture-chutney.jpg',
+  'pudalangai-kootu': '/images/recipes/pudalangai-kootu.jpg',
 
   // 3. Ambat & Pitla (Rich Stews & Curries)
   'beans-batata-ambat': '/images/recipes/beans-batata-ambat.jpg',
@@ -48,6 +51,7 @@ const RECIPE_IMAGE_MAP: Record<string, string> = {
 
   // 6. Sambar (Lentil Stews)
   'sengu-vangi-batata-sambar': '/images/recipes/sengu-vangi-batata-sambar.jpg',
+  'neelambela-sambar': '/images/recipes/neelambela-sambar.jpg',
 
   // 7. Bhairi, Appam, Tiffin & Traditional Sweets
   'dosa-diido': '/images/recipes/dosa-diido.jpg',
@@ -70,7 +74,12 @@ const RECIPE_IMAGE_MAP: Record<string, string> = {
   'anda-curry-gravy': '/images/recipes/anda-curry-gravy.jpg',
   'egg-masala-roast': '/images/recipes/egg-masala-roast.jpg',
   'yt-tLjjax6kRLU': '/images/recipes/anda-curry-gravy.jpg',
-  'yt-X3RBvxeoQfY': '/images/recipes/egg-masala-roast.jpg'
+  'yt-X3RBvxeoQfY': '/images/recipes/egg-masala-roast.jpg',
+  'yt-54yiKkSjHJo': '/images/recipes/neelambela-sambar.jpg',
+  'yt-gvL7Ok-YzkU': '/images/recipes/pudalangai-kootu.jpg',
+  'yt-6Dt-xmDvgPY': '/images/recipes/koththamalli-chutney.jpg',
+  'yt-r9q0D7X-FGk': '/images/recipes/mixture-chutney.jpg',
+  'yt-EcwwLF1oIf0': '/images/recipes/sengu-vangi-batata-sambar.jpg'
 };
 
 export function getRecipeImageUrl(recipe?: {
@@ -107,8 +116,14 @@ export function getRecipeImageUrl(recipe?: {
     title.includes('thovaiyal') ||
     title.includes('thokku')
   ) {
-    if (fullText.includes('vangi') || fullText.includes('brinjal') || fullText.includes('eggplant')) {
+    if (fullText.includes('vangi') || fullText.includes('brinjal') || fullText.includes('eggplant') || fullText.includes('katrika')) {
       return RECIPE_IMAGE_MAP['vangi-budith'];
+    }
+    if (fullText.includes('koththamalli') || fullText.includes('kothamalli') || fullText.includes('coriander chutn')) {
+      return RECIPE_IMAGE_MAP['koththamalli-chutney'];
+    }
+    if (fullText.includes('mixture')) {
+      return RECIPE_IMAGE_MAP['mixture-chutney'];
     }
     if (fullText.includes('thakkali') || fullText.includes('tomato')) {
       return RECIPE_IMAGE_MAP['thakkali-chutney'];
@@ -119,7 +134,7 @@ export function getRecipeImageUrl(recipe?: {
     if (fullText.includes('kandha') || fullText.includes('onion') || fullText.includes('losan') || fullText.includes('garlic')) {
       return RECIPE_IMAGE_MAP['kandha-chutney'];
     }
-    if (fullText.includes('nellika') || fullText.includes('amla') || fullText.includes('gooseberry') || fullText.includes('rubbin')) {
+    if (fullText.includes('nellika') || fullText.includes('amla') || fullText.includes('gooseberry') || fullText.includes('rubbin') || fullText.includes('pickle')) {
       return RECIPE_IMAGE_MAP['nellika-rubbin'];
     }
     if (fullText.includes('keerai') || fullText.includes('spinach') || fullText.includes('polte') || fullText.includes('greens')) {
@@ -129,7 +144,10 @@ export function getRecipeImageUrl(recipe?: {
   }
 
   // 3. Sambar (Lentil Stews)
-  if (category.includes('sambar') || title.includes('sambar')) {
+  if (category.includes('sambar') || title.includes('sambar') || title.includes('sambhar')) {
+    if (fullText.includes('nilam') || fullText.includes('neelam') || fullText.includes('paasi') || fullText.includes('moong')) {
+      return RECIPE_IMAGE_MAP['neelambela-sambar'];
+    }
     return RECIPE_IMAGE_MAP['sengu-vangi-batata-sambar'];
   }
 
@@ -234,7 +252,10 @@ export function getRecipeImageUrl(recipe?: {
 
   // 8. Ambat & Pitla (Rich Curries)
   if (category.includes('ambat') || category.includes('pitla')) {
-    if (fullText.includes('pavakkai') || fullText.includes('bitter gourd')) {
+    if (fullText.includes('pudalangai') || fullText.includes('pudalangkai') || fullText.includes('snake gourd') || fullText.includes('kootu')) {
+      return RECIPE_IMAGE_MAP['pudalangai-kootu'];
+    }
+    if (fullText.includes('pavakkai') || fullText.includes('bitter gourd') || fullText.includes('pitla')) {
       return RECIPE_IMAGE_MAP['pavakkai-vangi-pitla'];
     }
     if (fullText.includes('beans') || fullText.includes('batata') || fullText.includes('potato') || fullText.includes('urulaikilangu')) {
@@ -254,6 +275,9 @@ export function getRecipeImageUrl(recipe?: {
 
   // 9. Ounty & Kolkar (Tangy Gravies)
   if (category.includes('ounty') || category.includes('kolkar')) {
+    if ((fullText.includes('drumstick') || fullText.includes('drum stick') || fullText.includes('sengu')) && (fullText.includes('brinjal') || fullText.includes('vangi') || fullText.includes('batata'))) {
+      return RECIPE_IMAGE_MAP['sengu-vangi-batata-sambar'];
+    }
     if (fullText.includes('dheim') || fullText.includes('curd') || fullText.includes('buttermilk') || fullText.includes('mor')) {
       return RECIPE_IMAGE_MAP['dheim-ounty'];
     }
