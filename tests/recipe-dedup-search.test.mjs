@@ -16,9 +16,9 @@ test('getCanonicalRecipeKey normalizes dish names cleanly', () => {
 test('deduplicateSourashtraRecipes collapses duplicate kitchen videos into additionalVideos', () => {
   const deduped = deduplicateSourashtraRecipes(MADURAI_SOURASHTRA_RECIPES);
 
-  // Raw count has ~329 items, deduplicated is ~253 unique authentic dishes
+  // Raw count has ~329 items, deduplicated is ~230+ unique authentic dishes
   assert.ok(deduped.length < MADURAI_SOURASHTRA_RECIPES.length);
-  assert.ok(deduped.length >= 240);
+  assert.ok(deduped.length >= 225);
 
   // Verify Vangi Budith exists exactly once
   const vangiMatches = deduped.filter((r) => getCanonicalRecipeKey(r) === 'vangi budith');

@@ -66,7 +66,11 @@ const RECIPE_IMAGE_MAP: Record<string, string> = {
   'sugi-pilchar-bhurko-chicken-varuval': '/images/recipes/sugi-pilchar-bhurko-chicken-varuval.jpg',
   'jaleela-koli-ounty': '/images/recipes/jaleela-koli-ounty.jpg',
   'meen-karuvadu-kodhi': '/images/recipes/meen-karuvadu-kodhi.jpg',
-  'anda-ounty': '/images/recipes/anda-ounty.jpg'
+  'anda-ounty': '/images/recipes/anda-ounty.jpg',
+  'anda-curry-gravy': '/images/recipes/anda-curry-gravy.jpg',
+  'egg-masala-roast': '/images/recipes/egg-masala-roast.jpg',
+  'yt-tLjjax6kRLU': '/images/recipes/anda-curry-gravy.jpg',
+  'yt-X3RBvxeoQfY': '/images/recipes/egg-masala-roast.jpg'
 };
 
 export function getRecipeImageUrl(recipe?: {
@@ -175,6 +179,12 @@ export function getRecipeImageUrl(recipe?: {
   // 6. Non-Veg Ounty, Chaino & Kodhi
   if (category.includes('non-veg') || recipe.dietaryType === 'Non-Veg' || recipe.dietaryType === 'Eggitarian') {
     if (/\b(anda|eggs?|muttai)\b/i.test(fullText)) {
+      if (fullText.includes('roast') || fullText.includes('masala') || fullText.includes('thokku') || fullText.includes('varuval')) {
+        return RECIPE_IMAGE_MAP['egg-masala-roast'];
+      }
+      if (fullText.includes('gravy') || fullText.includes('curry')) {
+        return RECIPE_IMAGE_MAP['anda-curry-gravy'];
+      }
       return RECIPE_IMAGE_MAP['anda-ounty'];
     }
     if (
