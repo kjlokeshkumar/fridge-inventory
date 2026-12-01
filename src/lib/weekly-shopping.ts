@@ -257,7 +257,31 @@ function formatQuantity(amount: number, unit: string): string {
 }
 
 export function extractCanonicalPantryItems(rawAdditive: string): string[] {
-  if (!rawAdditive || rawAdditive.startsWith('Channel Ingredient Note:')) return [];
+  if (!rawAdditive) return [];
+  const lowerAdditive = rawAdditive.toLowerCase();
+  
+  // Ignore descriptive notes, social media links, serving suggestions, etc.
+  const NON_PANTRY_PATTERNS = [
+    'also goes',
+    'goes well',
+    'serve with',
+    'best with',
+    'channel ingredient',
+    'my hobby',
+    'we are pleased',
+    'it tastes',
+    'in sourashtra',
+    'for instructions',
+    'subscribe',
+    'video available',
+    'http',
+    'www',
+    '.com',
+    '.org'
+  ];
+  if (NON_PANTRY_PATTERNS.some((pat) => lowerAdditive.includes(pat))) {
+    return [];
+  }
 
   // Remove parenthesis and notes (e.g. quantities, "optional", etc.)
   const cleaned = rawAdditive.replace(/\(.*?\)/g, '').trim();
@@ -272,6 +296,8 @@ export function extractCanonicalPantryItems(rawAdditive: string): string[] {
 
   for (const token of tokens) {
     const lower = token.toLowerCase();
+    if (NON_PANTRY_PATTERNS.some((pat) => lower.includes(pat))) continue;
+    if (token.length > 35 || token.split(/\s+/).length > 4) continue;
 
     if (lower.includes('mustard') || lower.includes('kadugu')) {
       results.push('Mustard Seeds');
@@ -355,7 +381,7 @@ export function extractCanonicalPantryItems(rawAdditive: string): string[] {
       results.push('Sugar');
     } else if (lower.includes('salt') || lower.includes('lenu')) {
       results.push('Salt');
-    } else if (token.length > 2) {
+    } else if (token.length > 2 && !/^(also|serve|goes|best|with|for|and|or)\b/i.test(token)) {
       results.push(token);
     }
   }

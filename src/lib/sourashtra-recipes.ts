@@ -1317,7 +1317,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "pantryAdditives": [
       "Puliyodharai Tamarind - 1 kg Raw Rice - 1.5 kg Curry Leaves - As ...",
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -1345,7 +1345,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -1372,7 +1372,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "We are pleased to present a vegetarian dish that offers the rich, savory texture typically ...",
       "Toor Dal (Tuvaram Bela) or Chana Dal (Harbara Bela — 1/2 cup)",
       "Ounty Bhurko or Sambar Bhurko (1.5–2 tbsp)",
       "Tamarind (small gooseberry size), Turmeric & Hing",
@@ -1433,7 +1432,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -1537,7 +1536,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=gbExWbozBjQ",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Bhairi & Appam (Fritters & Tiffin)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Milk",
@@ -1545,7 +1544,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -1692,7 +1691,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -1778,7 +1777,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "In Sourashtra, this recipe is called \"Loshto\". The main ingredients are ...",
       "Chana Dal or Toor Dal (1 tbsp) & Dry Red Chillies (5–8)",
       "Tamarind (small piece) & Asafoetida (Hing — 1/4 tsp)",
       "Mustard Seeds, Urad Dal & Gingelly Oil (for tempering)",
@@ -1808,7 +1806,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -1835,7 +1833,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "yummysourashtra.com.",
+      "Rock Salt (Lenu — to taste)",
       "Ounty Bhurko / Sourashtra Kulambu Podi (2–3 tbsp)",
       "Tamarind (Ambat — small lemon size)",
       "Gingelly / Sesame Oil (2–3 tbsp)",
@@ -1867,7 +1865,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -1985,7 +1983,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -2004,7 +2002,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Sugi cooks - SomethingDifferent, FOR ALL",
     "youtubeUrl": "https://www.youtube.com/watch?v=pM3CsN9W5Gw",
     "webUrl": "https://sugi-writes.blogspot.com/search/label/Sourashtra%20Recipes",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Ounty & Kolkar (Tangy Gravies)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Curry Leaves",
@@ -2012,7 +2010,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Milk"
     ],
     "pantryAdditives": [
-      "Also goes well with idli/dosa/chapathi/idiyappam/appam.",
       "Ounty Bhurko / Sourashtra Kulambu Podi (2–3 tbsp)",
       "Tamarind (Ambat — small lemon size)",
       "Gingelly / Sesame Oil (2–3 tbsp)",
@@ -2035,7 +2032,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Sugi cooks - SomethingDifferent, FOR ALL",
     "youtubeUrl": "https://www.youtube.com/watch?v=i9x_zuxB4xQ",
     "webUrl": "https://sugi-writes.blogspot.com/search/label/Sourashtra%20Recipes",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Budith, Losto & Polte (Chutneys/Masiyal)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Coconut",
@@ -2044,7 +2041,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "pantryAdditives": [
       "This style of paruppu ...",
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -2071,7 +2068,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "Channel Ingredient Note: Traditional Vendhaya Kulambu! Healthy fenugreek seeds gravy! Sourashtra Mithi Kolgar!",
       "Ounty Bhurko / Sourashtra Kulambu Podi (2–3 tbsp)",
       "Tamarind (Ambat — small lemon size)",
       "Gingelly / Sesame Oil (2–3 tbsp)",
@@ -2100,7 +2096,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "Channel Ingredient Note: Sourashtra Baltin Bhurko, a special post delivery curry powder prepared with 14 medicinal ingredients!",
       "Ounty Bhurko / Sourashtra Kulambu Podi (2–3 tbsp)",
       "Tamarind (Ambat — small lemon size)",
       "Gingelly / Sesame Oil (2–3 tbsp)",
@@ -2132,7 +2127,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -2160,7 +2155,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -2188,7 +2183,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "pantryAdditives": [
       "I always prefer to prepare ...",
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -2215,7 +2210,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "Channel Ingredient Note: Sourashtra Khaaru Bhurko, a special post delivery digestion powder prepared with 11 medicinal ingredients!",
       "Ounty Bhurko / Sourashtra Kulambu Podi (2–3 tbsp)",
       "Tamarind (Ambat — small lemon size)",
       "Gingelly / Sesame Oil (2–3 tbsp)",
@@ -2246,7 +2240,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "It tastes best with any spicy kuzhambu ...",
       "Ounty Bhurko / Sourashtra Kulambu Podi (2–3 tbsp)",
       "Tamarind (Ambat — small lemon size)",
       "Gingelly / Sesame Oil (2–3 tbsp)",
@@ -2453,7 +2446,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -2664,7 +2657,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -2693,7 +2686,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "pantryAdditives": [
       "25 small houko Red chili 4 Peanut and channa dhal.",
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -2721,7 +2714,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -2747,7 +2740,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -2807,7 +2800,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -2835,7 +2828,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -2893,7 +2886,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "pantryAdditives": [
       "Only few items required, Ready in 15 minutes. Can be served with coconut chutney. Tasty and healthy.",
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -2977,7 +2970,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "Channel Ingredient Note: Rasam II (Joman Pilchaar)",
       "Pilchar Bhurko / Sourashtra Rasam Podi (1.5–2 tbsp)",
       "Tamarind Extract (Ambat) & Cooked Toor Dal Water",
       "Black Pepper (Miri), Cumin Seeds (Jeera) & Hing",
@@ -3426,7 +3418,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "pantryAdditives": [
       "5 to 2 cups+ as needed Turmeric powder-1/4 tsp Roasted fenugreek ...",
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -3454,7 +3446,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -3482,7 +3474,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -3509,9 +3501,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "Channel Ingredient Note: Puliady's Kitchen!",
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -3540,7 +3531,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "pantryAdditives": [
       ".. Thanks for watching and for your support..",
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -3568,7 +3559,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -3597,7 +3588,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "pantryAdditives": [
       "A recipe unique to Sourashtra cuisine, called in Sourashtra ...",
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -3625,7 +3616,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "pantryAdditives": [
       "அது என்ன தக்காளி பொங்கல். இதை தக்காளி ...",
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -3653,7 +3644,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -3681,7 +3672,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -3710,7 +3701,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "pantryAdditives": [
       "அதாவது ...",
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -3738,7 +3729,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -3766,7 +3757,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -3794,7 +3785,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -3925,7 +3916,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "It's Cooking Time",
     "youtubeUrl": "https://www.youtube.com/watch?v=M9eOJyvpTB4",
     "webUrl": "https://www.abiscookbook.com/vangi-bhudid-eggplant-chutney-sourashtra-style/",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Budith, Losto & Polte (Chutneys/Masiyal)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Ginger",
@@ -3933,7 +3924,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -4259,7 +4250,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "Channel Ingredient Note: Losto (Pudhina Thuvaiyal)",
       "Chana Dal or Toor Dal (1 tbsp) & Dry Red Chillies (5–8)",
       "Tamarind (small piece) & Asafoetida (Hing — 1/4 tsp)",
       "Mustard Seeds, Urad Dal & Gingelly Oil (for tempering)",
@@ -4319,7 +4309,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -4407,7 +4397,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Idli Rice / Raw Rice (1 cup) & Urad Dal (2 tbsp)",
-      "Black Pepper, Cumin Seeds (or Palm Jaggery / Gullu for sweet Appam/Dhowlo)",
+      "Black Pepper & Cumin Seeds",
       "Chenna Bhurko (Pottukadalai Podi, for serving with Bhairi)",
       "Gingelly Oil / Ghee & Salt (Lenu)"
     ],
@@ -4555,7 +4545,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -4620,7 +4610,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -5013,7 +5003,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=6Dt-xmDvgPY",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Budith, Losto & Polte (Chutneys/Masiyal)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -5024,7 +5014,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -5051,7 +5041,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -5078,7 +5068,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -5097,7 +5087,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=1w21dQSeSwA",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Budith, Losto & Polte (Chutneys/Masiyal)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -5106,9 +5096,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "Channel Ingredient Note: Losan(Garlic) 12 pieces Onion- half of (garlic)losan Tomato- 1 big red chilli -6 Kashmiri chilli- 3-4 for color(its optional)",
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -5127,7 +5116,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=G7JaJvUPbhM",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Budith, Losto & Polte (Chutneys/Masiyal)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -5136,7 +5125,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -5155,7 +5144,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=GeGWN69IGQQ",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Budith, Losto & Polte (Chutneys/Masiyal)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -5167,7 +5156,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -5186,7 +5175,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=r9q0D7X-FGk",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Budith, Losto & Polte (Chutneys/Masiyal)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -5198,7 +5187,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -5217,7 +5206,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=Fjbu4eb49IE",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Budith, Losto & Polte (Chutneys/Masiyal)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -5226,7 +5215,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -5282,9 +5271,9 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "youtube.com/editor)",
+      "Sesame Oil / Ghee (to taste)",
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -5312,7 +5301,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Idli Rice / Raw Rice (1 cup) & Urad Dal (2 tbsp)",
-      "Black Pepper, Cumin Seeds (or Palm Jaggery / Gullu for sweet Appam/Dhowlo)",
+      "Black Pepper & Cumin Seeds",
       "Chenna Bhurko (Pottukadalai Podi, for serving with Bhairi)",
       "Gingelly Oil / Ghee & Salt (Lenu)"
     ],
@@ -5547,9 +5536,9 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "yummysourashtra.com.",
+      "Rock Salt (Lenu — to taste)",
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -5577,7 +5566,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -5665,7 +5654,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Idli Rice / Raw Rice (1 cup) & Urad Dal (2 tbsp)",
-      "Black Pepper, Cumin Seeds (or Palm Jaggery / Gullu for sweet Appam/Dhowlo)",
+      "Black Pepper & Cumin Seeds",
       "Chenna Bhurko (Pottukadalai Podi, for serving with Bhairi)",
       "Gingelly Oil / Ghee & Salt (Lenu)"
     ],
@@ -5928,7 +5917,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "yummysourashtra.com.",
+      "Rock Salt (Lenu — to taste)",
       "Ounty Bhurko / Sourashtra Kulambu Podi (2–3 tbsp)",
       "Tamarind (Ambat — small lemon size)",
       "Gingelly / Sesame Oil (2–3 tbsp)",
@@ -5946,19 +5935,19 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-Y-l1rJvC50A",
-    "name": "Kandhullo (Kolakkattai)",
-    "englishSubtitle": "Kandhullo (Kolakkattai)",
+    "name": "Kandhullo (Sourashtra Kolakkattai)",
+    "englishSubtitle": "Traditional Steamed Dumplings (Kozhukattai)",
     "sourceAttribution": "Yummy Sourashtra",
     "youtubeUrl": "https://www.youtube.com/watch?v=Y-l1rJvC50A",
     "webUrl": "http://www.yummysourashtra.com/",
-    "category": "Non-Veg Ounty, Chaino & Kodhi",
-    "dietaryType": "Non-Veg",
+    "category": "Bhairi & Appam (Fritters & Tiffin)",
+    "dietaryType": "Vegetarian",
     "fridgeTriggers": [
-      "Mutton",
+      "Coconut",
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "com/kandhullo-kolakkattai/ for Instructions.",
+      "Rice Flour (2 cups)",
       "Ounty Bhurko / Sourashtra Kulambu Podi (2–3 tbsp)",
       "Tamarind (Ambat — small lemon size)",
       "Gingelly / Sesame Oil (2–3 tbsp)",
@@ -6078,7 +6067,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -6105,7 +6094,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -6372,7 +6361,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Idli Rice / Raw Rice (1 cup) & Urad Dal (2 tbsp)",
-      "Black Pepper, Cumin Seeds (or Palm Jaggery / Gullu for sweet Appam/Dhowlo)",
+      "Black Pepper & Cumin Seeds",
       "Chenna Bhurko (Pottukadalai Podi, for serving with Bhairi)",
       "Gingelly Oil / Ghee & Salt (Lenu)"
     ],
@@ -6822,7 +6811,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Idli Rice / Raw Rice (1 cup) & Urad Dal (2 tbsp)",
-      "Black Pepper, Cumin Seeds (or Palm Jaggery / Gullu for sweet Appam/Dhowlo)",
+      "Black Pepper & Cumin Seeds",
       "Chenna Bhurko (Pottukadalai Podi, for serving with Bhairi)",
       "Gingelly Oil / Ghee & Salt (Lenu)"
     ],
@@ -6909,7 +6898,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -6965,7 +6954,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -6993,7 +6982,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Idli Rice / Raw Rice (1 cup) & Urad Dal (2 tbsp)",
-      "Black Pepper, Cumin Seeds (or Palm Jaggery / Gullu for sweet Appam/Dhowlo)",
+      "Black Pepper & Cumin Seeds",
       "Chenna Bhurko (Pottukadalai Podi, for serving with Bhairi)",
       "Gingelly Oil / Ghee & Salt (Lenu)"
     ],
@@ -7020,7 +7009,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      ".. Sadham | மதுரை Special பருத்தி பால் சாதம் | Sekki Bath | Palkar Recipe | Buddy Recipes This traditional ...",
+      "Raw Rice (Pachari) & Cardamom",
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
       "Palm Jaggery / Karupatti or Gullu (1 cup)",
       "Ghee (Thup — 3 tbsp), Cardamom, Cashews & Raisins"
@@ -7049,7 +7038,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -7076,7 +7065,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Idli Rice / Raw Rice (1 cup) & Urad Dal (2 tbsp)",
-      "Black Pepper, Cumin Seeds (or Palm Jaggery / Gullu for sweet Appam/Dhowlo)",
+      "Black Pepper & Cumin Seeds",
       "Chenna Bhurko (Pottukadalai Podi, for serving with Bhairi)",
       "Gingelly Oil / Ghee & Salt (Lenu)"
     ],
@@ -7434,7 +7423,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Idli Rice / Raw Rice (1 cup) & Urad Dal (2 tbsp)",
-      "Black Pepper, Cumin Seeds (or Palm Jaggery / Gullu for sweet Appam/Dhowlo)",
+      "Black Pepper & Cumin Seeds",
       "Chenna Bhurko (Pottukadalai Podi, for serving with Bhairi)",
       "Gingelly Oil / Ghee & Salt (Lenu)"
     ],
@@ -7463,7 +7452,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Idli Rice / Raw Rice (1 cup) & Urad Dal (2 tbsp)",
-      "Black Pepper, Cumin Seeds (or Palm Jaggery / Gullu for sweet Appam/Dhowlo)",
+      "Black Pepper & Cumin Seeds",
       "Chenna Bhurko (Pottukadalai Podi, for serving with Bhairi)",
       "Gingelly Oil / Ghee & Salt (Lenu)"
     ],
@@ -7552,7 +7541,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "pantryAdditives": [
       "Easy and tasty. Only few ingredients required. Quick and simple. Try it and comment how was it. Like, share ...",
       "Idli Rice / Raw Rice (1 cup) & Urad Dal (2 tbsp)",
-      "Black Pepper, Cumin Seeds (or Palm Jaggery / Gullu for sweet Appam/Dhowlo)",
+      "Black Pepper & Cumin Seeds",
       "Chenna Bhurko (Pottukadalai Podi, for serving with Bhairi)",
       "Gingelly Oil / Ghee & Salt (Lenu)"
     ],
@@ -7580,7 +7569,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -7607,7 +7596,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -7756,7 +7745,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -7814,7 +7803,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -7957,7 +7946,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Idli Rice / Raw Rice (1 cup) & Urad Dal (2 tbsp)",
-      "Black Pepper, Cumin Seeds (or Palm Jaggery / Gullu for sweet Appam/Dhowlo)",
+      "Black Pepper & Cumin Seeds",
       "Chenna Bhurko (Pottukadalai Podi, for serving with Bhairi)",
       "Gingelly Oil / Ghee & Salt (Lenu)"
     ],
@@ -8104,7 +8093,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "pantryAdditives": [
       "which will be made at all festival.it also be servedalong ...",
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -8132,7 +8121,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Idli Rice / Raw Rice (1 cup) & Urad Dal (2 tbsp)",
-      "Black Pepper, Cumin Seeds (or Palm Jaggery / Gullu for sweet Appam/Dhowlo)",
+      "Black Pepper & Cumin Seeds",
       "Chenna Bhurko (Pottukadalai Podi, for serving with Bhairi)",
       "Gingelly Oil / Ghee & Salt (Lenu)"
     ],
@@ -8160,7 +8149,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "My hobby is home making food vegetarian and Non vegetarian. I love foods. I am following old ...",
       "Ounty Bhurko / Sourashtra Kulambu Podi (2–3 tbsp)",
       "Tamarind (Ambat — small lemon size)",
       "Gingelly / Sesame Oil (2–3 tbsp)",
@@ -8191,7 +8179,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "My hobby is home making food vegetarian and Non vegetarian. I love foods. I am following old ...",
       "Ounty Bhurko / Sourashtra Kulambu Podi (2–3 tbsp)",
       "Tamarind (Ambat — small lemon size)",
       "Gingelly / Sesame Oil (2–3 tbsp)",
@@ -8222,7 +8209,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      ". Kulambhu Podi video available @ https://youtu.be/yEXbqFPu2hA #SouCooking.",
+      "Fresh Coconut Milk (1 cup)",
       "Ounty Bhurko / Sourashtra Kulambu Podi (2–3 tbsp)",
       "Tamarind (Ambat — small lemon size)",
       "Gingelly / Sesame Oil (2–3 tbsp)",
@@ -8245,7 +8232,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Sou Sou Samayal",
     "youtubeUrl": "https://www.youtube.com/watch?v=vx5h8eDoySI",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Ounty & Kolkar (Tangy Gravies)",
+    "category": "Bhairi & Appam (Fritters & Tiffin)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -8253,7 +8240,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "My hobby is home making food vegetarian and Non vegetarian. I love foods. I am following old ...",
       "Ounty Bhurko / Sourashtra Kulambu Podi (2–3 tbsp)",
       "Tamarind (Ambat — small lemon size)",
       "Gingelly / Sesame Oil (2–3 tbsp)",
@@ -8284,7 +8270,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -8341,7 +8327,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "My hobby is home making food vegetarian and Non vegetarian. I love foods. I am following old ...",
       "Ounty Bhurko / Sourashtra Kulambu Podi (2–3 tbsp)",
       "Tamarind (Ambat — small lemon size)",
       "Gingelly / Sesame Oil (2–3 tbsp)",
@@ -8371,9 +8356,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "My hobby is home making food vegetarian and Non vegetarian. I love foods. I am following old ...",
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -8399,7 +8383,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "My hobby is home making food vegetarian and Non vegetarian. I love foods. I am following old ...",
       "Ounty Bhurko / Sourashtra Kulambu Podi (2–3 tbsp)",
       "Tamarind (Ambat — small lemon size)",
       "Gingelly / Sesame Oil (2–3 tbsp)",
@@ -8429,7 +8412,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "My hobby is home making food vegetarian and Non vegetarian. I love foods. I am following old ...",
       "Ounty Bhurko / Sourashtra Kulambu Podi (2–3 tbsp)",
       "Tamarind (Ambat — small lemon size)",
       "Gingelly / Sesame Oil (2–3 tbsp)",
@@ -8459,7 +8441,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "My hobby is home making food vegetarian and Non vegetarian. I love foods. I am following old ...",
       "Ounty Bhurko / Sourashtra Kulambu Podi (2–3 tbsp)",
       "Tamarind (Ambat — small lemon size)",
       "Gingelly / Sesame Oil (2–3 tbsp)",
@@ -8551,7 +8532,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Idli Rice / Raw Rice (1 cup) & Urad Dal (2 tbsp)",
-      "Black Pepper, Cumin Seeds (or Palm Jaggery / Gullu for sweet Appam/Dhowlo)",
+      "Black Pepper & Cumin Seeds",
       "Chenna Bhurko (Pottukadalai Podi, for serving with Bhairi)",
       "Gingelly Oil / Ghee & Salt (Lenu)"
     ],
@@ -8580,7 +8561,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Idli Rice / Raw Rice (1 cup) & Urad Dal (2 tbsp)",
-      "Black Pepper, Cumin Seeds (or Palm Jaggery / Gullu for sweet Appam/Dhowlo)",
+      "Black Pepper & Cumin Seeds",
       "Chenna Bhurko (Pottukadalai Podi, for serving with Bhairi)",
       "Gingelly Oil / Ghee & Salt (Lenu)"
     ],
@@ -8609,7 +8590,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Idli Rice / Raw Rice (1 cup) & Urad Dal (2 tbsp)",
-      "Black Pepper, Cumin Seeds (or Palm Jaggery / Gullu for sweet Appam/Dhowlo)",
+      "Black Pepper & Cumin Seeds",
       "Chenna Bhurko (Pottukadalai Podi, for serving with Bhairi)",
       "Gingelly Oil / Ghee & Salt (Lenu)"
     ],
@@ -8637,9 +8618,9 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "youtube.com/editor)",
+      "Sesame Oil / Ghee (to taste)",
       "Idli Rice / Raw Rice (1 cup) & Urad Dal (2 tbsp)",
-      "Black Pepper, Cumin Seeds (or Palm Jaggery / Gullu for sweet Appam/Dhowlo)",
+      "Black Pepper & Cumin Seeds",
       "Chenna Bhurko (Pottukadalai Podi, for serving with Bhairi)",
       "Gingelly Oil / Ghee & Salt (Lenu)"
     ],
@@ -8659,7 +8640,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Chitra Cooks",
     "youtubeUrl": "https://www.youtube.com/watch?v=jSujXvBEo4k",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Bhairi & Appam (Fritters & Tiffin)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Spinach",
@@ -8668,7 +8649,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -8696,7 +8677,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Idli Rice / Raw Rice (1 cup) & Urad Dal (2 tbsp)",
-      "Black Pepper, Cumin Seeds (or Palm Jaggery / Gullu for sweet Appam/Dhowlo)",
+      "Black Pepper & Cumin Seeds",
       "Chenna Bhurko (Pottukadalai Podi, for serving with Bhairi)",
       "Gingelly Oil / Ghee & Salt (Lenu)"
     ],
@@ -8726,7 +8707,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -8745,7 +8726,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Sahazhya's Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=psCu0ILsBaY",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Bhairi & Appam (Fritters & Tiffin)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Spinach",
@@ -8755,7 +8736,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "pantryAdditives": [
       "This recipe is quick ...",
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -8785,7 +8766,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "pantryAdditives": [
       "It cures Cold, Cough & Mucus. In Sourashtra ...",
       "Idli Rice / Raw Rice (1 cup) & Urad Dal (2 tbsp)",
-      "Black Pepper, Cumin Seeds (or Palm Jaggery / Gullu for sweet Appam/Dhowlo)",
+      "Black Pepper & Cumin Seeds",
       "Chenna Bhurko (Pottukadalai Podi, for serving with Bhairi)",
       "Gingelly Oil / Ghee & Salt (Lenu)"
     ],
@@ -8813,7 +8794,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -8841,7 +8822,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "pantryAdditives": [
       "In Sourashtra, we call this ...",
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -8868,7 +8849,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -8895,7 +8876,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Raw Rice (Saadu — 1 to 2 cups) & Moong Dal / Chana Dal",
-      "Tamarind Extract (for Ambat/Dhowra Pongal) or Black Pepper & Cumin (for Mudha/Thoov Pongal)",
+      "Tamarind & Black Pepper",
       "Mustard Seeds (Mhuri), Urad Dal, Chana Dal, Peanuts & Hing",
       "Gingelly Oil or Ghee (Thup) & Salt (Lenu)"
     ],
@@ -9276,7 +9257,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "pantryAdditives": [
       "Idli Rice / Raw Rice (1 cup) & Urad Dal (2 tbsp)",
-      "Black Pepper, Cumin Seeds (or Palm Jaggery / Gullu for sweet Appam/Dhowlo)",
+      "Black Pepper & Cumin Seeds",
       "Chenna Bhurko (Pottukadalai Podi, for serving with Bhairi)",
       "Gingelly Oil / Ghee & Salt (Lenu)"
     ],
@@ -9568,7 +9549,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Puliady’s Kitchen!",
     "youtubeUrl": "https://www.youtube.com/watch?v=Q8jgwgTREPA",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Ambat & Pitla (Rich Curries)",
+    "category": "Sambar (Lentil Stews)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -9576,7 +9557,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "Channel Ingredient Note: Puliady's Kitchen!",
       "Toor Dal (Tuvaram Bela) or Chana Dal (Harbara Bela — 1/2 cup)",
       "Ounty Bhurko or Sambar Bhurko (1.5–2 tbsp)",
       "Tamarind (small gooseberry size), Turmeric & Hing",
@@ -9631,7 +9611,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=yS8c4mbx8sw",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Ambat & Pitla (Rich Curries)",
+    "category": "Sambar (Lentil Stews)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -9663,7 +9643,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=54yiKkSjHJo",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Ambat & Pitla (Rich Curries)",
+    "category": "Sambar (Lentil Stews)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -9694,7 +9674,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Puliady’s Kitchen!",
     "youtubeUrl": "https://www.youtube.com/watch?v=MEOwll9Can0",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Ambat & Pitla (Rich Curries)",
+    "category": "Sambar (Lentil Stews)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -9702,7 +9682,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "Channel Ingredient Note: Puliady's Kitchen!",
       "Toor Dal (Tuvaram Bela) or Chana Dal (Harbara Bela — 1/2 cup)",
       "Ounty Bhurko or Sambar Bhurko (1.5–2 tbsp)",
       "Tamarind (small gooseberry size), Turmeric & Hing",
@@ -9790,7 +9769,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "Channel Ingredient Note: Puliady's Kitchen!",
       "Chana Dal or Toor Dal (1 tbsp) & Dry Red Chillies (5–8)",
       "Tamarind (small piece) & Asafoetida (Hing — 1/4 tsp)",
       "Mustard Seeds, Urad Dal & Gingelly Oil (for tempering)",
@@ -9864,18 +9842,17 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-5266f-AurCw",
-    "name": "Brinjal Chutney or Eggplant (Vangi Chutney in Sourashtra) - World Famous Recipes By Sangeetha!",
-    "englishSubtitle": "Brinjal Chutney or Eggplant (Vangi Chutney in Sourashtra) - World Famous Recipes By Sangeetha!",
+    "name": "Vangi Bhudid (Sourashtra Eggplant Chutney)",
+    "englishSubtitle": "Traditional Roasted Brinjal Chutney (Vangi Chutney)",
     "sourceAttribution": "Puliady’s Kitchen!",
     "youtubeUrl": "https://www.youtube.com/watch?v=5266f-AurCw",
     "webUrl": "https://www.abiscookbook.com/vangi-bhudid-eggplant-chutney-sourashtra-style/",
-    "category": "Non-Veg Ounty, Chaino & Kodhi",
-    "dietaryType": "Eggitarian",
+    "category": "Budith, Losto & Polte (Chutneys/Masiyal)",
+    "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Brinjal",
       "Mint Leaves",
-      "Gooseberry",
-      "Eggs",
+      "Tomato",
       "Curry Leaves"
     ],
     "pantryAdditives": [
@@ -9887,7 +9864,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "bhurkoUsed": "Ounty Bhurko (Roasted Coriander, Red Chilli, Black Urad Dal, Raw Rice & Methi)",
     "processSteps": [
-      "Prep the fresh fridge ingredients (Brinjal, Mint Leaves, Gooseberry, Eggs, Curry Leaves) by washing, chopping, and measuring as shown by Puliady’s Kitchen!.",
+      "Prep the fresh fridge ingredients (Brinjal, Mint Leaves, Tomato, Curry Leaves) by washing, chopping, and measuring as shown by Puliady’s Kitchen!.",
       "Gather the dry Madurai Sourashtra pantry additives: Tamarind (Ambat — small lemon size); Gingelly / Sesame Oil (2–3 tbsp); Mustard Seeds (Mhuri), Urad Dal, Fenugreek (Methi) & Hing; Salt (Lenu — to taste).",
       "Heat gingelly oil or ghee in a heavy pan; splutter mustard seeds, urad dal, cumin/fennel, hing, and curry leaves, then sauté the aromatics and primary fridge ingredients.",
       "Incorporate the signature Sourashtra spice blend (Ounty Bhurko (Roasted Coriander, Red Chilli, Black Urad Dal, Raw Rice & Methi)) and simmer until the flavors meld and oil separates.",

@@ -50,6 +50,12 @@ export default function Navigation() {
       return tag === 'INPUT' || tag === 'TEXTAREA' || (el as HTMLElement).isContentEditable;
     };
 
+    const isKeyboardPhysicallyUp = (): boolean => {
+      if (typeof window === 'undefined' || !window.visualViewport) return false;
+      const screenH = (window.screen && window.screen.height) || window.innerHeight || 800;
+      return window.visualViewport.height < (screenH * 0.78);
+    };
+
     const handleFocusIn = (e: FocusEvent) => {
       if (window.innerWidth <= 768 && isTextInput(e.target as Element)) {
         document.body.classList.add('keyboard-open');
@@ -58,22 +64,22 @@ export default function Navigation() {
 
     const handleFocusOut = () => {
       setTimeout(() => {
+        // Never remove keyboard-open if the software keyboard is still physically visible on screen
+        if (isKeyboardPhysicallyUp()) {
+          document.body.classList.add('keyboard-open');
+          return;
+        }
         if (!isTextInput(document.activeElement)) {
           document.body.classList.remove('keyboard-open');
         }
-      }, 120);
+      }, 150);
     };
 
     const handleVisualResize = () => {
-      // If user is actively focused on an input/search, keep keyboard-open locked active
-      if (isTextInput(document.activeElement)) {
+      if (isTextInput(document.activeElement) || isKeyboardPhysicallyUp()) {
         document.body.classList.add('keyboard-open');
-        return;
-      }
-      if (window.visualViewport) {
-        const screenH = (window.screen && window.screen.height) || window.innerHeight || 800;
-        const isKeyboardUp = window.visualViewport.height < (screenH * 0.68);
-        document.body.classList.toggle('keyboard-open', isKeyboardUp);
+      } else {
+        document.body.classList.remove('keyboard-open');
       }
     };
 
@@ -81,6 +87,7 @@ export default function Navigation() {
     window.addEventListener('focusout', handleFocusOut);
     if (window.visualViewport) {
       window.visualViewport.addEventListener('resize', handleVisualResize);
+      window.visualViewport.addEventListener('scroll', handleVisualResize);
     }
 
     return () => {
@@ -89,6 +96,7 @@ export default function Navigation() {
       window.removeEventListener('focusout', handleFocusOut);
       if (window.visualViewport) {
         window.visualViewport.removeEventListener('resize', handleVisualResize);
+        window.visualViewport.removeEventListener('scroll', handleVisualResize);
       }
     };
   }, []);

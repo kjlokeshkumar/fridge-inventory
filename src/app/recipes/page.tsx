@@ -2732,7 +2732,7 @@ ${groceryList}
                   }, 80);
                 }}
               >
-                🔍 {language === 'Tamil' ? '329 குறிப்புகளைத் தேடு' : 'Search All 329 Recipes'} →
+                🔍 {language === 'Tamil' ? `${recipes.length || 329} குறிப்புகளைத் தேடு` : `Search All ${recipes.length || 329} Recipes`} →
               </button>
             </div>
           </div>
@@ -3080,7 +3080,7 @@ ${groceryList}
                   <p className="search-hero-subtitle">
                     {language === 'Tamil'
                       ? 'உணவுப் பெயர், பொருட்கள் அல்லது வகையின் அடிப்படையில் தேடலாம்'
-                      : 'Search 329 authentic recipes by dish name, ingredient, or Tamil title'}
+                      : `Search ${recipes.length || 329} authentic recipes by dish name, ingredient, or Tamil title`}
                   </p>
                 </div>
                 <button
@@ -3114,11 +3114,17 @@ ${groceryList}
                 }}
                 onBlur={() => {
                   setTimeout(() => {
+                    if (typeof window !== 'undefined' && window.visualViewport) {
+                      const screenH = (window.screen && window.screen.height) || window.innerHeight || 800;
+                      if (window.visualViewport.height < (screenH * 0.78)) {
+                        return; // Keep keyboard-open active while software keyboard is physically visible
+                      }
+                    }
                     const active = document.activeElement;
                     if (!active || (active.tagName !== 'INPUT' && active.tagName !== 'TEXTAREA')) {
                       document.body.classList.remove('keyboard-open');
                     }
-                  }, 120);
+                  }, 150);
                 }}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {

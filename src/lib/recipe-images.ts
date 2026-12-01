@@ -86,177 +86,181 @@ export function getRecipeImageUrl(recipe?: {
     return RECIPE_IMAGE_MAP[recipe.id];
   }
 
-  // Dish text ONLY (no random base64 video IDs like yt-xxxEgg!)
-  const dishText = `${recipe.title || ''} ${recipe.name || ''} ${recipe.englishSubtitle || ''}`.toLowerCase();
-  const raw = `${dishText} ${recipe.category || ''}`.toLowerCase();
-  const isVeg = recipe.dietaryType === 'Vegetarian' || (!raw.includes('non-veg') && !raw.includes('chicken') && !raw.includes('mutton') && !raw.includes('fish') && !raw.includes('prawn') && !raw.includes('crab'));
+  const title = (recipe.title || recipe.name || '').toLowerCase();
+  const sub = (recipe.englishSubtitle || '').toLowerCase();
+  const category = (recipe.category || '').toLowerCase();
+  const fullText = `${title} ${sub}`;
 
-  // 2. High-Priority Brinjal / Eggplant Chutneys, Thokku & Budith
-  // Must check BEFORE non-veg to prevent "eggplant" matching "egg", or "vangi" matching anything else
-  const isBrinjalDish = dishText.includes('vangi') || dishText.includes('brinjal') || dishText.includes('eggplant') || dishText.includes('kathirikai') || dishText.includes('baingan');
-  if (isBrinjalDish) {
-    if (dishText.includes('budith') || dishText.includes('chutney') || dishText.includes('chutni') || dishText.includes('thokku') || dishText.includes('marriage') || dishText.includes('mash') || dishText.includes('smash')) {
+  // 2. Chutneys, Losto & Budith (Checked by category or title, never hijacked by serving notes)
+  if (
+    category.includes('budith') ||
+    category.includes('losto') ||
+    category.includes('chutney') ||
+    title.includes('chutney') ||
+    title.includes('chutni') ||
+    title.includes('budith') ||
+    title.includes('losto') ||
+    title.includes('thovaiyal') ||
+    title.includes('thokku')
+  ) {
+    if (fullText.includes('vangi') || fullText.includes('brinjal') || fullText.includes('eggplant')) {
       return RECIPE_IMAGE_MAP['vangi-budith'];
     }
-    if (dishText.includes('pitla') || dishText.includes('pavakkai')) {
-      return RECIPE_IMAGE_MAP['pavakkai-vangi-pitla'];
+    if (fullText.includes('thakkali') || fullText.includes('tomato')) {
+      return RECIPE_IMAGE_MAP['thakkali-chutney'];
     }
-    if (dishText.includes('sambar') || dishText.includes('sengu')) {
-      return RECIPE_IMAGE_MAP['sengu-vangi-batata-sambar'];
+    if (fullText.includes('alla') || fullText.includes('inji') || fullText.includes('ginger')) {
+      return RECIPE_IMAGE_MAP['alla-chutni'];
     }
-    return RECIPE_IMAGE_MAP['vangi-budith'];
+    if (fullText.includes('kandha') || fullText.includes('onion') || fullText.includes('losan') || fullText.includes('garlic')) {
+      return RECIPE_IMAGE_MAP['kandha-chutney'];
+    }
+    if (fullText.includes('nellika') || fullText.includes('amla') || fullText.includes('gooseberry') || fullText.includes('rubbin')) {
+      return RECIPE_IMAGE_MAP['nellika-rubbin'];
+    }
+    if (fullText.includes('keerai') || fullText.includes('spinach') || fullText.includes('polte') || fullText.includes('greens')) {
+      return RECIPE_IMAGE_MAP['polte-bhajji'];
+    }
+    return RECIPE_IMAGE_MAP['pudina-kothmir-losto'];
   }
 
-  // 3. Traditional Sweets & Desserts
-  if (dishText.includes('halwa')) return RECIPE_IMAGE_MAP['madurai-halwa'];
-  if (dishText.includes('laddu') || dishText.includes('boondi')) return RECIPE_IMAGE_MAP['boondi-laddu'];
-  if (dishText.includes('kesari') || dishText.includes('semiya kesari')) return RECIPE_IMAGE_MAP['semiya-kesari'];
-  if (dishText.includes('dhowlo') || dishText.includes('kozhukattai') || dishText.includes('modak') || dishText.includes('pooranam')) {
-    return RECIPE_IMAGE_MAP['thengai-pooranam-dhowlo'];
-  }
-  if (dishText.includes('appam') && (dishText.includes('sweet') || dishText.includes('karupatti') || dishText.includes('loni') || dishText.includes('rava appam'))) {
-    return RECIPE_IMAGE_MAP['loni-karupatti-appam'];
-  }
-  if (dishText.includes('payasam') || dishText.includes('kheer') || dishText.includes('paes')) {
-    return RECIPE_IMAGE_MAP['kenni-paes'];
+  // 3. Sambar (Lentil Stews)
+  if (category.includes('sambar') || title.includes('sambar')) {
+    return RECIPE_IMAGE_MAP['sengu-vangi-batata-sambar'];
   }
 
-  // 4. Authentic Tiffin & Fritters
-  if (dishText.includes('dosa') || dishText.includes('diido') || dishText.includes('uttapam') || dishText.includes('adai') || dishText.includes('dosai') || dishText.includes('thosai') || dishText.includes('appe')) {
-    return RECIPE_IMAGE_MAP['dosa-diido'];
+  // 4. Pilchar & Charu (Rasam & Broths)
+  if (
+    category.includes('pilchar') ||
+    category.includes('charu') ||
+    title.includes('rasam') ||
+    title.includes('charu') ||
+    title.includes('pilchar')
+  ) {
+    if (fullText.includes('keerai') || fullText.includes('bhajji') || fullText.includes('spinach')) {
+      return RECIPE_IMAGE_MAP['bhajji-keerai-charu'];
+    }
+    return RECIPE_IMAGE_MAP['joman-pilchar'];
   }
-  if (dishText.includes('poori') || dishText.includes('puri')) {
-    return RECIPE_IMAGE_MAP['poori-masala'];
-  }
-  if (dishText.includes('bhairi') || dishText.includes('vada') || dishText.includes('vadai') || dishText.includes('pakoda') || dishText.includes('bonda') || dishText.includes('pangarapaan') || dishText.includes('mullumurungai') || dishText.includes('mullu murungai')) {
+
+  // 5. Bhairi & Appam (Fritters, Tiffin & Sweets)
+  if (
+    category.includes('bhairi') ||
+    category.includes('appam') ||
+    category.includes('sweet') ||
+    category.includes('snack')
+  ) {
+    if (title.includes('halwa')) return RECIPE_IMAGE_MAP['madurai-halwa'];
+    if (title.includes('laddu') || title.includes('boondi')) return RECIPE_IMAGE_MAP['boondi-laddu'];
+    if (title.includes('kesari')) return RECIPE_IMAGE_MAP['semiya-kesari'];
+    if (title.includes('payasam') || title.includes('paes') || title.includes('kheer')) return RECIPE_IMAGE_MAP['kenni-paes'];
+    if (title.includes('dhowlo') || title.includes('kozhukattai') || title.includes('kandhullo') || title.includes('modak')) {
+      return RECIPE_IMAGE_MAP['thengai-pooranam-dhowlo'];
+    }
+    if (title.includes('appam') || title.includes('karupatti') || title.includes('loni')) {
+      return RECIPE_IMAGE_MAP['loni-karupatti-appam'];
+    }
+    if (/\b(dosa|dosai|diido|uttapam|thosai|appe)\b/i.test(title) || /\badai\b/i.test(title)) {
+      return RECIPE_IMAGE_MAP['dosa-diido'];
+    }
+    if (/\b(poori|puri)\b/i.test(title)) {
+      return RECIPE_IMAGE_MAP['poori-masala'];
+    }
+    if (/\b(bhairi|vada|vadai|bonda|pakoda|pangarapaan|upma)\b/i.test(title)) {
+      return RECIPE_IMAGE_MAP['pangarapaan-nalar-bhairi'];
+    }
     return RECIPE_IMAGE_MAP['pangarapaan-nalar-bhairi'];
   }
 
-  // 5. Biryani & Pulao
-  if (dishText.includes('biryani') || dishText.includes('briyani') || dishText.includes('pulao') || dishText.includes('pulav') || dishText.includes('kuska')) {
-    return RECIPE_IMAGE_MAP['madurai-biryani'];
-  }
-
-  // 6. Non-Veg Specialties (Checked ONLY if dish is genuinely non-veg)
-  if (!isVeg || dishText.includes('chicken') || dishText.includes('mutton') || dishText.includes('fish') || dishText.includes('prawn') || dishText.includes('egg') || dishText.includes('anda') || dishText.includes('koli') || dishText.includes('chaino') || dishText.includes('meen')) {
-    // Word boundary checks for egg:
-    if (/\b(anda|eggs?|muttai)\b/i.test(dishText) && !dishText.includes('kandha')) {
+  // 6. Non-Veg Ounty, Chaino & Kodhi
+  if (category.includes('non-veg') || recipe.dietaryType === 'Non-Veg' || recipe.dietaryType === 'Eggitarian') {
+    if (/\b(anda|eggs?|muttai)\b/i.test(fullText)) {
       return RECIPE_IMAGE_MAP['anda-ounty'];
     }
-    if (dishText.includes('meen') || dishText.includes('fish') || dishText.includes('karuvadu') || dishText.includes('prawn') || dishText.includes('shrimp')) {
+    if (
+      fullText.includes('meen') ||
+      fullText.includes('fish') ||
+      fullText.includes('karuvadu') ||
+      fullText.includes('prawn') ||
+      fullText.includes('shrimp') ||
+      fullText.includes('thirukkai')
+    ) {
       return RECIPE_IMAGE_MAP['meen-karuvadu-kodhi'];
     }
-    if (dishText.includes('koli') || dishText.includes('chicken') || dishText.includes('kudi')) {
-      if (dishText.includes('varuval') || dishText.includes('roast') || dishText.includes('fry') || dishText.includes('sukka')) {
+    if (fullText.includes('koli') || fullText.includes('chicken') || fullText.includes('kudi')) {
+      if (fullText.includes('varuval') || fullText.includes('roast') || fullText.includes('fry') || fullText.includes('sukka')) {
         return RECIPE_IMAGE_MAP['sugi-pilchar-bhurko-chicken-varuval'];
       }
       return RECIPE_IMAGE_MAP['jaleela-koli-ounty'];
     }
-    if (dishText.includes('chaino') || dishText.includes('mutton') || dishText.includes('boti') || (/\bkari\b/i.test(dishText) && !dishText.includes('karupatti') && !dishText.includes('kariveppilai') && !dishText.includes('kathirikai'))) {
-      if (dishText.includes('kolkar') || dishText.includes('curry') || dishText.includes('gravy')) {
+    if (fullText.includes('chaino') || fullText.includes('mutton') || fullText.includes('kari') || fullText.includes('boti')) {
+      if (fullText.includes('kolkar') || fullText.includes('curry') || fullText.includes('gravy') || fullText.includes('kulambu') || fullText.includes('ounty')) {
         return RECIPE_IMAGE_MAP['chaino-kolkar'];
       }
       return RECIPE_IMAGE_MAP['polte-chaino'];
     }
+    return RECIPE_IMAGE_MAP['polte-chaino'];
   }
 
-  // 7. Chutneys, Losto & Condiments
-  if (dishText.includes('thakkali chutney') || dishText.includes('thakkali chutni') || dishText.includes('tomato chutney')) {
-    return RECIPE_IMAGE_MAP['thakkali-chutney'];
-  }
-  if (dishText.includes('alla') || dishText.includes('inji') || dishText.includes('ginger')) {
-    return RECIPE_IMAGE_MAP['alla-chutni'];
-  }
-  if (dishText.includes('kandha') || (dishText.includes('onion') && dishText.includes('chutney')) || dishText.includes('thanni')) {
-    return RECIPE_IMAGE_MAP['kandha-chutney'];
-  }
-  if (dishText.includes('nellika') || dishText.includes('rubbin') || dishText.includes('lubbin') || dishText.includes('gooseberry') || dishText.includes('amla') || dishText.includes('pickle')) {
-    return RECIPE_IMAGE_MAP['nellika-rubbin'];
-  }
-  if (dishText.includes('pudina') || dishText.includes('kothmir') || dishText.includes('coriander') || dishText.includes('mint')) {
-    return RECIPE_IMAGE_MAP['pudina-kothmir-losto'];
-  }
-  if (dishText.includes('polte') || dishText.includes('keerai') || dishText.includes('spinach') || dishText.includes('greens') || (dishText.includes('bhajji') && !dishText.includes('charu'))) {
-    if (dishText.includes('charu') || dishText.includes('rasam') || dishText.includes('pilchar')) {
-      return RECIPE_IMAGE_MAP['bhajji-keerai-charu'];
+  // 7. Bhaath & Pongal (Rice Specialties)
+  if (category.includes('bhaath') || category.includes('pongal') || category.includes('rice')) {
+    if (/\b(biryani|briyani|pulao|pulav|kuska)\b/i.test(title)) {
+      return RECIPE_IMAGE_MAP['madurai-biryani'];
     }
-    return RECIPE_IMAGE_MAP['polte-bhajji'];
-  }
-
-  // 8. Rasam & Broths
-  if (dishText.includes('pilchar') || dishText.includes('charu') || dishText.includes('rasam')) {
-    if (dishText.includes('keerai') || dishText.includes('bhajji')) return RECIPE_IMAGE_MAP['bhajji-keerai-charu'];
-    return RECIPE_IMAGE_MAP['joman-pilchar'];
-  }
-
-  // 9. Rice Varieties & Pongal
-  if (dishText.includes('mudha') || dishText.includes('ven pongal') || dishText.includes('ghee pongal')) {
-    return RECIPE_IMAGE_MAP['mudha-pongal'];
-  }
-  if (dishText.includes('serki') || dishText.includes('gullu') || dishText.includes('sweet pongal') || dishText.includes('sakkarai')) {
-    return RECIPE_IMAGE_MAP['serki-bhaath-gullu-pongal'];
-  }
-  if (dishText.includes('limbu') || dishText.includes('lemon') || dishText.includes('mhuri') || dishText.includes('thoop')) {
-    return RECIPE_IMAGE_MAP['limbu-thoop-mhuri-pongal'];
-  }
-  if (dishText.includes('thakkali pongal') || dishText.includes('tomato rice') || dishText.includes('thakkali sadam')) {
-    return RECIPE_IMAGE_MAP['thakkali-pongal'];
-  }
-  if (dishText.includes('ambat bhaath') || dishText.includes('puliyodharai') || dishText.includes('puli sadam') || dishText.includes('tamarind rice') || dishText.includes('temple')) {
+    if (title.includes('mudha') || title.includes('ven pongal')) {
+      return RECIPE_IMAGE_MAP['mudha-pongal'];
+    }
+    if (title.includes('serki') || title.includes('gullu') || title.includes('sweet pongal') || title.includes('sakkarai')) {
+      return RECIPE_IMAGE_MAP['serki-bhaath-gullu-pongal'];
+    }
+    if (title.includes('thakkali') || title.includes('tomato')) {
+      return RECIPE_IMAGE_MAP['thakkali-pongal'];
+    }
+    if (title.includes('limbu') || title.includes('lemon') || title.includes('thoop')) {
+      return RECIPE_IMAGE_MAP['limbu-thoop-mhuri-pongal'];
+    }
     return RECIPE_IMAGE_MAP['ambat-bhaath'];
   }
 
-  // 10. Sambar
-  if (dishText.includes('sambar') || dishText.includes('sengu') || dishText.includes('drumstick')) {
-    return RECIPE_IMAGE_MAP['sengu-vangi-batata-sambar'];
-  }
-
-  // 11. Ambat & Pitla (Rich Curries)
-  if (dishText.includes('kachchana') || dishText.includes('chana') || dishText.includes('kondakadalai') || dishText.includes('sundal')) {
+  // 8. Ambat & Pitla (Rich Curries)
+  if (category.includes('ambat') || category.includes('pitla')) {
+    if (fullText.includes('pavakkai') || fullText.includes('bitter gourd')) {
+      return RECIPE_IMAGE_MAP['pavakkai-vangi-pitla'];
+    }
+    if (fullText.includes('beans') || fullText.includes('batata') || fullText.includes('potato') || fullText.includes('urulaikilangu')) {
+      return RECIPE_IMAGE_MAP['beans-batata-ambat'];
+    }
+    if (fullText.includes('cauliflower') || fullText.includes('gobi')) {
+      return RECIPE_IMAGE_MAP['cauliflower-kulambu'];
+    }
+    if (fullText.includes('meal maker') || fullText.includes('soya')) {
+      return RECIPE_IMAGE_MAP['meal-maker-ambat'];
+    }
+    if (fullText.includes('kajali')) {
+      return RECIPE_IMAGE_MAP['kajali-ambat'];
+    }
     return RECIPE_IMAGE_MAP['kachchana-ambat'];
   }
-  if (dishText.includes('kajali') || dishText.includes('eeral')) {
-    return RECIPE_IMAGE_MAP['kajali-ambat'];
-  }
-  if (dishText.includes('pavakkai') || dishText.includes('bitter gourd') || dishText.includes('pitla')) {
-    return RECIPE_IMAGE_MAP['pavakkai-vangi-pitla'];
-  }
-  if (dishText.includes('meal maker') || dishText.includes('soya')) {
-    return RECIPE_IMAGE_MAP['meal-maker-ambat'];
-  }
-  if (dishText.includes('cauliflower') || dishText.includes('gobi')) {
-    return RECIPE_IMAGE_MAP['cauliflower-kulambu'];
-  }
-  if (dishText.includes('beans') || dishText.includes('batata') || dishText.includes('potato') || dishText.includes('urulaikilangu')) {
-    return RECIPE_IMAGE_MAP['beans-batata-ambat'];
-  }
 
-  // 12. Ounty & Kolkar Gravies
-  if (dishText.includes('dheim') || dishText.includes('mor kulambu') || dishText.includes('more kulambu') || dishText.includes('buttermilk') || dishText.includes('curd')) {
-    return RECIPE_IMAGE_MAP['dheim-ounty'];
-  }
-  if (dishText.includes('bela ounty') || dishText.includes('paruppu') || dishText.includes('dal curry')) {
-    return RECIPE_IMAGE_MAP['bela-ounty'];
-  }
-  if (dishText.includes('mithi') || dishText.includes('vendhaya') || dishText.includes('fenugreek')) {
-    return RECIPE_IMAGE_MAP['mithi-kolkar'];
-  }
-  if (dishText.includes('koduk')) {
-    return RECIPE_IMAGE_MAP['koduk-ounty'];
-  }
-  if (dishText.includes('thakkali') || dishText.includes('tomato')) {
+  // 9. Ounty & Kolkar (Tangy Gravies)
+  if (category.includes('ounty') || category.includes('kolkar')) {
+    if (fullText.includes('dheim') || fullText.includes('curd') || fullText.includes('buttermilk') || fullText.includes('mor')) {
+      return RECIPE_IMAGE_MAP['dheim-ounty'];
+    }
+    if (fullText.includes('losan') || fullText.includes('garlic') || fullText.includes('poondu')) {
+      return RECIPE_IMAGE_MAP['losan-kolkar'];
+    }
+    if (fullText.includes('koduk')) {
+      return RECIPE_IMAGE_MAP['koduk-ounty'];
+    }
+    if (fullText.includes('mithi') || fullText.includes('fenugreek') || fullText.includes('vendhaya')) {
+      return RECIPE_IMAGE_MAP['mithi-kolkar'];
+    }
+    if (fullText.includes('bela') || fullText.includes('paruppu')) {
+      return RECIPE_IMAGE_MAP['bela-ounty'];
+    }
     return RECIPE_IMAGE_MAP['thakkali-ounty'];
   }
-  if (dishText.includes('losan') || dishText.includes('garlic') || dishText.includes('poondu')) {
-    return RECIPE_IMAGE_MAP['losan-kolkar'];
-  }
 
-  // 13. Broad Fallbacks
-  if (raw.includes('chutney') || raw.includes('chutni') || raw.includes('thovaiyal')) return RECIPE_IMAGE_MAP['pudina-kothmir-losto'];
-  if (raw.includes('bhaath') || raw.includes('rice') || raw.includes('pongal')) return RECIPE_IMAGE_MAP['ambat-bhaath'];
-  if (raw.includes('ounty') || raw.includes('kolkar') || raw.includes('kulambu') || raw.includes('kuzhambu')) return RECIPE_IMAGE_MAP['thakkali-ounty'];
-  if (raw.includes('ambat') || raw.includes('pitla')) return RECIPE_IMAGE_MAP['kachchana-ambat'];
-
-  // Fallback to signature Sourashtra feast dish
   return RECIPE_IMAGE_MAP['ambat-bhaath'];
 }
