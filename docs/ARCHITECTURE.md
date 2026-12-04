@@ -1,6 +1,6 @@
 # Sourashtra Chef (Fridge AI) — System Architecture Wiki
 
-> **App ID:** `com.fridge.ai` · **Current Release:** `v1.17` (`versionCode 17`) · **Production URL:** `https://fridge-inventory-one.vercel.app`
+> **App ID:** `com.fridge.ai` · **Current Release:** `v1.18` (`versionCode 18`) · **Production URL:** `https://fridge-inventory-one.vercel.app`
 
 ---
 
@@ -20,21 +20,21 @@
 
 ## 1. System Overview
 
-**Sourashtra Chef (Fridge AI)** is a full-stack Next.js 15 / React 19 web application paired with an Android Capacitor 8 hybrid shell. Both desktop/mobile web browsers and the Google Play Android app render the **same hosted Next.js application** served from Vercel (`https://fridge-inventory-one.vercel.app`), while the Android shell augments the WebView with native hardware and OS integrations (Camera, System Print/PDF, Calendar insertion, Share sheet, DownloadManager, and In-App Update checks).
+**Sourashtra Chef (Fridge AI)** is a full-stack Next.js 16 / React 19 web application paired with an Android Capacitor 9 hybrid shell. Both desktop/mobile web browsers and the Google Play Android app render the **same hosted Next.js application** served from Vercel (`https://fridge-inventory-one.vercel.app`), while the Android shell augments the WebView with native hardware and OS integrations (Camera, System Print/PDF, Calendar insertion, Share sheet, DownloadManager, and In-App Update checks).
 
 ```mermaid
 flowchart TB
     subgraph Clients["Client Layer (Untrusted Edge)"]
         Web["Desktop & Mobile Browsers\n(Chrome, Safari, Edge)"]
-        subgraph AndroidShell["Android App (com.fridge.ai v1.17)"]
+        subgraph AndroidShell["Android App (com.fridge.ai v1.18)"]
             WV["Android System WebView\n(HTTPS -> Vercel)"]
-            CapPlugins["Capacitor 8 Plugins\n(Camera, Share, AppUpdate,\nGoogleSignIn, SystemBars)"]
+            CapPlugins["Capacitor 9 Plugins\n(Camera, Share, AppUpdate,\nGoogleSignIn, SystemBars)"]
             NativeBridges["MainActivity.java JS Bridges\n(AndroidPrintBridge, AndroidCalendarBridge,\nAndroidShareBridge, DownloadListener)"]
         end
     end
 
     subgraph Vercel["Vercel Edge & Serverless Perimeter"]
-        NextPages["Next.js 15 App Router\n(9 SSR/Client Pages)"]
+        NextPages["Next.js 16 App Router\n(9 SSR/Client Pages)"]
         NextAPI["Next.js Route Handlers\n(12 Node.js Serverless APIs)"]
         AuthGuard["Session & Auth Boundary\n(HMAC-SHA256 Cookie + DB Lookup)"]
         Guardrails["Food Guardrails & Recipe Engine\n(174 Deduped Sourashtra Dishes)"]
@@ -69,16 +69,16 @@ flowchart TB
 
 | Layer | Technology | Version / Spec | Purpose |
 | :--- | :--- | :--- | :--- |
-| **Web Framework** | Next.js (App Router) | `15.1.11` | SSR/CSR pages, Node.js serverless API routes, static assets |
+| **Web Framework** | Next.js (App Router, Turbopack) | `16.5.0` | SSR/CSR pages, Node.js serverless API routes, static assets |
 | **UI Runtime** | React & React DOM | `19.3.1` | Component rendering, hooks, client state |
 | **Language** | TypeScript | `^5` | Strict static typing (`npx tsc --noEmit`) |
-| **Database** | Neon Serverless Postgres (`@neondatabase/serverless`) | `^1.2.0` | Multi-user `users`, `inventory`, and `profiles` persistence |
-| **AI Vision** | Google Generative AI SDK (`@google/generative-ai`) | `^0.24.1` | Fridge/pantry photo analysis (`gemini-2.5-flash`, fallback `gemini-2.0-flash`) |
-| **Authentication** | `google-auth-library` + Node `crypto` | `^11.3.3` | Google ID token verification + HMAC-SHA256 `fridge_session` cookie |
-| **Image Handling** | `heic2any` (client) + `sharp` (dev/assets) | `^0.0.4` / `^0.35.5` | HEIC-to-JPEG conversion on mobile uploads & recipe image optimization |
-| **Mobile Shell** | Capacitor (`@capacitor/core`, `@capacitor/android`, `@capacitor/cli`) | `^8.6.0` | Native Android WebView container (`android-capacitor/`) |
-| **Native Plugins** | `@capacitor/camera`, `@capacitor/share`, `@capawesome/capacitor-app-update`, `@capawesome/capacitor-google-sign-in` | `8.2.6` / `8.0.3` / `8.1.1` / `0.1.4` | Camera capture, native share, Play Store update prompt, native Google Sign-In |
-| **Android SDK** | Android Gradle (`com.fridge.ai`) | `minSdk 24`, `targetSdk 36` | Signed release `.aab` (`versionCode 17`, `versionName "1.17"`) |
+| **Database** | Neon Serverless Postgres (`@neondatabase/serverless`) | `^1.2.2` | Multi-user `users`, `inventory`, and `profiles` persistence |
+| **AI Vision** | Google Gen AI SDK (`@google/genai`) | `^3.7.0` | Fridge/pantry photo analysis (`gemini-2.5-flash`, fallback `gemini-2.0-flash`) |
+| **Authentication** | `google-auth-library` + Node `crypto` | `^11.3.4` | Google ID token verification + HMAC-SHA256 `fridge_session` cookie |
+| **Image Handling** | `heic2any` (client) + `sharp` (dev/assets) | `^0.0.4` / `^0.35.6` | HEIC-to-JPEG conversion on mobile uploads & recipe image optimization |
+| **Mobile Shell** | Capacitor (`@capacitor/core`, `@capacitor/android`, `@capacitor/cli`) | `^9.1.0` | Native Android WebView container (`android-capacitor/`) |
+| **Native Plugins** | `@capacitor/camera`, `@capacitor/share`, `@capawesome/capacitor-app-update`, `@capawesome/capacitor-google-sign-in` | `9.0.0` / `9.0.2` / `8.1.1` / `0.1.4` | Camera capture, native share, Play Store update prompt, native Google Sign-In |
+| **Android SDK** | Android Gradle (`com.fridge.ai`, Gradle `9.8.2`, AGP `9.4.1`) | `minSdk 26`, `targetSdk 37` | Signed release `.aab` (`versionCode 18`, `versionName "1.18"`) |
 | **Hosting** | Vercel | `framework: nextjs` | Edge TLS termination, CI/CD from `master`, environment secrets |
 | **Testing** | Node Test Runner + Playwright | Node `--test` / `^1.64.1` | 41 unit/integration/AI tests + E2E browser verification |
 

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { GoogleGenerativeAI } from '@google/generative-ai';
+import { GoogleGenAI } from '@google/genai';
 import { isCulinaryFoodItem, sanitizeAndFilterFoodItems } from '../src/lib/food-guardrails.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -98,8 +98,8 @@ test('AI Fridge & Dish Photo Analyzer - recognizes real food accurately with zer
   }
 
   const imageAsset = await fetchTestFoodImagePart();
-  const genAI = new GoogleGenerativeAI(apiKey);
-  const model = genAI.getGenerativeModel({ model: process.env.GEMINI_MODEL || 'gemini-2.5-flash' });
+  const ai = new GoogleGenAI({ apiKey });
+  const modelName = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 
   const prompt = `
     You are an expert domestic AI culinary and fridge inventory manager.
@@ -114,8 +114,11 @@ test('AI Fridge & Dish Photo Analyzer - recognizes real food accurately with zer
     }
   `;
 
-  const result = await model.generateContent([prompt, { inlineData: imageAsset.inlineData }]);
-  const rawText = result.response.text();
+  const result = await ai.models.generateContent({
+    model: modelName,
+    contents: [prompt, { inlineData: imageAsset.inlineData }],
+  });
+  const rawText = result.text || '';
   const cleanJson = rawText.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
   const parsed = JSON.parse(cleanJson);
 

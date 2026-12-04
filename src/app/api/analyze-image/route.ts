@@ -66,12 +66,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Invalid base64 image payload' }, { status: 400 });
     }
 
-    const { GoogleGenerativeAI } = await import('@google/generative-ai');
+    const { GoogleGenAI } = await import('@google/genai');
     const { default: db, initDb } = await import('@/lib/db');
 
     await initDb();
 
-    const genAI = new GoogleGenerativeAI(apiKey);
+    const ai = new GoogleGenAI({ apiKey });
     const MODEL_CANDIDATES = Array.from(
       new Set([process.env.GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-2.0-flash'].filter(Boolean) as string[])
     );
@@ -148,12 +148,14 @@ export async function POST(req: NextRequest) {
     const generateContentWithFallback = async (contentParts: any[]): Promise<any> => {
       let lastError: unknown;
       for (const modelName of MODEL_CANDIDATES) {
-        const geminiModel = genAI.getGenerativeModel({ model: modelName });
         let retryDelay = 1200;
         const retries = 2;
         for (let i = 0; i < retries; i++) {
           try {
-            return await geminiModel.generateContent(contentParts);
+            return await ai.models.generateContent({
+              model: modelName,
+              contents: contentParts,
+            });
           } catch (err: unknown) {
             lastError = err;
             const errorObj = err as { status?: number; message?: string };
@@ -184,7 +186,7 @@ export async function POST(req: NextRequest) {
       ...imageParts
     ]);
 
-    const responseText = result.response.text();
+    const responseText = result.text || '';
     let rawItems: unknown[] = [];
     let rawSuggestions: unknown[] = [];
     let wasRejected = false;
