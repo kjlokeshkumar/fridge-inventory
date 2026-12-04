@@ -60,11 +60,27 @@ function clearGoogleNonceCookie(response: NextResponse) {
 export async function POST(request: Request) {
   try {
     getAuthSessionSecret();
-    const body: unknown = await request.json();
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json({ success: false, error: 'Invalid JSON body.' }, { status: 400 });
+    }
 
-    // Development local bypass: strictly allow one-click dev sign-in on localhost ONLY
-    const host = (request.headers.get('x-forwarded-host') || request.headers.get('host') || '').toLowerCase();
-    const isLocalhostHost = host.startsWith('localhost') || host.startsWith('127.0.0.1') || host.startsWith('[::1]');
+    // Development local bypass: strictly allow one-click dev sign-in on exact localhost hostnames ONLY
+    // Never trust x-forwarded-host or prefix startsWith('localhost') (which could match localhost.attacker.com)
+    const rawHost = (request.headers.get('host') || '').trim().toLowerCase();
+    let exactHostname = '';
+    if (rawHost.startsWith('[')) {
+      const closeIdx = rawHost.indexOf(']');
+      exactHostname = closeIdx >= 0 ? rawHost.slice(0, closeIdx + 1) : rawHost;
+    } else {
+      exactHostname = rawHost.split(':')[0];
+    }
+    const isLocalhostHost =
+      exactHostname === 'localhost' ||
+      exactHostname === '127.0.0.1' ||
+      exactHostname === '[::1]';
     const isDev = process.env.NODE_ENV !== 'production' && isLocalhostHost;
     if (typeof body === 'object' && body !== null && 'devLogin' in body && body.devLogin === true) {
       if (!isDev) {

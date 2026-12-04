@@ -20,34 +20,51 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Failed to parse JSON body natively' }, { status: 400 });
     }
 
-    const base64Images = jsonBody.images as string[];
-
-    if (!base64Images || base64Images.length === 0) {
+    const rawImages = jsonBody.images;
+    if (!Array.isArray(rawImages) || rawImages.length === 0) {
       return NextResponse.json({ error: 'No images provided' }, { status: 400 });
+    }
+
+    const base64Images = rawImages
+      .filter((item): item is string => typeof item === 'string' && item.trim().length > 0)
+      .slice(0, 12);
+
+    if (base64Images.length === 0) {
+      return NextResponse.json({ error: 'No valid images provided' }, { status: 400 });
     }
 
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) {
-      return NextResponse.json({ error: 'GEMINI_API_KEY is missing' }, { status: 400 });
+      return NextResponse.json({ error: 'GEMINI_API_KEY is missing' }, { status: 503 });
     }
 
-    const imageParts = base64Images.map((dataUrl) => {
-      const parts = dataUrl.split(',');
-      const header = parts[0];
-      const base64Data = parts[1];
+    const imageParts = base64Images
+      .map((dataUrl) => {
+        const commaIndex = dataUrl.indexOf(',');
+        const header = commaIndex >= 0 ? dataUrl.slice(0, commaIndex) : '';
+        const base64Data = (commaIndex >= 0 ? dataUrl.slice(commaIndex + 1) : dataUrl).trim();
 
-      let mimeType = 'image/jpeg';
-      if (header.includes('image/png')) mimeType = 'image/png';
-      else if (header.includes('image/webp')) mimeType = 'image/webp';
-      else if (header.includes('image/heic')) mimeType = 'image/heic';
+        if (!base64Data || !/^[A-Za-z0-9+/=\s]+$/.test(base64Data)) {
+          return null;
+        }
 
-      return {
-        inlineData: {
-          data: base64Data,
-          mimeType: mimeType,
-        },
-      };
-    });
+        let mimeType = 'image/jpeg';
+        if (header.includes('image/png')) mimeType = 'image/png';
+        else if (header.includes('image/webp')) mimeType = 'image/webp';
+        else if (header.includes('image/heic')) mimeType = 'image/heic';
+
+        return {
+          inlineData: {
+            data: base64Data.replace(/\s+/g, ''),
+            mimeType: mimeType,
+          },
+        };
+      })
+      .filter((part): part is { inlineData: { data: string; mimeType: string } } => part !== null);
+
+    if (imageParts.length === 0) {
+      return NextResponse.json({ error: 'Invalid base64 image payload' }, { status: 400 });
+    }
 
     const { GoogleGenerativeAI } = await import('@google/generative-ai');
     const { default: db, initDb } = await import('@/lib/db');
@@ -55,7 +72,9 @@ export async function POST(req: NextRequest) {
     await initDb();
 
     const genAI = new GoogleGenerativeAI(apiKey);
-    const model = genAI.getGenerativeModel({ model: 'gemini-3.6-flash' });
+    const MODEL_CANDIDATES = Array.from(
+      new Set([process.env.GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-2.0-flash'].filter(Boolean) as string[])
+    );
 
     const prompt = `
     You are an expert domestic AI culinary and fridge inventory manager.
@@ -124,29 +143,43 @@ export async function POST(req: NextRequest) {
     }
     `;
 
-    // Helper to request content with exponential backoff retries for transient 503/429 errors
+    // Helper to request content with exponential backoff retries for transient 503/429 errors across fallback models
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const generateContentWithRetry = async (geminiModel: any, contentParts: any[], retries = 3, retryDelay = 1500): Promise<any> => {
-      for (let i = 0; i < retries; i++) {
-        try {
-          return await geminiModel.generateContent(contentParts);
-        } catch (err: unknown) {
-          const errorObj = err as { status?: number; message?: string };
-          const isRetryable = errorObj?.status === 429 || errorObj?.status === 503 || 
-                             errorObj?.message?.includes('503') || errorObj?.message?.includes('429') || 
-                             errorObj?.message?.includes('high demand');
-          if (isRetryable && i < retries - 1) {
-            console.warn(`Gemini API 503/429 encountered, retrying in ${retryDelay}ms... (Attempt ${i + 1} of ${retries})`);
-            await new Promise(resolve => setTimeout(resolve, retryDelay));
-            retryDelay *= 2;
-          } else {
-            throw err;
+    const generateContentWithFallback = async (contentParts: any[]): Promise<any> => {
+      let lastError: unknown;
+      for (const modelName of MODEL_CANDIDATES) {
+        const geminiModel = genAI.getGenerativeModel({ model: modelName });
+        let retryDelay = 1200;
+        const retries = 2;
+        for (let i = 0; i < retries; i++) {
+          try {
+            return await geminiModel.generateContent(contentParts);
+          } catch (err: unknown) {
+            lastError = err;
+            const errorObj = err as { status?: number; message?: string };
+            const msg = errorObj?.message || '';
+            const isRetryable =
+              errorObj?.status === 429 ||
+              errorObj?.status === 503 ||
+              msg.includes('503') ||
+              msg.includes('429') ||
+              msg.includes('high demand') ||
+              msg.includes('overloaded');
+            if (isRetryable && i < retries - 1) {
+              console.warn(`Gemini API (${modelName}) 503/429 encountered, retrying in ${retryDelay}ms... (Attempt ${i + 1} of ${retries})`);
+              await new Promise((resolve) => setTimeout(resolve, retryDelay));
+              retryDelay *= 2;
+              continue;
+            }
+            console.warn(`Gemini model ${modelName} unavailable or failed, falling back to next candidate if available:`, msg);
+            break;
           }
         }
       }
+      throw lastError || new Error('All Gemini model candidates failed');
     };
 
-    const result = await generateContentWithRetry(model, [
+    const result = await generateContentWithFallback([
       prompt,
       ...imageParts
     ]);

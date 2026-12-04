@@ -12,21 +12,18 @@ import android.print.PrintManager;
 import android.provider.CalendarContract;
 import android.webkit.DownloadListener;
 import android.webkit.JavascriptInterface;
+import android.webkit.URLUtil;
 import android.webkit.WebView;
 import android.widget.Toast;
-import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         supportRequestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
-        EdgeToEdge.enable(this);
         super.onCreate(savedInstanceState);
+        getWindow().getDecorView().setBackgroundColor(android.graphics.Color.parseColor("#FFFDF6"));
 
         if (getActionBar() != null) {
             getActionBar().hide();
@@ -38,6 +35,7 @@ public class MainActivity extends BridgeActivity {
         try {
             if (this.bridge != null && this.bridge.getWebView() != null) {
                 WebView webView = this.bridge.getWebView();
+                webView.setBackgroundColor(android.graphics.Color.parseColor("#FFFDF6"));
 
                 // Prevent aggressive OEM / MIUI Force-Dark algorithms from inverting white text on teal buttons
                 if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
@@ -108,29 +106,32 @@ public class MainActivity extends BridgeActivity {
                     }
                 }, "AndroidShareBridge");
 
-                // 4. DownloadListener for .ics calendar files and other attachments
+                // 4. DownloadListener for .ics calendar files, offline HTML, and other HTTP(S) attachments
                 webView.setDownloadListener(new DownloadListener() {
                     @Override
                     public void onDownloadStart(String url, String userAgent, String contentDisposition, String mimetype, long contentLength) {
-                        try {
-                            DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
-                            if (dm != null && url != null) {
-                                DownloadManager.Request request = new DownloadManager.Request(Uri.parse(url));
-                                String mime = (mimetype != null && !mimetype.isEmpty()) ? mimetype : "text/calendar";
-                                request.setMimeType(mime);
-                                request.setTitle("Sourashtra Meal Plan Calendar");
-                                request.setDescription("Downloading calendar file (.ics)...");
-                                request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
-                                request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, "Sourashtra_Menu_" + System.currentTimeMillis() + ".ics");
-                                dm.enqueue(request);
-                                Toast.makeText(MainActivity.this, "Downloading calendar to your device...", Toast.LENGTH_SHORT).show();
-                            }
-                        } catch (Exception e) {
+                        if (url != null && (url.startsWith("http://") || url.startsWith("https://"))) {
                             try {
-                                Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-                                browserIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                                startActivity(browserIntent);
-                            } catch (Exception ignored) {}
+                                DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+                                if (dm != null) {
+                                    DownloadManager.Request request = new DownloadManager.Request(Uri.parse(url));
+                                    String mime = (mimetype != null && !mimetype.isEmpty()) ? mimetype : "application/octet-stream";
+                                    String fileName = URLUtil.guessFileName(url, contentDisposition, mime);
+                                    request.setMimeType(mime);
+                                    request.setTitle(fileName);
+                                    request.setDescription("Downloading " + fileName + "...");
+                                    request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+                                    request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName);
+                                    dm.enqueue(request);
+                                    Toast.makeText(MainActivity.this, "Downloading " + fileName + " to Downloads...", Toast.LENGTH_SHORT).show();
+                                }
+                            } catch (Exception e) {
+                                try {
+                                    Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                                    browserIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                                    startActivity(browserIntent);
+                                } catch (Exception ignored) {}
+                            }
                         }
                     }
                 });

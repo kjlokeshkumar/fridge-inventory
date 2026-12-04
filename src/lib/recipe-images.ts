@@ -10,18 +10,18 @@
 // Registry of verified authentic recipe images stored in /public/images/recipes/
 const RECIPE_IMAGE_MAP: Record<string, string> = {
   // 1. Ounty & Kolkar (Tangy Gravies)
-  'thakkali-ounty': '/images/recipes/thakkali-ounty.jpg',
-  'losan-kolkar': '/images/recipes/losan-kolkar.jpg',
-  'koduk-ounty': '/images/recipes/koduk-ounty.jpg',
+  'thakkali-ounty': '/images/recipes/thakkali_ounty_curry.jpg',
+  'losan-kolkar': '/images/recipes/losan_kolkar.jpg',
+  'koduk-ounty': '/images/recipes/koduk_ounty.jpg',
   'dheim-ounty': '/images/recipes/dheim-ounty.jpg',
   'mithi-kolkar': '/images/recipes/mithi-kolkar.jpg',
   'bela-ounty': '/images/recipes/bela-ounty.jpg',
 
   // 2. Budith, Losto & Chutneys
   'vangi-budith': '/images/recipes/vangi-budith.jpg',
-  'pudina-kothmir-losto': '/images/recipes/pudina-kothmir-losto.jpg',
+  'pudina-kothmir-losto': '/images/recipes/pudina_kothmir_losto.jpg',
   'sourashtra-losto': '/images/recipes/sourashtra-losto.jpg',
-  'polte-bhajji': '/images/recipes/polte-bhajji.jpg',
+  'polte-bhajji': '/images/recipes/polte_bhajji.jpg',
   'nellika-rubbin': '/images/recipes/nellika-rubbin.jpg',
   'alla-chutni': '/images/recipes/alla-chutni.jpg',
   'kandha-chutney': '/images/recipes/kandha-chutney.jpg',
@@ -32,7 +32,7 @@ const RECIPE_IMAGE_MAP: Record<string, string> = {
 
   // 3. Ambat & Pitla (Rich Stews & Curries)
   'beans-batata-ambat': '/images/recipes/beans-batata-ambat.jpg',
-  'kachchana-ambat': '/images/recipes/kachchana-ambat.jpg',
+  'kachchana-ambat': '/images/recipes/kachchana_ambat.jpg',
   'mula-ambat': '/images/recipes/mula-ambat.jpg',
   'nalar-doodh-ounty': '/images/recipes/nalar-doodh-ounty.jpg',
   'pavakkai-vangi-pitla': '/images/recipes/pavakkai-vangi-pitla.jpg',
@@ -41,13 +41,13 @@ const RECIPE_IMAGE_MAP: Record<string, string> = {
   'cauliflower-kulambu': '/images/recipes/cauliflower-kulambu.jpg',
 
   // 4. Pilchar & Charu (Rasam & Broths)
-  'joman-pilchar': '/images/recipes/joman-pilchar.jpg',
+  'joman-pilchar': '/images/recipes/joman_pilchar_rasam.jpg',
   'bhajji-keerai-charu': '/images/recipes/bhajji-keerai-charu.jpg',
 
   // 5. Bhaath & Pongal (Rice Specialties)
-  'ambat-bhaath': '/images/recipes/ambat-bhaath.jpg',
+  'ambat-bhaath': '/images/recipes/ambat_bhaath.jpg',
   'mudha-pongal': '/images/recipes/mudha-pongal.jpg',
-  'serki-bhaath-gullu-pongal': '/images/recipes/serki-bhaath-gullu-pongal.jpg',
+  'serki-bhaath-gullu-pongal': '/images/recipes/serki_bhaath_gullu_pongal.jpg',
   'limbu-thoop-mhuri-pongal': '/images/recipes/limbu-thoop-mhuri-pongal.jpg',
   'thakkali-pongal': '/images/recipes/thakkali-pongal.jpg',
   'madurai-biryani': '/images/recipes/madurai-biryani.jpg',
@@ -59,13 +59,15 @@ const RECIPE_IMAGE_MAP: Record<string, string> = {
   // 7. Bhairi, Appam, Tiffin & Traditional Sweets
   'dosa-diido': '/images/recipes/dosa-diido.jpg',
   'poori-masala': '/images/recipes/poori-masala.jpg',
-  'pangarapaan-nalar-bhairi': '/images/recipes/pangarapaan-nalar-bhairi.jpg',
+  'pangarapaan-nalar-bhairi': '/images/recipes/pangarapaan_nalar_bhairi.jpg',
   'loni-karupatti-appam': '/images/recipes/loni-karupatti-appam.jpg',
   'kenni-paes': '/images/recipes/kenni-paes.jpg',
   'thengai-pooranam-dhowlo': '/images/recipes/thengai-pooranam-dhowlo.jpg',
   'madurai-halwa': '/images/recipes/madurai-halwa.jpg',
   'boondi-laddu': '/images/recipes/boondi-laddu.jpg',
   'semiya-kesari': '/images/recipes/semiya-kesari.jpg',
+  'madurai-phalar-diido-base': '/images/recipes/dosa-diido.jpg',
+  'madurai-phulka-idiyappam-base': '/images/recipes/mudha_pongal.jpg',
 
   // 8. Non-Veg Ounty, Chaino & Kodhi
   'polte-chaino': '/images/recipes/polte-chaino.jpg',
@@ -76,14 +78,53 @@ const RECIPE_IMAGE_MAP: Record<string, string> = {
   'anda-ounty': '/images/recipes/anda-ounty.jpg',
   'anda-curry-gravy': '/images/recipes/anda-curry-gravy.jpg',
   'egg-masala-roast': '/images/recipes/egg-masala-roast.jpg',
+
+  // 9. Curated Studio Photography Mapped to Canonical YouTube IDs (Zero Collisions)
   'yt-tLjjax6kRLU': '/images/recipes/anda-curry-gravy.jpg',
   'yt-X3RBvxeoQfY': '/images/recipes/egg-masala-roast.jpg',
-  'yt-54yiKkSjHJo': '/images/recipes/neelambela-sambar.jpg',
+  'yt-gRlscOfkXk8': '/images/recipes/neelambela-sambar.jpg',
   'yt-gvL7Ok-YzkU': '/images/recipes/pudalangai-kootu.jpg',
   'yt-6Dt-xmDvgPY': '/images/recipes/koththamalli-chutney.jpg',
   'yt-r9q0D7X-FGk': '/images/recipes/mixture-chutney.jpg',
-  'yt-EcwwLF1oIf0': '/images/recipes/sengu-vangi-batata-sambar.jpg'
+  'yt-EcwwLF1oIf0': '/images/recipes/sengu_vangi_batata_sambar.jpg',
+  'yt-SkKXo1-HQCg': '/images/recipes/thakkali-chutney.jpg',
+  'yt-QyXeai63voQ': '/images/recipes/mula-ambat.jpg',
+  'yt-pM3CsN9W5Gw': '/images/recipes/nalar-doodh-ounty.jpg',
+  'yt-JrG7U1W5G2s': '/images/recipes/madurai-biryani.jpg',
+  'yt-4mDsCX9jty4': '/images/recipes/madurai-halwa.jpg',
+  'yt-9pavUxbAO-Y': '/images/recipes/boondi-laddu.jpg',
+  'yt-8Dt666JZPxA': '/images/recipes/semiya-kesari.jpg',
+  'yt-d0VeTZTPISo': '/images/recipes/sourashtra-losto.jpg',
+  'yt-YTP87QaV6XM': '/images/recipes/poori-masala.jpg'
 };
+
+const MAXRES_YT_IDS = new Set([
+  'Qws68YEaSQY', '2fzJPe6X-iQ', 'OrN9BzhwLOI', 'YhcTc1a_c70', '2sKPRvMeLug',
+  'ii69smoPjq4', '4yRD9MKNrFY', 'DZ__jkd1Nfw', '1LoLxkZzLKg', 'UStniXUNxao',
+  'khghUDTs8Uw', 'IwZz_IiWDgQ', 'vz3ZD4nTsOc', '2LHcxbI6SCA', 'M4BiUHxuXwQ',
+  '-2FbSZ3m7AU', 'yS8c4mbx8sw', 'i6qHdvVFX4s', 'oT5wRszalTc', 'G8F-Zs00noY',
+  '7an3SSvAJuE', 'P0Vmioxij28', '_9L-bMSXTAs', 't-x8MTyLowU', 'akz_wjC36VI',
+  'cLNoytvhPF4', 'qvkjSYe-jlk', 'a4U48kb4960', 'DYjcxI6df1U', 'Pzt2swZ8MVs',
+  'DYSedowYZdc', 'SsYN4xw2tAs', 'dMeRx7PYAu8', 'UuFTCfDSUIY', 'pRApBdMtFGc',
+  'IbbEoQKs8-M', 'CZCtuxr-Hz4', 'g2m819dsd-Q', '8oms_BoeOPc', 'gk7G93-kDB8',
+  'ys_JG9_ptT8', '7TnwoU5YBHk', '48AYr8gNoBU', '1Gni8_Yxh9E', '--CiSlTNVpc',
+  'xUKP3PmIcH0', 'baHd3mfOowQ', 'irgNMP1VXO8', 'G7JaJvUPbhM', '_WKIjM7-knw',
+  'IkOO_lwHM4k', 'qnhVaYnznx8', 'A0uKTXq9WMQ', '4zlyuYeVzws', 'M9eOJyvpTB4',
+  'jIROGiZxmF0', 'gbExWbozBjQ', 'XpWH_UdCNic', 'Imv9Tq0yN58', 'rsaR4sBXpMo',
+  '8RYye1-rDTo', 'L1WEy5YE2fA', 'vx5h8eDoySI', 'psCu0ILsBaY'
+]);
+
+const SD_YT_IDS = new Set([
+  'pdrVOZQkEcc', 'Y1l-cqfJw7Y', '2HYBuy5bsQo', 'qUkotyTWm88', 'NV7-51C-MDU',
+  'QfILOySdFOc', 'cn5vEAeZoaY', 'EGb09UDoayU', 'ehl6uZiREgg', 'MYvlktELnP4',
+  'tHFOIwkbSS8', '2em_H_kE3kk', 'tMi2WMmEMH0', 'mxBERUlUnqA', '2Uw_B2Favq0',
+  'mWhOxhdqDd8', '6IITw_lJY2Y', 'sB7A-pIdTVk', 'pBmzddzLm50', 'KnSlYCcaSso',
+  'k-H-m7pqC3Q', 'RgulA5xVTjU', 'zkCG2SIBKP8', '6dKww-XPZZQ', 'g27sxWL8bfs',
+  'DUntILCScAc', 'aCMymcE5i8c', 'pZKEsCFDvfQ', 'JgEL-lVfyL0', '81cORF7vmBQ',
+  'GeGWN69IGQQ', 'xX9nusIaqjA', 'JO7DDS04R-Q', '-KCK4m9lYqk', 'Hji_U9xSBv0',
+  'ny7c4oF_nSo', 'QOjHbBac6Ks', '0FmgyWIlXr4', 'A9Ci0DTmpHU', 'toNfiquYj7w',
+  'P83PTFA_V4U', 'M7P2GJt5C7k', '6Sq9T8DW0ks', 'CafJQB1FyrI'
+]);
 
 export function getRecipeImageUrl(recipe?: {
   title?: string;
@@ -113,7 +154,8 @@ export function getRecipeImageUrl(recipe?: {
     vid = recipe.id.replace('yt-', '');
   }
   if (vid) {
-    return `https://img.youtube.com/vi/${vid}/hqdefault.jpg`;
+    const tier = MAXRES_YT_IDS.has(vid) ? 'maxresdefault' : SD_YT_IDS.has(vid) ? 'sddefault' : 'hqdefault';
+    return `https://img.youtube.com/vi/${vid}/${tier}.jpg`;
   }
 
   const title = (recipe.title || recipe.name || '').toLowerCase();

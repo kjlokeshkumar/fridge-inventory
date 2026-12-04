@@ -1,5 +1,3 @@
-import { NextRequest, NextResponse } from 'next/server';
-
 interface MealSlotPayload {
   mainDishTitle?: string;
   pairedWithTitle?: string;
@@ -33,6 +31,11 @@ function formatIcsDate(isoDate: string, timeStr: string): string {
   return `${clean}T${timeStr}`;
 }
 
+function sanitizeFilename(raw: string): string {
+  const cleaned = (raw || 'Sourashtra_Meal_Plan.ics').replace(/[^a-zA-Z0-9._-]/g, '_');
+  return cleaned.toLowerCase().endsWith('.ics') ? cleaned : `${cleaned}.ics`;
+}
+
 function generateIcs(days: DayPayload[], calendarTitle = 'Sourashtra Chef Meal Planner'): string {
   const now = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
   const lines: string[] = [
@@ -41,7 +44,7 @@ function generateIcs(days: DayPayload[], calendarTitle = 'Sourashtra Chef Meal P
     'PRODID:-//Sourashtra Chef//Meal Planner//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    `X-WR-CALNAME:${calendarTitle}`
+    `X-WR-CALNAME:${escapeIcsText(calendarTitle)}`
   ];
 
   for (let dIdx = 0; dIdx < days.length; dIdx++) {
@@ -86,7 +89,21 @@ function generateIcs(days: DayPayload[], calendarTitle = 'Sourashtra Chef Meal P
   return lines.join('\r\n');
 }
 
-export async function GET(request: NextRequest) {
+function buildIcsResponse(icsString: string, filename: string): Response {
+  const safeFilename = sanitizeFilename(filename);
+  return new Response(icsString, {
+    status: 200,
+    headers: {
+      'Content-Type': 'text/calendar; charset=utf-8',
+      'Content-Disposition': `attachment; filename="${safeFilename}"`,
+      'Cache-Control': 'no-cache, no-store, must-revalidate',
+      'Pragma': 'no-cache',
+      'Expires': '0'
+    }
+  });
+}
+
+export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const type = searchParams.get('type') || 'day';
 
@@ -129,18 +146,7 @@ export async function GET(request: NextRequest) {
     }
 
     const icsString = generateIcs(days, 'Sourashtra Chef 7-Day Meal Plan');
-    const filename = 'Madurai_Sourashtra_7Day_Meal_Plan.ics';
-
-    return new NextResponse(icsString, {
-      status: 200,
-      headers: {
-        'Content-Type': 'text/calendar; charset=utf-8',
-        'Content-Disposition': `attachment; filename="${filename}"`,
-        'Cache-Control': 'no-cache, no-store, must-revalidate',
-        'Pragma': 'no-cache',
-        'Expires': '0'
-      }
-    });
+    return buildIcsResponse(icsString, 'Madurai_Sourashtra_7Day_Meal_Plan.ics');
   }
 
   // Single Day
@@ -168,21 +174,10 @@ export async function GET(request: NextRequest) {
   };
 
   const icsString = generateIcs([day], `Sourashtra Menu (${dayName})`);
-  const filename = `Sourashtra_Menu_${isoDate || dayName}.ics`;
-
-  return new NextResponse(icsString, {
-    status: 200,
-    headers: {
-      'Content-Type': 'text/calendar; charset=utf-8',
-      'Content-Disposition': `attachment; filename="${filename}"`,
-      'Cache-Control': 'no-cache, no-store, must-revalidate',
-      'Pragma': 'no-cache',
-      'Expires': '0'
-    }
-  });
+  return buildIcsResponse(icsString, `Sourashtra_Menu_${isoDate || dayName}.ics`);
 }
 
-export async function POST(request: NextRequest) {
+export async function POST(request: Request) {
   try {
     const body = await request.json();
     const type = body.type || 'day';
@@ -198,18 +193,8 @@ export async function POST(request: NextRequest) {
     }
 
     const icsString = generateIcs(days, type === 'week' ? 'Sourashtra Chef 7-Day Meal Plan' : 'Sourashtra Menu');
-
-    return new NextResponse(icsString, {
-      status: 200,
-      headers: {
-        'Content-Type': 'text/calendar; charset=utf-8',
-        'Content-Disposition': `attachment; filename="${filename}"`,
-        'Cache-Control': 'no-cache, no-store, must-revalidate',
-        'Pragma': 'no-cache',
-        'Expires': '0'
-      }
-    });
+    return buildIcsResponse(icsString, filename);
   } catch {
-    return NextResponse.json({ error: 'Failed to generate ICS' }, { status: 400 });
+    return Response.json({ error: 'Failed to generate ICS' }, { status: 400 });
   }
 }

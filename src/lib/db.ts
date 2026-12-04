@@ -27,10 +27,21 @@ const sql = ((strings: TemplateStringsArray, ...values: any[]) => {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 }) as any;
 
+let dbInitPromise: Promise<void> | null = null;
+
 // Since Vercel serverless functions shouldn't run arbitrary DDL on every request,
-// we'll create an initialization function that you can call once as a setup step,
-// or check for existence instead of running it on DB connection.
-export async function initDb() {
+// we memoize initialization so DDL/ALTER statements run ONLY ONCE per serverless cold start.
+export async function initDb(): Promise<void> {
+  if (!dbInitPromise) {
+    dbInitPromise = runInitDb().catch((err) => {
+      dbInitPromise = null;
+      throw err;
+    });
+  }
+  return dbInitPromise;
+}
+
+async function runInitDb(): Promise<void> {
   try {
     await sql`
       CREATE TABLE IF NOT EXISTS users (
@@ -139,7 +150,7 @@ export async function purgeStaleInventoryItems(userId: number) {
       WHERE "userId" = ${userId}
         AND (
           "addedAt" < NOW() - INTERVAL '14 days'
-          OR ("expirationDate" IS NOT NULL AND "expirationDate" < CURRENT_DATE::text)
+          OR ("expirationDate" IS NOT NULL AND "expirationDate" < (CURRENT_DATE - INTERVAL '7 days')::date::text)
         )
       RETURNING id
     `;

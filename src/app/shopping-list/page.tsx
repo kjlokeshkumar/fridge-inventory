@@ -585,7 +585,7 @@ export default function ShoppingListPage() {
             <h2>{t.plannedItemsToBuy}</h2>
             <p className="selector-sub">{t.planShoppingDescription}</p>
           </div>
-          {plan.length > 0 && (
+          {(displayShoppingItems.length > 0 || plan.length > 0) && (
             <div className="shopping-share-actions" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
               {checkedItems.length > 0 && (
                 <button

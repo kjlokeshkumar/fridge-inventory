@@ -940,7 +940,165 @@ const DISH_TITLE_TRANSLATION_MAP: Record<string, string> = {
   'Mudha Pongal': 'முத்தா பொங்கல் (வெண் பொங்கல்)',
   'Dhowra Pongal': 'தௌரா பொங்கல் (புளிப் பொங்கல்)',
   'Mhuri Pongal': 'முரி பொங்கல் (கடுகு சாதம்)',
-  'Ambat Bhaath': 'அம்பாட் பாத் (புளி சாதம்)'
+  'Ambat Bhaath': 'அம்பாட் பாத் (புளி சாதம்)',
+
+  // Dynamic 7-Day Planner Wrapper Keys
+  'Soft Phalar (Steamed Madurai Idli) & Crispy Diido (Dosa)': 'மென்மையான பலார் (இட்லி) & மொறுமொறு தீதோ (தோசை)',
+  'Hot Kal Diido (Sponge Dosa) & Onion Uttapam': 'சூடான கல் தீதோ (கல் தோசை) & வெங்காய ஊத்தப்பம்',
+  'Soft Phulka / Chappathi & Steamed Idiyappam': 'மென்மையான புல்கா / சப்பாத்தி & இடியாப்பம்',
+  'Steamed Rice (Saadu)': 'சூடான சாதம் (சாடு)',
+  'Dhi Bhaath (Curd Rice)': 'தி பாத் (தயிர் சாதம்)',
+  'Tiffin Sambar': 'டிபன் சாம்பார்',
+  'Crispy Appalam': 'மொறுமொறு அப்பளம்',
+
+  // Full Catalog Tamil Dish Titles (Zero Latin Leaks)
+  'Madurai Sourashtra Variety Rice Platter (11 Varieties Bhaath Thali)': 'மதுரை சௌராஷ்டிரா வெரைட்டி ரைஸ் தாலி (11 வகை சாதம்)',
+  'Sourashtra Dasal Lunch Thali (Grand Festive Feast)': 'சௌராஷ்டிரா தசல் விருந்து (முழு சாப்பாடு)',
+  'Puliyotharai mix & puliyotharai': 'புளியோதரை மிக்ஸ் & புளியோதரை',
+  'Kovil puliogare (Instant puliogare)': 'கோவில் புளியோதரை',
+  'Limbu Pongal, Thoop Pongal & Mhuri Pongal': 'லிம்பு பொங்கல், தூப் பொங்கல் & முரி பொங்கல்',
+  'Muri pongal': 'முரி பொங்கல் (கடுகு தேங்காய் சாதம்)',
+  'Limbu Pongal (Lemon Rice)': 'லிம்பு பொங்கல் (எலுமிச்சை சாதம்)',
+  'Thoop Pongal & Limbu Pongal (Love Birds Rice)': 'தூப் பொங்கல் & லிம்பு பொங்கல் (லவ் பேர்ட்ஸ் சாதம்)',
+  'Rava Pongal': 'ரவா பொங்கல்',
+  'Kenni Paes (Ulundhu Kanji)': 'கென்னி பேஸ் (உளுந்தங் கஞ்சி)',
+  'Kenni Paes': 'கென்னி பேஸ் (உளுந்தங் கஞ்சி)',
+  'Kuska Bhaath (Madurai Kuska)': 'குஸ்கா பாத் (மதுரை குஸ்கா)',
+  'Sekki Bath (Parutthi Sadham)': 'செர்கி பாத் (பருத்திப்பால் சாதம்)',
+  'Sambaar Sadham': 'சாம்பார் சாதம்',
+  'Dhein Pongal': 'தேயிம் பொங்கல் (தயிர் சாதம்)',
+  'Doodhu Pongal': 'தூதும் பொங்கல் (பால் பொங்கல்)',
+  'Dhi Bhaath (Creamy Curd Rice)': 'தி பாத் (தயிர் சாதம்)',
+  'Sourashtra Paes (Festive Payasam)': 'சௌராஷ்டிர பேஸ் (பாயசம்)',
+  'Broccoli Bhaath (Broccoli Pulao)': 'பிரக்கோலி பாத் (பிரக்கோலி புலாவ்)',
+  'Kichidi Bengaluru style': 'ரவா கிச்சடி',
+  'Vaangi bhaath': 'வாங்கி பாத் (கத்திரிக்காய் சாதம்)',
+  'Rice Chapatti': 'பவித் சப்பாத்தி (அரிசி ரொட்டி)',
+  'Jeera Bhaath (Cumin Ghee Rice)': 'சீரக பாத் (நெய் சீரக சாதம்)',
+  'Green Rice Tomato Pongal': 'கொத்தமல்லி தக்காளி சாதம்',
+  'One-Pot Tiffin Ounty': 'டிபன் அவ்வுண்டி (ஒரு பாத்திர குழம்பு)',
+  'Kenni Pace (Broken Rice Porridge or Congee)': 'கென்னி பேஸ் (நொய் அரிசி கஞ்சி)',
+  'Home made Briyani masala powder': 'பிரியாணி மசாலா புர்கோ (பொடி)',
+  'Bhajji Charu (Keerai Chaaru)': 'பஜ்ஜி சாறு (கீரை ரசம்)',
+  'Thakkali Charu (Tomato Rasam)': 'தக்காளி சாறு (தக்காளி ரசம்)',
+  'Pilchar Bhurko (Rasam Powder)': 'பில்ச்சார் புர்கோ (ரசப் பொடி)',
+  'Rasam': 'ஜோமன் பில்ச்சார் (ரசம்)',
+  'Parupu Rasam': 'பேலா பில்ச்சார் (பருப்பு ரசம்)',
+  'Rasa Podi': 'பில்ச்சார் புர்கோ (ரசப் பொடி)',
+  'Lemon Rasam': 'லிம்பு பில்ச்சார் (எலுமிச்சை ரசம்)',
+  'Healthy murungai keerai saaru': 'முருங்கைக் கீரை சாறு (ரசம்)',
+  'Instant Raw Rasam': 'பச்ச பில்ச்சார் (பச்சை ரசம்)',
+  'Sengu-Vangi-Batata Sambar': 'செங்கு-வாங்கி-படாடா சாம்பார்',
+  'Sengu Vangi Sambar (Brinjal Drumstick Kuzhambu)': 'செங்கு வாங்கி சாம்பார் (முருங்கை கத்திரி சாம்பார்)',
+  'Paasiparuppu Sambhar': 'நீலம்பேலா சாம்பார் (பாசிப்பருப்பு சாம்பார்)',
+  'SAMBHAR PODI': 'சாம்பார் புர்கோ (சாம்பார் பொடி)',
+  'Mixed veg sambar (sourashtra)': 'கதம்ப காய்கறி சாம்பார்',
+  'Saurashtra Koli Ounty (Pepper & Poppy Seed Chicken Gravy)': 'கோழி அவ்வுண்டி (மிளகு கசகசா சிக்கன் குழம்பு)',
+  'Sourashtra Meen / Karuvadu Kodhi (Fish Ounty)': 'மீன் / கருவாடு கொட்டி (மீன் குழம்பு)',
+  'Chaina Poldayo (Mutton Sukka)': 'சைனோ சுக்கா (மட்டன் வறுவல்)',
+  'Avunti Bhurko (Sourashtra Kulambu Podi)': 'அவ்வுண்டி புர்கோ (குழம்பு பொடி)',
+  'Poulda Chaino (Pan-Seared Mutton)': 'பௌல்டா சைனோ (மட்டன் வறுவல்)',
+  'Kharu Bhurko (Postpartum Herbal Blend)': 'காரு புர்கோ (மருந்து பொடி)',
+  'Udith Nalar Ounty (Urad Coconut Curry)': 'உதித் நாலார் அவ்வுண்டி (உளுந்து தேங்காய் குழம்பு)',
+  'Sourashtra Tomato Curry': 'தக்காளி அவ்வுண்டி (தக்காளி குழம்பு)',
+  'Jhinga Thokku (Prawn Masala Roast)': 'ஜிங்கா தொக்கு (இறால் மசாலா)',
+  'Chaino Liver Fry (Mutton Liver Roast)': 'சைனோ ஈரல் வறுவல்',
+  'Pasta with Marinara sauce': 'தக்காளி சாஸ் பாஸ்தா',
+  'Traditional style Fish Ounty (Sourashtra)': 'மீன் கொட்டி (சௌராஷ்டிர மீன் குழம்பு)',
+  'Chaino Chukka Varuval (Mutton Roast)': 'சைனோ சுக்கா வறுவல் (மட்டன் சுக்கா)',
+  'Polda (Avittha) chicken': 'பௌல்டா கோழி (அவித்த கோழி வறுவல்)',
+  'Miri Koli Varuval (Pepper Chicken)': 'மிரி கோழி வறுவல் (மிளகு சிக்கன்)',
+  'Chenna Burkho': 'சென்னா புர்கோ (பொட்டுக்கடலை பொடி)',
+  'Kallo Kachenno Ounty': 'கல்லோ கச்சன்னா அவ்வுண்டி (கருப்பு கொண்டைக்கடலை குழம்பு)',
+  'Kerpaav (curry leaves) Kozhumbu': 'கெர்பாவ் கொல்கார் (கறிவேப்பிலை குழம்பு)',
+  'Karunakkelangu Kulambu': 'கந்தக்கிழங்கு அவ்வுண்டி (கருணைக்கிழங்கு குழம்பு)',
+  'Egg Masala': 'அண்டா ரோஸ்ட் (முட்டை மசாலா)',
+  'Butter beans gravy': 'ஜின்னவரா அம்பாட் (பட்டர் பீன்ஸ் குழம்பு)',
+  'Paruppurundai Kulambu': 'பேலா உருண்டை அவ்வுண்டி (பருப்பு உருண்டை குழம்பு)',
+  'Vendaikai Kulambu': 'பெண்டி அவ்வுண்டி (வெண்டைக்காய் குழம்பு)',
+  'Kathrikai murungakai Kulambu': 'செங்கு வாங்கி அவ்வுண்டி (கத்திரி முருங்கை குழம்பு)',
+  'Nookal Kulambu': 'நூக்கல் அவ்வுண்டி (நூக்கல் குழம்பு)',
+  'Peerkangai Kulambu': 'கோஷ்டகாயி அவ்வுண்டி (பீர்க்கங்காய் குழம்பு)',
+  'Mutton Uppu Kari': 'சைனோ உப்புக்கறி (மட்டன் உப்புக்கறி)',
+  'Palak Paneer': 'பாலக் பன்னீர்',
+  'Make Yummy Apple Milkshake in 5 minutes': 'ஆப்பிள் மில்க்ஷேக்',
+  'Paneer onion roast': 'பன்னீர் வெங்காய வறுவல்',
+  'Make yummy homemade Chocolate using Biscuit': 'பிஸ்கட் சாக்லேட் இனிப்பு',
+  'Paneer Butter Masala Hotel style': 'பன்னீர் பட்டர் மசாலா',
+  'Kudamilagai Ambat (Capsicum Masala Curry)': 'குடமிளகாய் அம்பாட் (குடமிளகாய் மசாலா)',
+  'Koli Kurma (Kozhi Kurma)': 'கோழி குருமா',
+  'Rajma Ambat (Kidney Beans Gravy)': 'ராஜ்மா அம்பாட் (ராஜ்மா மசாலா)',
+  'Chou Chou Kootu (Chayote Lentil Stew)': 'சௌசௌ கூட்டு',
+  'Kadamba Ambat (Mixed Vegetable Tamarind Gravy)': 'கதம்ப அம்பாட் (காய்கறி புளிக்குழம்பு)',
+  'Amba Masala (Raw Mango Stir-Fry)': 'அம்பா மசாலா (மாங்காய் வறுவல்)',
+  'Thirukkai Karuvadu gravy': 'திருக்கை கருவாடு கொட்டி',
+  'Potato Masala Gravy': 'படாடா அம்பாட் (உருளைக்கிழங்கு மசாலா)',
+  'Sambaar': 'சௌராஷ்டிர சாம்பார்',
+  'Mutton Peratal': 'சைனோ வறுவல் (மட்டன் பிரட்டல்)',
+  'Pepper Mutton Recipe': 'மிரி சைனோ வறுவல் (மிளகு மட்டன்)',
+  'Polda Koli (Boiled & Spiced Chicken)': 'பௌல்டா கோழி வறுவல்',
+  'Viskaila Kolkar (Vathal Kuzhambu)': 'விஸ்கைலா கொல்கார் (வத்தல் குழம்பு)',
+  'Thirukkai Koddi Fry (Stingray Dry Fish Roast)': 'திருக்கை கருவாடு வறுவல்',
+  'Karuvadu Kodhi & Kothu Varuval': 'கருவாடு கொட்டி & கொத்து வறுவல்',
+  'Beans & Batata Ambat': 'பீன்ஸ் & படாடா அம்பாட்',
+  'Sourashtra Vangi / Pavakkai Pitla': 'வாங்கி பாவக்காய் பிட்லா',
+  'Kachchana Bela Kutkiri (Chana Dal Kadaiyal)': 'கச்சனா பேலா குத்கிரி (கடலைப்பருப்பு கடையல்)',
+  'Kovakai kutkiri': 'கோவக்காய் குத்கிரி (கோவக்காய் பொரியல்)',
+  'Mula ambat': 'முலா அம்பாட் (முள்ளங்கி குழம்பு)',
+  'Kalla ambat': 'கல்லா அம்பாட் (பாவக்காய் குழம்பு)',
+  'Khovla Ambat (white Pusanikkai)': 'கொவ்லா அம்பாட் (வெள்ளை பூசணிக்காய் குழம்பு)',
+  'Kaalaan (Mushroom) Ambat': 'காளான் அம்பாட்',
+  'Pudalangai Kootu (Snake Gourd Lentil Stew)': 'புடலங்காய் கூட்டு',
+  'Sourashtra Keera Kootu': 'பஜ்ஜி கூட்டு (கீரை கூட்டு)',
+  'Alla Chutni (Ginger Chutney)': 'அல்லா சட்னி (இஞ்சி சட்னி)',
+  'Kandha Chutney (Madurai Thanni Chutney)': 'கந்தா சட்னி (வெங்காய தண்ணி சட்னி)',
+  'Losan Mirsang Chutni (Spicy Garlic-Chilli Chutney)': 'லோசன் மிர்சாங் சட்னி (பூண்டு மிளகாய் சட்னி)',
+  'No cook raw mango pachadi': 'அம்பா பச்சடி (மாங்காய் பச்சடி)',
+  'Bela chutney': 'பேலா சட்னி (கடலைப்பருப்பு சட்னி)',
+  'Sourashtra Thakkali Chutney': 'தக்காளி சட்னி',
+  'Pudina Chutni (Mint Chutney)': 'புதினா சட்னி',
+  'Coconut chutney made with Chana dhal': 'நாலார் பேலா சட்னி (தேங்காய் சட்னி)',
+  'Hotel Losan Chutni (Garlic Chutney)': 'லோசன் சட்னி (பூண்டு சட்னி)',
+  'Kudamilagai Chutni (Sourashtra)': 'குடமிளகாய் சட்னி',
+  'Bombay chutni': 'பாம்பே சட்னி (கடலைமாவு சட்னி)',
+  'Mixture chutney': 'மிக்சர் சட்னி (கதம்ப சட்னி)',
+  'Sivja Udith': 'சிவ்ஜா புடித் (சேவை மசியல்)',
+  'Koula Raitha (Cucumber Pachadi)': 'கௌலா ரைத்தா (வெள்ளரிக்காய் பச்சடி)',
+  'Batata Varuval (Crispy Potato Roast)': 'படாடா வறுவல் (உருளைக்கிழங்கு வறுவல்)',
+  'Carrot Chaguno (Sourashtra)': 'கேரட் சகுனோ (கேரட் பொரியல்)',
+  'Pudina Kothmir Chutni': 'புதினா கொத்தமல்லி சட்னி',
+  'Limbu Rubbin (Homemade Lime Pickle)': 'லிம்பு ருப்பின் (எலுமிச்சை ஊறுகாய்)',
+  'Limbu Losto (Lemon Pickle)': 'லிம்பு லோஸ்டோ (எலுமிச்சை ஊறுகாய்)',
+  'Pangarapaan Bhairi & Nalar Bhairi': 'பங்காரபான் பைரி & நாலார் பைரி',
+  'Loni Appam (Madurai Karupatti Appam)': 'லோனி அப்பம் (கருப்பட்டி அப்பம்)',
+  'Thengai Pooranam Dhowlo (Sweet Kozhukattai)': 'தேங்காய் பூரண தௌலோ (இனிப்பு கொழுக்கட்டை)',
+  'Karupatti Appam (Loni Appam)': 'லோனி அப்பம் (கருப்பட்டி அப்பம்)',
+  'Madurai Sourashtra Halwa': 'மதுரை சௌராஷ்டிர அல்வா',
+  'Lovule Puri (Sweet Appam)': 'லோவுலே பூரி (இனிப்பு அப்பம்)',
+  'Sourashtra Boondi Laddu': 'பூந்தி லட்டு (மதுரை லட்டு)',
+  'Sweet Rava Appam Recipe': 'ரவா அப்பம் (இனிப்பு அப்பம்)',
+  'Pangarapaan Bhairi (Mullumurungai Keerai Vadai)': 'பங்காரபான் பைரி (முள்ளு முருங்கை வடை)',
+  'Pangarapaan Bhairi (Mullumurungai Vadai)': 'பங்காரபான் பைரி (முள்ளு முருங்கை வடை)',
+  'Coconut Appam': 'நாலார் அப்பம் (தேங்காய் அப்பம்)',
+  'Parota': 'மதுரை பரோட்டா',
+  'Maavilakku': 'மாவிளக்கு மாவு',
+  'Gullu Bonda (Sweet Wheat-Jaggery Bonda)': 'குல்லு போண்டா (இனிப்பு போண்டா)',
+  'Maida Ribbon Snacks': 'ரிப்பன் பக்கோடா',
+  'Panchamrutha': 'பஞ்சாமிர்தம்',
+  'Udidu Murukku (Ulundhu Murukku)': 'உதிது முறுக்கு (உளுந்து முறுக்கு)',
+  'Rava Uttapam (Sooji Diido)': 'ரவா தீதோ (ரவா ஊத்தப்பம்)',
+  'Semiya Kesari (Vermicelli Sweet)': 'சேமியா கேசரி',
+  'Rava Upma (Sooji Upma)': 'ரவா உப்புமா',
+  'Ragi Rava Diido (Ragi Rava Dosa)': 'ராகி ரவா தீதோ (ராகி ரவா தோசை)',
+  'Nalar Bhairi (Coconut Rice Fritters)': 'நாலார் பைரி (தேங்காய் வடை)',
+  'Naler Bhaeri (Coconut Poori)': 'நாலார் பைரி (தேங்காய் பூரி வடை)',
+  'Miri Bhairi (Pepper Rice Fritters)': 'மிரி பைரி (மிளகு வடை)',
+  'Sourashtra Losto (Thovaiyal)': 'சௌராஷ்டிர லோஸ்டோ (பருப்பு துவையல்)',
+  'Koththamalli Losto (Coriander Chutney)': 'கொத்தமல்லி லோஸ்டோ (கொத்தமல்லி சட்னி)',
+  'Chettinad Koli Ounty (Chicken Gravy)': 'செட்டிநாடு கோழி அவ்வுண்டி (சிக்கன் குழம்பு)',
+  'Dhumbrastu Kolkar (Siththarathai Kulambu)': 'தும்பராஸ்து கொல்கார் (சித்தரத்தை குழம்பு)',
+  'Sourashtra Sambar': 'சௌராஷ்டிர சாம்பார்',
+  'Dhowra Pongal & Chenna Losto': 'தௌரா பொங்கல் & சென்னா லோஸ்டோ'
 };
 
 const PAIRING_NOTE_TRANSLATION_MAP: Record<string, string> = {
@@ -1050,7 +1208,7 @@ const SOURASHTRA_EN_TA_TITLES: Record<string, string> = {
   'sourashtra cauliflower kulambu': 'Cauliflower Ounty / Cauliflower Kulambu',
   'beans & batata ambat': 'Beans Batata Ambat / Beans Urulaikilangu Sambar',
   'kachchana ambat': 'Kachchana Ambat / Kondaikadalai Kulambu',
-  'kalla ambat': 'Kachchana Ambat / Kondaikadalai Kulambu',
+  'kalla ambat': 'Kalla Ambat / Pavakkai Kulambu',
   'kachano ambat': 'Kachchana Ambat / Chana Kulambu',
   'kallo kachenno ounty': 'Kachchana Ounty / Kala Chana Gravy',
   'meal maker ambat': 'Meal Maker Ambat / Soya Chunk Curry',
@@ -1204,9 +1362,14 @@ const SOURASHTRA_EN_TA_TITLES: Record<string, string> = {
 export function formatDishTitle(title: string, language: string): string {
   if (!title) return '';
   if (language === 'English') {
-    // Clean up dual-script titles: "Losto(sourashtra)/புதினா தொவயல்" -> "Losto"
-    let clean = title.replace(/\s*\/[\u0B80-\u0BFF\s]+/g, '').trim();
+    // Clean up dual-script titles ONLY when slash is followed by Tamil characters: "Losto(sourashtra)/புதினா தொவயல்" -> "Losto"
+    let clean = title.replace(/\s*\/\s*[\u0B80-\u0BFF][\u0B80-\u0BFF\s]*/g, '').trim();
     clean = clean.replace(/Losto\(sourashtra\)/i, 'Losto');
+
+    // Strip " — Subtitle" before splitting on '&' so formulated titles don't mangle English subtitles
+    if (clean.includes(' — ')) {
+      clean = clean.split(' — ')[0].trim();
+    }
 
     // 1. Direct dictionary match for Sourashtra Name / Tamil Variation
     const low = clean.toLowerCase().trim();
@@ -1252,41 +1415,36 @@ export function formatDishTitle(title: string, language: string): string {
   }
 
   // Tamil mode - enforce authentic Tamil script, never leave trailing English transliterations
-  if (DISH_TITLE_TRANSLATION_MAP[title]) {
-    return DISH_TITLE_TRANSLATION_MAP[title];
-  }
   const trimmed = title.trim();
+  if (DISH_TITLE_TRANSLATION_MAP[trimmed]) {
+    return DISH_TITLE_TRANSLATION_MAP[trimmed];
+  }
   for (const [enKey, taVal] of Object.entries(DISH_TITLE_TRANSLATION_MAP)) {
     if (enKey.toLowerCase() === trimmed.toLowerCase()) {
       return taVal;
     }
   }
 
+  // Handle "Sourashtra Name — English Subtitle" or "Name - Subtitle" FIRST before splitting on '&' or '+'
+  if (trimmed.includes(' — ') || trimmed.includes(' - ')) {
+    const mainPart = trimmed.split(/\s*[—-]\s*/)[0].trim();
+    if (mainPart && mainPart !== trimmed) {
+      return formatDishTitle(mainPart, 'Tamil');
+    }
+  }
+
   // Combos joined by ' & ' or ' + '
-  if (title.includes(' & ')) {
-    const parts = title.split(' & ');
+  if (trimmed.includes(' & ')) {
+    const parts = trimmed.split(' & ');
     return parts.map((p) => formatDishTitle(p.trim(), 'Tamil')).join(' & ');
   }
-  if (title.includes(' + ')) {
-    const parts = title.split(' + ');
+  if (trimmed.includes(' + ')) {
+    const parts = trimmed.split(' + ');
     return parts.map((p) => formatDishTitle(p.trim(), 'Tamil')).join(' + ');
   }
 
-  // Handle "Sourashtra Name — English Subtitle" or "Name - Subtitle"
-  if (title.includes(' — ') || title.includes(' - ')) {
-    const mainPart = title.split(/\s*[-—]\s*/)[0].trim();
-    if (DISH_TITLE_TRANSLATION_MAP[mainPart]) {
-      return DISH_TITLE_TRANSLATION_MAP[mainPart];
-    }
-    for (const [enKey, taVal] of Object.entries(DISH_TITLE_TRANSLATION_MAP)) {
-      if (enKey.toLowerCase() === mainPart.toLowerCase()) {
-        return taVal;
-      }
-    }
-  }
-
   // Handle "Dish Name (Transliteration/Note in parens)"
-  const parenMatch = title.match(/^([^(]+)\s*\(([^)]+)\)$/);
+  const parenMatch = trimmed.match(/^([^(]+)\s*\(([^)]+)\)$/);
   if (parenMatch) {
     const head = parenMatch[1].trim();
     if (DISH_TITLE_TRANSLATION_MAP[head]) {
@@ -1300,13 +1458,16 @@ export function formatDishTitle(title: string, language: string): string {
   }
 
   for (const [enKey, taVal] of Object.entries(DISH_TITLE_TRANSLATION_MAP)) {
-    if (enKey.length >= 8 && title.includes(enKey)) {
+    if (enKey.length >= 8 && trimmed.toLowerCase().includes(enKey.toLowerCase())) {
       return taVal;
     }
   }
 
-  if (title.includes('புதினா தொவயல்') || title.toLowerCase().includes('losto')) {
+  if (trimmed.toLowerCase().includes('limbu') && trimmed.toLowerCase().includes('losto')) {
+    return 'லிம்பு லோஸ்டோ (எலுமிச்சை ஊறுகாய்)';
+  }
+  if (trimmed.includes('புதினா தொவயல்') || (trimmed.toLowerCase().includes('losto') && (trimmed.toLowerCase().includes('pudina') || trimmed.toLowerCase().includes('mint')))) {
     return 'புதினா தொவயல் (லோஸ்டோ)';
   }
-  return toTamilItemName(title);
+  return toTamilItemName(trimmed);
 }

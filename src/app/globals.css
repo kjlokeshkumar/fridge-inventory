@@ -31,6 +31,8 @@
   --warning-color: #a76b24;
   --surface-soft: var(--bg-input);
   --surface-strong: var(--bg-strip);
+  --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
 }
 
 * {
@@ -407,9 +409,9 @@ body::before {
   display: none;
 }
 
-/* Hide Bottom Nav entirely when software keyboard is open or when an input is focused */
+/* Hide Bottom Nav entirely when software keyboard is open or when a text input is focused */
 body.keyboard-open .bottom-nav,
-body:has(input:focus, textarea:focus, select:focus) .bottom-nav {
+body:has(input:focus:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]):not([readonly]), textarea:focus:not([readonly])) .bottom-nav {
   display: none !important;
   visibility: hidden !important;
   opacity: 0 !important;
@@ -420,12 +422,12 @@ body:has(input:focus, textarea:focus, select:focus) .bottom-nav {
 
 /* When software keyboard is active, collapse bottom padding to remove giant empty gaps */
 body.keyboard-open .page-wrapper,
-body:has(input:focus, textarea:focus, select:focus) .page-wrapper {
+body:has(input:focus:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]):not([readonly]), textarea:focus:not([readonly])) .page-wrapper {
   padding-bottom: 8px !important;
 }
 
 body.keyboard-open .site-footer,
-body:has(input:focus, textarea:focus, select:focus) .site-footer {
+body:has(input:focus:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]):not([readonly]), textarea:focus:not([readonly])) .site-footer {
   display: none !important;
 }
 
@@ -623,30 +625,12 @@ body:has(input:focus, textarea:focus, select:focus) .site-footer {
     padding: 2px 8px;
     margin-top: 6px;
   }
-  
-  /* Inventory grid adjustment on mobile */
-  .inventory-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 12px !important;
-  }
-  
-  .inventory-item {
-    padding: 12px !important;
-    border-radius: 12px;
-  }
-  
-  .item-name {
-    font-size: 1rem !important;
-    margin-bottom: 8px !important;
-  }
-  
-  .item-category {
-    font-size: 0.65rem !important;
-    padding: 2px 6px !important;
-  }
 
-  .item-details {
-    font-size: 0.8rem !important;
+  /* Prevent iOS Safari / Android WebView auto-zoom shifts when focusing inputs */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+  textarea,
+  select:not(.lang-selector) {
+    font-size: max(16px, 1rem) !important;
   }
   
   /* Recipes Grid on mobile */
@@ -994,27 +978,56 @@ body:has(input:focus, textarea:focus, select:focus) .site-footer {
   text-transform: uppercase;
 }
 
-/* Glassmorphism Modal */
+/* Glassmorphism & Shared App Modal Backdrops */
 .modal-backdrop {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
+  min-height: 100dvh;
+  max-height: 100dvh;
   background: rgba(0, 0, 0, 0.75);
   backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: max(20px, var(--safe-top)) 16px max(20px, var(--safe-bottom)) 16px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.planner-recipe-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  min-height: 100dvh;
+  max-height: 100dvh;
+  z-index: 9999;
+  background: rgba(31, 26, 23, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: max(24px, var(--safe-top)) 16px max(24px, var(--safe-bottom)) 16px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.keyboard-open .modal-backdrop,
+body.keyboard-open .planner-recipe-modal-backdrop {
+  align-items: flex-start !important;
+  padding-top: max(12px, var(--safe-top)) !important;
+  padding-bottom: 12px !important;
 }
 
 .modal-content {
   width: 100%;
   max-width: 500px;
   padding: 24px;
-  max-height: 90vh;
+  max-height: calc(100dvh - 40px);
   overflow-y: auto;
   position: relative;
   animation: modalFadeIn 0.25s ease-out;

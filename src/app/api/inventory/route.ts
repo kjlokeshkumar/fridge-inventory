@@ -70,14 +70,27 @@ export async function POST(req: NextRequest) {
   try {
     const user = await getAuthenticatedUser(req);
     if (!user) return authError();
-    const body = await req.json();
+
+    let body: Record<string, unknown>;
+    try {
+      const parsed = await req.json();
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
+      }
+      body = parsed as Record<string, unknown>;
+    } catch {
+      return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
+    }
+
     const name = String(body.name || '').trim();
     if (!name) return NextResponse.json({ error: 'Name is required' }, { status: 400 });
 
     const quantity = Math.max(1, Number(body.quantity) || 1);
     const category = String(body.category || 'Produce').trim();
     const expirationDate = body.expirationDate ? String(body.expirationDate).trim() : null;
-    const imageUrl = body.imageUrl ? String(body.imageUrl).trim() : null;
+    const imageUrl = body.imageUrl
+      ? String(body.imageUrl).trim()
+      : (getIngredientImage(name, category) || null);
 
     const { default: db, initDb } = await import('@/lib/db');
     await initDb();
@@ -100,7 +113,18 @@ export async function PUT(req: NextRequest) {
   try {
     const user = await getAuthenticatedUser(req);
     if (!user) return authError();
-    const body = await req.json();
+
+    let body: Record<string, unknown>;
+    try {
+      const parsed = await req.json();
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
+      }
+      body = parsed as Record<string, unknown>;
+    } catch {
+      return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
+    }
+
     const itemId = Number(body.id);
     if (!Number.isSafeInteger(itemId) || itemId <= 0) {
       return NextResponse.json({ error: 'Valid ID required' }, { status: 400 });

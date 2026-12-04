@@ -57,9 +57,9 @@
   font-weight: 700;
 }
 
-.text-success { color: #10b981; }
-.text-danger { color: #ef4444; }
-.text-accent { color: #06b6d4; }
+.text-success { color: #166534; }
+.text-danger { color: #991b1b; }
+.text-accent { color: #1e4d56; }
 
 .admin-table-card {
   padding: 24px;
@@ -68,6 +68,12 @@
 .admin-table-card h3 {
   margin-bottom: 16px;
   font-size: 1.15rem;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .admin-users-table {
@@ -127,19 +133,19 @@
 }
 
 .btn-block {
-  background: rgba(245, 158, 11, 0.2);
-  color: #f59e0b;
-  border: 1px solid #f59e0b;
+  background: #fef3c7;
+  color: #78350f;
+  border: 1px solid #b45309;
 }
 
 .btn-unblock {
-  background: rgba(16, 185, 129, 0.2);
-  color: #10b981;
-  border: 1px solid #10b981;
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #16a34a;
 }
 
 .btn-delete {
-  background: rgba(239, 68, 68, 0.2);
-  color: #ef4444;
-  border: 1px solid #ef4444;
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #dc2626;
 }

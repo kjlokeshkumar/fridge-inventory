@@ -41,9 +41,22 @@ export function getCanonicalRecipeKey(r: { name: string; englishSubtitle?: strin
   const subL = (r.englishSubtitle || '').toLowerCase();
   const text = `${nameL} ${subL}`;
 
-  // Preserve exact test assertions
+  // Preserve exact test assertions & flagship thali/combo identities
   if (nameL.includes('kovil puliyodharai')) return 'kovil puliyodharai';
-  if (nameL.includes('kachchana ambat')) return 'kachchana ambat';
+  if (nameL.includes('kachchana ambat') || nameL.includes('kachano ambat')) return 'kachchana ambat';
+  if (nameL.includes('dasal') || nameL.includes('thali')) return 'sourashtra dasal lunch thali';
+  if (nameL.includes('meal maker')) return 'meal maker ambat';
+
+  // Mudha / Ven Pongal (checked BEFORE vangi budith so subtitle pairing doesn't hijack mudha-pongal!)
+  if (
+    nameL.includes('mudha pongal') ||
+    nameL.includes('muddha pongal') ||
+    nameL.includes('ven pongal') ||
+    nameL.includes('muddha (ven) pongal') ||
+    nameL.trim() === 'pongal'
+  ) {
+    return 'mudha pongal';
+  }
 
   // Mudha Ambat Bhaath & Ambat Bhaath variations (merge duplicates into single master entry)
   if (
@@ -73,23 +86,29 @@ export function getCanonicalRecipeKey(r: { name: string; englishSubtitle?: strin
       text.includes('quick rasam') ||
       text.includes('instant pepper rasam') ||
       text.includes('paati veetu rasam') ||
-      (r.name && r.name.trim().toLowerCase() === 'rasam'))
+      nameL.trim() === 'rasam')
   ) {
     return 'sourashtra rasam';
   }
 
   // Vangi Budith (Brinjal Chutney) variations
   if (
-    (text.includes('vangi') || text.includes('brinjal') || text.includes('eggplant') || text.includes('kathirikai') || text.includes('katrika')) &&
+    (nameL.includes('vangi') || nameL.includes('brinjal') || nameL.includes('eggplant') || nameL.includes('kathirikai') || nameL.includes('katrika')) &&
     (text.includes('budith') || text.includes('bhudid') || text.includes('chutney') || text.includes('chutni') || text.includes('wedding'))
   ) {
     return 'vangi budith';
   }
 
-  // Losan Kolkar (Garlic Gravy) variations
+  // Losan Kolkar (Garlic Gravy) variations (exclude non-veg fish/dry-fish curries!)
   if (
+    !text.includes('meen') &&
+    !text.includes('fish') &&
+    !text.includes('karuvadu') &&
+    !text.includes('kodhi') &&
+    !text.includes('chutney') &&
+    !text.includes('chutni') &&
     (text.includes('losan') || text.includes('poondu') || text.includes('garlic')) &&
-    (text.includes('kolkar') || text.includes('kolgar') || text.includes('kuzhambu') || text.includes('kulambu') || text.includes('ounty'))
+    (text.includes('kolkar') || text.includes('kolgar') || text.includes('kuzhambu') || text.includes('kulambu') || text.includes('kolambu') || text.includes('ounty'))
   ) {
     return 'losan kolkar';
   }
@@ -110,8 +129,20 @@ export function getCanonicalRecipeKey(r: { name: string; englishSubtitle?: strin
     }
   }
 
-  // Kandha Chutney / Onion Chutney variations (consolidate into single canonical 'kandha chutney')
+  // Bhajji Charu / Keerai Rasam
   if (
+    (nameL.includes('bhajji') || nameL.includes('keera') || nameL.includes('keerai')) &&
+    (nameL.includes('charu') || nameL.includes('chaar')) &&
+    !nameL.includes('murungai') &&
+    !nameL.includes('kootu')
+  ) {
+    return 'bhajji charu';
+  }
+
+  // Kandha Chutney / Onion Chutney variations (exclude Rice Chapatti / Roti)
+  if (
+    !nameL.includes('chapatti') &&
+    !nameL.includes('roti') &&
     (text.includes('kandha') || text.includes('kanda') || text.includes('vengaya') || (text.includes('onion') && (text.includes('chutney') || text.includes('chutni')))) &&
     (text.includes('chutney') || text.includes('chutni') || text.includes('thanni'))
   ) {
@@ -138,19 +169,47 @@ export function getCanonicalRecipeKey(r: { name: string; englishSubtitle?: strin
 
   // Coconut Poori (Naler Bhaeri)
   if (
-    (text.includes('nalar') || text.includes('naler') || text.includes('coconut')) &&
-    (text.includes('poori') || text.includes('bhaeri') || text.includes('bhairi')) &&
-    !text.includes('rice')
+    (nameL.includes('nalar') || nameL.includes('naler') || nameL.includes('coconut')) &&
+    (nameL.includes('poori') || nameL.includes('bhaeri') || nameL.includes('bhairi')) &&
+    !nameL.includes('rice') &&
+    !nameL.includes('pangarapaan') &&
+    !nameL.includes('appam')
   ) {
     return 'naler bhaeri';
   }
 
+  // Standalone Pangarapaan Bhairi (Mullumurungai Vadai)
+  if (
+    !nameL.includes('nalar') &&
+    (text.includes('pangarapan') || text.includes('pangarappan') || text.includes('mullumurungai') || text.includes('முள்ளு முருங்கை'))
+  ) {
+    return 'pangarapaan bhairi';
+  }
+
   // Mutton Ounty
   if (
-    (text.includes('chaino') || text.includes('chainaa') || text.includes('mutton')) &&
-    (text.includes('ounty') || text.includes('amty') || text.includes('kolkar'))
+    (text.includes('chaino') || text.includes('chainaa') || text.includes('chaiena') || text.includes('chaina') || text.includes('mutton')) &&
+    (text.includes('ounty') || text.includes('amty') || text.includes('kolkar') || text.includes('avudi'))
   ) {
     return 'chaino kolkar';
+  }
+
+  // Chicken Kurma
+  if ((text.includes('koli') || text.includes('chicken') || text.includes('kozhi')) && text.includes('kurma')) {
+    return 'koli kurma';
+  }
+
+  // Homestyle Chicken Ounty / Kulambu (keep Chettinad and Pepper & Poppy Seed distinct)
+  if (
+    !text.includes('chettinad') &&
+    !text.includes('poppy') &&
+    !text.includes('varuval') &&
+    !text.includes('roast') &&
+    !text.includes('pepper') &&
+    !text.includes('polda') &&
+    (nameL.includes('koli ounty') || nameL.includes('chicken kulambu') || nameL.includes('chicken aumti') || nameL.includes('சிக்கன் கிரேவி') || nameL.includes('chicken ambat'))
+  ) {
+    return 'koli ounty';
   }
 
   // Bela Ounty
@@ -166,15 +225,19 @@ export function getCanonicalRecipeKey(r: { name: string; englishSubtitle?: strin
     return 'dheim ounty';
   }
 
-  // Mudha / Ven Pongal (collapse all variations into 'mudha pongal')
-  if (
-    text.includes('mudha pongal') ||
-    text.includes('muddha pongal') ||
-    text.includes('ven pongal') ||
-    text.includes('muddha (ven) pongal') ||
-    (r.name && r.name.trim().toLowerCase() === 'pongal')
-  ) {
-    return 'mudha pongal';
+  // Kenni Paes / Sourashtra Kanji (keep Kenni Pace broken rice congee distinct if needed, or merge kanji)
+  if (nameL.includes('kenni paes') || nameL === 'sourashtra kanji') {
+    return 'kenni paes';
+  }
+
+  // Neelambela Sambar / Paasiparuppu Sambar
+  if (nameL.includes('neelambela') || nameL.includes('nilambela') || nameL.includes('paasiparuppu')) {
+    return 'neelambela sambar';
+  }
+
+  // Generic Sambar
+  if (nameL === 'sambaar' || nameL.includes('world famous recipes by sangeetha')) {
+    return 'sourashtra sambar';
   }
 
   // Rava Pongal (collapse all variations into 'rava pongal')
@@ -215,14 +278,17 @@ export function getCanonicalRecipeKey(r: { name: string; englishSubtitle?: strin
     return 'pudina kothmir losto';
   }
 
-  // Thakkali Ounty (Tomato Kulambu)
+  // Thakkali Ounty (Tomato Kulambu — strictly exclude Egg/Anda Ounty!)
   if (
-    (text.includes('thakkali') || text.includes('tomato')) &&
-    (text.includes('ounty') || text.includes('amti') || text.includes('aunty') || text.includes('kuzhambu') || text.includes('kulambu') || text.includes('gravy')) &&
+    !text.includes('anda') &&
+    !text.includes('egg') &&
+    !text.includes('muttai') &&
     !text.includes('chutney') &&
     !text.includes('chutni') &&
     !text.includes('rice') &&
-    !text.includes('pongal')
+    !text.includes('pongal') &&
+    (text.includes('thakkali') || text.includes('thakali') || text.includes('tomato')) &&
+    (text.includes('ounty') || text.includes('amti') || text.includes('aunty') || text.includes('kuzhambu') || text.includes('kulambu') || text.includes('kolambu') || text.includes('gravy'))
   ) {
     return 'thakkali ounty';
   }
@@ -238,32 +304,48 @@ export function getCanonicalRecipeKey(r: { name: string; englishSubtitle?: strin
   // Nalar Doodh Ounty (Coconut Milk Kulambu)
   if (
     (text.includes('nalar doodh') || text.includes('coconut milk')) &&
-    (text.includes('ounty') || text.includes('amti') || text.includes('aunty') || text.includes('kulambu') || text.includes('kuzhambu'))
+    (text.includes('ounty') || text.includes('amti') || text.includes('aunty') || text.includes('kulambu') || text.includes('kulambhu') || text.includes('kuzhambu'))
   ) {
     return 'nalar doodh ounty';
   }
 
-  // Sourashtra Losto / Thovaiyal (non-mint coarse roasted lentil mash)
+  // Sourashtra Losto / Thovaiyal (non-mint, non-coriander, non-lemon pickle)
   if (
-    (text.includes('losto') || text.includes('loshto') || text.includes('thovaiyal')) &&
+    (nameL.includes('losto') || nameL.includes('loshto') || nameL.includes('thovaiyal')) &&
     !text.includes('pudina') &&
-    !text.includes('mint')
+    !text.includes('mint') &&
+    !text.includes('koththamalli') &&
+    !text.includes('kothamalli') &&
+    !text.includes('coriander') &&
+    !text.includes('limbu') &&
+    !text.includes('lemon')
   ) {
     return 'sourashtra losto';
   }
 
-  // Ounty Bhurko / Kulambu Podi
+  // Ounty Bhurko / Kulambu Podi (match nameL only so Anda Ounty / Meal Maker aren't swallowed!)
   if (
-    (text.includes('ounty') || text.includes('avunti')) &&
-    (text.includes('bhurko') || text.includes('burko') || text.includes('burka'))
+    !nameL.includes('anda') &&
+    !nameL.includes('meal maker') &&
+    !nameL.includes('koli') &&
+    (nameL.includes('ounty') || nameL.includes('avunti') || nameL.includes('kolambu') || nameL.includes('kulambu')) &&
+    (nameL.includes('bhurko') || nameL.includes('burko') || nameL.includes('burka') || nameL.includes('podi'))
   ) {
     return 'ounty bhurko';
   }
 
-  // Pilchar Bhurko / Rasam Podi
+  // Sambar Bhurko / Podi
+  if ((nameL.includes('sambar') || nameL.includes('sambhar')) && (nameL.includes('bhurko') || nameL.includes('burko') || nameL.includes('podi') || nameL.includes('powder'))) {
+    return 'sambar bhurko';
+  }
+
+  // Pilchar Bhurko / Rasam Podi (match nameL only, exclude chicken roast!)
   if (
-    (text.includes('pilchar') || text.includes('rasam')) &&
-    (text.includes('bhurko') || text.includes('burko'))
+    !nameL.includes('koli') &&
+    !nameL.includes('chicken') &&
+    !nameL.includes('varuval') &&
+    (nameL.includes('pilchar') || nameL.includes('rasam')) &&
+    (nameL.includes('bhurko') || nameL.includes('burko') || nameL.includes('podi'))
   ) {
     return 'pilchar bhurko';
   }
@@ -2732,7 +2814,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "yt-G8F-Zs00noY",
     "name": "Sourashtra Tomato Curry",
-    "englishSubtitle": "தக்காளி குழம்பு • Thakkali Ounty",
+    "englishSubtitle": "Sweet Tamarind & Black Pepper Sourashtra Ambat",
     "sourceAttribution": "Buddy Recipes",
     "youtubeUrl": "https://www.youtube.com/watch?v=G8F-Zs00noY",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -3614,7 +3696,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "yt-oT5wRszalTc",
     "name": "Lemon Rasam",
-    "englishSubtitle": "எலுமிச்சை ரசம் • லிம்பு பில்சார்",
+    "englishSubtitle": "Fresh Tangy Lemon & Coriander Rasam",
     "sourceAttribution": "Traditional Sourashtra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=oT5wRszalTc",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -3874,7 +3956,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "yt-ZeUtprWBDN8",
     "name": "Pongal",
-    "englishSubtitle": "வெண் பொங்கல் • சௌராஷ்ட்ரா முத்தா பொங்கல்",
+    "englishSubtitle": "Classic Ghee & Black Pepper Ven Pongal",
     "sourceAttribution": "Traditional Sourashtra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=ZeUtprWBDN8",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -4099,8 +4181,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-D5tzJqfDSq4",
-    "name": "சௌராஷ்டிரா தவுரா பொங்கல் (கோவில் பொங்கல்) ஒடச்சக்கடலை துவையல்",
-    "englishSubtitle": "சௌராஷ்டிரா தவுரா பொங்கல் (கோவில் பொங்கல்) ஒடச்சக்கடலை துவையல்",
+    "name": "Dhowra Pongal & Chenna Losto",
+    "englishSubtitle": "Madurai Temple-Style Tamarind Pongal with Roasted Gram Thuvaiyal",
     "sourceAttribution": "Kalatthai Vellalam",
     "youtubeUrl": "https://www.youtube.com/watch?v=D5tzJqfDSq4",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -4239,8 +4321,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-M9eOJyvpTB4",
-    "name": "Sourashtra Special Chutney",
-    "englishSubtitle": "ஒரு வாரம் ஆனாலும் கெடாத சட்னி • Best for dosa,idly and variety rices",
+    "name": "Losan Mirsang Chutni (Spicy Garlic-Chilli Chutney)",
+    "englishSubtitle": "Long-Keeping Madurai Red Chilli & Garlic Tiffin Chutney",
     "sourceAttribution": "It's Cooking Time",
     "youtubeUrl": "https://www.youtube.com/watch?v=M9eOJyvpTB4",
     "webUrl": "https://www.abiscookbook.com/vangi-bhudid-eggplant-chutney-sourashtra-style/",
@@ -4266,8 +4348,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-Sbv0XEy1kpU",
-    "name": "Ginger Chutney V - 2.0",
-    "englishSubtitle": "இஞ்சி சுட்னி • அல்லா சுட்னி",
+    "name": "Alla Chutni (Ginger Chutney)",
+    "englishSubtitle": "Spicy Tangy Ginger & Tamarind Tiffin Chutney",
     "sourceAttribution": "Traditional Sourashtra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=Sbv0XEy1kpU",
     "webUrl": "https://www.abiscookbook.com/vangi-bhudid-eggplant-chutney-sourashtra-style/",
@@ -4294,8 +4376,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-sZy_KixQ8ds",
-    "name": "Brinjal chutney,Baingan chutney,kathirikai chutney,,,vazhuthananga chutney",
-    "englishSubtitle": "Brinjal chutney,Baingan chutney,kathirikai chutney,,,vazhuthananga chutney",
+    "name": "Vangi Budith (Kathirikai Chutney)",
+    "englishSubtitle": "Roasted Eggplant & Tamarind Chutney",
     "sourceAttribution": "Mekan Recipes",
     "youtubeUrl": "https://www.youtube.com/watch?v=sZy_KixQ8ds",
     "webUrl": "https://www.abiscookbook.com/vangi-bhudid-eggplant-chutney-sourashtra-style/",
@@ -4321,8 +4403,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-hYeyOSYQUKc",
-    "name": "ஒரே சட்னி.. 3 வேளைக்கும் பக்காவா பொருந்தும்! Wedding Style Brinjal Chutney",
-    "englishSubtitle": "ஒரே சட்னி.. 3 வேளைக்கும் பக்காவா பொருந்தும்! Wedding Style Brinjal Chutney",
+    "name": "Vangi Budith (Wedding-Style Brinjal Chutney)",
+    "englishSubtitle": "Classic Madurai Marriage-Style Roasted Brinjal Mash",
     "sourceAttribution": "Chef Deena’s Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=hYeyOSYQUKc",
     "webUrl": "https://www.abiscookbook.com/vangi-bhudid-eggplant-chutney-sourashtra-style/",
@@ -4651,8 +4733,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-Hji_U9xSBv0",
-    "name": "Puthina Chutni in Sourashtra",
-    "englishSubtitle": "Puthina Chutni in Sourashtra",
+    "name": "Pudina Chutni (Mint Chutney)",
+    "englishSubtitle": "Fresh Mint & Roasted Gram Tiffin Chutney",
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=Hji_U9xSBv0",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -4770,8 +4852,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-7bFlEdUxcIQ",
-    "name": "Shrimp(prawn) thokku in sourashtra",
-    "englishSubtitle": "Shrimp(prawn) thokku in sourashtra",
+    "name": "Jhinga Thokku (Prawn Masala Roast)",
+    "englishSubtitle": "Spicy Sourashtra Shallot-Tamarind Shrimp Thokku",
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=7bFlEdUxcIQ",
     "webUrl": "https://jaleelacooking.blogspot.com/search?q=saurashtra",
@@ -4800,13 +4882,13 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-MYvlktELnP4",
-    "name": "Goat liver fry in Sourashtra",
-    "englishSubtitle": "Goat liver fry in Sourashtra",
+    "name": "Chaino Liver Fry (Mutton Liver Roast)",
+    "englishSubtitle": "Spicy Madurai Sourashtra Pepper Mutton Liver Fry",
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=MYvlktELnP4",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Ounty & Kolkar (Tangy Gravies)",
-    "dietaryType": "Vegetarian",
+    "category": "Non-Veg Ounty, Chaino & Kodhi",
+    "dietaryType": "Non-Veg",
     "fridgeTriggers": [
       "Onion",
       "Garlic",
@@ -4919,8 +5001,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-JrG7U1W5G2s",
-    "name": "Kuska recipe in Sourashtra",
-    "englishSubtitle": "Kuska recipe in Sourashtra",
+    "name": "Kuska Bhaath (Madurai Kuska)",
+    "englishSubtitle": "Fragrant Spiced Madurai Plain Biryani Rice",
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=JrG7U1W5G2s",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -5141,8 +5223,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-NV7-51C-MDU",
-    "name": "Chettinad style chicken ounty in sourashtra",
-    "englishSubtitle": "Chettinad style chicken ounty in sourashtra",
+    "name": "Chettinad Koli Ounty (Chicken Gravy)",
+    "englishSubtitle": "Chettinad-Style Sourashtra Spiced Chicken Curry",
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=NV7-51C-MDU",
     "webUrl": "https://jaleelacooking.blogspot.com/search?q=saurashtra",
@@ -5231,8 +5313,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-xgpHbiqXRAw",
-    "name": "Mutton chukka varuval in sourashtra",
-    "englishSubtitle": "chukka varuval",
+    "name": "Chaino Chukka Varuval (Mutton Roast)",
+    "englishSubtitle": "Peppery Madurai Mutton Sukka Dry Roast",
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=xgpHbiqXRAw",
     "webUrl": "https://jaleelacooking.blogspot.com/search?q=saurashtra",
@@ -5264,8 +5346,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-GWvB6fL2lzo",
-    "name": "Urunda kozhambu in sourashtra",
-    "englishSubtitle": "Urunda kozhambu in sourashtra",
+    "name": "Bela Urunda Ounty (Urundai Kuzhambu)",
+    "englishSubtitle": "Steamed Lentil Dumplings in Tangy Tamarind Gravy",
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=GWvB6fL2lzo",
     "webUrl": "https://www.sailajakitchen.org/search?q=sourashtra",
@@ -5326,8 +5408,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-6Dt-xmDvgPY",
-    "name": "Koththamalli Chutni recipe in Sourashtra",
-    "englishSubtitle": "Koththamalli Chutni recipe in Sourashtra",
+    "name": "Koththamalli Losto (Coriander Chutney)",
+    "englishSubtitle": "Fresh Coriander, Tamarind & Roasted Lentil Chutney",
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=6Dt-xmDvgPY",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -5356,8 +5438,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-OrN9BzhwLOI",
-    "name": "Rava Pongal in Tamil",
-    "englishSubtitle": "Rava Pongal in Tamil",
+    "name": "Rava Pongal",
+    "englishSubtitle": "Savory Semolina & Moong Dal Ghee Pongal",
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=OrN9BzhwLOI",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -5410,8 +5492,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-1w21dQSeSwA",
-    "name": "Hotel Style Losan chutni",
-    "englishSubtitle": "Hotel Style Losan chutni",
+    "name": "Hotel Losan Chutni (Garlic Chutney)",
+    "englishSubtitle": "Fiery Madurai Tiffin-Style Red Chilli Garlic Chutney",
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=1w21dQSeSwA",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -5647,7 +5729,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Yummy Sourashtra",
     "youtubeUrl": "https://www.youtube.com/watch?v=jIROGiZxmF0",
     "webUrl": "http://www.yummysourashtra.com/",
-    "category": "Ounty & Kolkar (Tangy Gravies)",
+    "category": "Budith, Losto & Polte (Chutneys/Masiyal)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -5672,12 +5754,12 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-IkOO_lwHM4k",
-    "name": "Koula raitha in sourashtra",
-    "englishSubtitle": "Koula raitha in sourashtra",
+    "name": "Koula Raitha (Cucumber Pachadi)",
+    "englishSubtitle": "Cooling Cucumber & Roasted Cumin Curd Raitha",
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=IkOO_lwHM4k",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Ounty & Kolkar (Tangy Gravies)",
+    "category": "Budith, Losto & Polte (Chutneys/Masiyal)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Milk",
@@ -5730,13 +5812,13 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-l3SHx0yYP_c",
-    "name": "Chaiena Ounty",
-    "englishSubtitle": "Chaiena Ounty",
+    "name": "Chaino Ounty (Mutton Gravy)",
+    "englishSubtitle": "Authentic Madurai Sourashtra Mutton Tamarind Gravy",
     "sourceAttribution": "Yummy Sourashtra",
     "youtubeUrl": "https://www.youtube.com/watch?v=l3SHx0yYP_c",
     "webUrl": "http://www.yummysourashtra.com/",
-    "category": "Ounty & Kolkar (Tangy Gravies)",
-    "dietaryType": "Vegetarian",
+    "category": "Non-Veg Ounty, Chaino & Kodhi",
+    "dietaryType": "Non-Veg",
     "fridgeTriggers": [
       "Tomato",
       "Onion",
@@ -5760,8 +5842,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-81cORF7vmBQ",
-    "name": "Pepper chicken in sourashtra",
-    "englishSubtitle": "Pepper chicken in sourashtra",
+    "name": "Miri Koli Varuval (Pepper Chicken)",
+    "englishSubtitle": "Crushed Black Pepper & Curry Leaf Chicken Roast",
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=81cORF7vmBQ",
     "webUrl": "https://jaleelacooking.blogspot.com/search?q=saurashtra",
@@ -6088,7 +6170,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Yummy Sourashtra",
     "youtubeUrl": "https://www.youtube.com/watch?v=g27sxWL8bfs",
     "webUrl": "http://www.yummysourashtra.com/",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Ounty & Kolkar (Tangy Gravies)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -6118,7 +6200,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Yummy Sourashtra",
     "youtubeUrl": "https://www.youtube.com/watch?v=qXpE0V_I7E8",
     "webUrl": "http://www.yummysourashtra.com/",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Ambat & Pitla (Rich Curries)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Ginger",
@@ -6147,7 +6229,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Yummy Sourashtra",
     "youtubeUrl": "https://www.youtube.com/watch?v=JO7DDS04R-Q",
     "webUrl": "http://www.yummysourashtra.com/",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Ambat & Pitla (Rich Curries)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -6177,7 +6259,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Yummy Sourashtra",
     "youtubeUrl": "https://www.youtube.com/watch?v=LRgtVu-UIr0",
     "webUrl": "http://www.yummysourashtra.com/",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Ambat & Pitla (Rich Curries)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -6236,7 +6318,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Yummy Sourashtra",
     "youtubeUrl": "https://www.youtube.com/watch?v=A9Ci0DTmpHU",
     "webUrl": "http://www.yummysourashtra.com/",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Ambat & Pitla (Rich Curries)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Milk",
@@ -6292,7 +6374,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "yt-PEOu2BN4zgQ",
     "name": "Sourashtra Special Tomato Kuzhambu",
-    "englishSubtitle": "தக்காளி (குழம்பு) அவுண்டி",
+    "englishSubtitle": "Spicy Red Chilli & Roasted Chana Dal Chutney",
     "sourceAttribution": "Traditional Sourashtra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=PEOu2BN4zgQ",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -6322,7 +6404,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "yt-00IYUawxCbs",
     "name": "Sourashtra Rasam",
-    "englishSubtitle": "மிளகு ரசம் (பருப்பு சேர்த்தது) • சௌராஷ்ட்ரா பில்சார்",
+    "englishSubtitle": "Traditional Madurai Pepper-Cumin Sourashtra Rasam",
     "sourceAttribution": "Traditional Sourashtra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=00IYUawxCbs",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -6351,8 +6433,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-EcwwLF1oIf0",
-    "name": "Brinjal, Drum Stick Kuzhambu",
-    "englishSubtitle": "கத்திரி, முருங்கை குழம்பு • வங்கி, செவாக்கைளோ அவுண்டி",
+    "name": "Sengu Vangi Sambar (Brinjal Drumstick Kuzhambu)",
+    "englishSubtitle": "Drumstick & Brinjal Tangy Tamarind Gravy",
     "sourceAttribution": "Traditional Sourashtra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=EcwwLF1oIf0",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -6407,8 +6489,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-YhcTc1a_c70",
-    "name": "Sourashtra Special Combo",
-    "englishSubtitle": "நெய் பொங்கல் & லெமன் ரைஸ் • தூவ் பொங்கல், லிம்பு பொங்கல்",
+    "name": "Thoop Pongal & Limbu Pongal (Love Birds Rice)",
+    "englishSubtitle": "Classic Sourashtra Ghee-Pepper Rice & Tangy Lemon Rice Platter",
     "sourceAttribution": "Traditional Sourashtra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=YhcTc1a_c70",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -6468,7 +6550,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Hema's Sourashtra Samayal",
     "youtubeUrl": "https://www.youtube.com/watch?v=Qws68YEaSQY",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Ounty & Kolkar (Tangy Gravies)",
+    "category": "Bhaath & Pongal (Rice Specialties)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -6498,7 +6580,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Hema's Sourashtra Samayal",
     "youtubeUrl": "https://www.youtube.com/watch?v=qUkotyTWm88",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Ounty & Kolkar (Tangy Gravies)",
+    "category": "Bhaath & Pongal (Rice Specialties)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -6529,7 +6611,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Hema's Sourashtra Samayal",
     "youtubeUrl": "https://www.youtube.com/watch?v=QOjHbBac6Ks",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Ounty & Kolkar (Tangy Gravies)",
+    "category": "Budith, Losto & Polte (Chutneys/Masiyal)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Potato",
@@ -6558,7 +6640,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Hema's Sourashtra Samayal",
     "youtubeUrl": "https://www.youtube.com/watch?v=Y1l-cqfJw7Y",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Ounty & Kolkar (Tangy Gravies)",
+    "category": "Bhaath & Pongal (Rice Specialties)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Milk",
@@ -6798,7 +6880,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Hema's Sourashtra Samayal",
     "youtubeUrl": "https://www.youtube.com/watch?v=msOHqqhGOzQ",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Pilchar & Charu (Rasam/Broths)",
+    "category": "Ounty & Kolkar (Tangy Gravies)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -6829,7 +6911,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Hema's Sourashtra Samayal",
     "youtubeUrl": "https://www.youtube.com/watch?v=nygspVku_t0",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Pilchar & Charu (Rasam/Broths)",
+    "category": "Ounty & Kolkar (Tangy Gravies)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -6859,7 +6941,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Hema's Sourashtra Samayal",
     "youtubeUrl": "https://www.youtube.com/watch?v=Ap1RF-5-GOs",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Pilchar & Charu (Rasam/Broths)",
+    "category": "Ounty & Kolkar (Tangy Gravies)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -6921,7 +7003,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Hema's Sourashtra Samayal",
     "youtubeUrl": "https://www.youtube.com/watch?v=RApvTpAp9nw",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Pilchar & Charu (Rasam/Broths)",
+    "category": "Ounty & Kolkar (Tangy Gravies)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Garlic",
@@ -6950,7 +7032,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Hema's Sourashtra Samayal",
     "youtubeUrl": "https://www.youtube.com/watch?v=m5xMWBJMzJg",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Pilchar & Charu (Rasam/Broths)",
+    "category": "Ounty & Kolkar (Tangy Gravies)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -6980,7 +7062,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Hema's Sourashtra Samayal",
     "youtubeUrl": "https://www.youtube.com/watch?v=UuFTCfDSUIY",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Pilchar & Charu (Rasam/Broths)",
+    "category": "Ounty & Kolkar (Tangy Gravies)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -7010,7 +7092,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Hema's Sourashtra Samayal",
     "youtubeUrl": "https://www.youtube.com/watch?v=Sz-1pV4MEXQ",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Pilchar & Charu (Rasam/Broths)",
+    "category": "Ounty & Kolkar (Tangy Gravies)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -7040,7 +7122,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Hema's Sourashtra Samayal",
     "youtubeUrl": "https://www.youtube.com/watch?v=YxPSMVJ52UU",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Pilchar & Charu (Rasam/Broths)",
+    "category": "Ounty & Kolkar (Tangy Gravies)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -7300,8 +7382,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-Imv9Tq0yN58",
-    "name": "Madurai Street food",
-    "englishSubtitle": "MulluMurungai Keerai vadai • முள்ளு முருங்கை வடை",
+    "name": "Pangarapaan Bhairi (Mullumurungai Keerai Vadai)",
+    "englishSubtitle": "Madurai Street-Style Herbal Greens Fritters",
     "sourceAttribution": "Buddy Recipes",
     "youtubeUrl": "https://www.youtube.com/watch?v=Imv9Tq0yN58",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -7329,8 +7411,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-IwZz_IiWDgQ",
-    "name": "Cotton Seed Milk Rice",
-    "englishSubtitle": "Paruthi Paal Sadham • பருத்தி பால் சாதம்",
+    "name": "Serki Bhaath (Cottonseed Milk Rice)",
+    "englishSubtitle": "Traditional Sweet Cottonseed Milk & Jaggery Rice",
     "sourceAttribution": "Buddy Recipes",
     "youtubeUrl": "https://www.youtube.com/watch?v=IwZz_IiWDgQ",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -7356,8 +7438,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-1LoLxkZzLKg",
-    "name": "Healthy Broccoli Pulao Recipe",
-    "englishSubtitle": "Broccoli Rice Recipe • ப்ரோக்கோலி புலாவ்",
+    "name": "Broccoli Bhaath (Broccoli Pulao)",
+    "englishSubtitle": "Spiced Broccoli & Basmati Rice Pilaf",
     "sourceAttribution": "Buddy Recipes",
     "youtubeUrl": "https://www.youtube.com/watch?v=1LoLxkZzLKg",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -7441,8 +7523,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-uMhdBcWbzWE",
-    "name": "Lentil Dumplings Curry Recipe",
-    "englishSubtitle": "Paruppu Urundai Kulambu • பருப்பு உருண்டை குழம்பு",
+    "name": "Bela Urunda Ounty (Lentil Dumplings Curry)",
+    "englishSubtitle": "Chana Dal Dumplings in Tamarind Masala Gravy",
     "sourceAttribution": "Buddy Recipes",
     "youtubeUrl": "https://www.youtube.com/watch?v=uMhdBcWbzWE",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -7535,7 +7617,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Salem Sourashtra",
     "youtubeUrl": "https://www.youtube.com/watch?v=hZDdc1wlyig",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Ounty & Kolkar (Tangy Gravies)",
+    "category": "Budith, Losto & Polte (Chutneys/Masiyal)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -7565,7 +7647,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Vani's Palkar Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=0FmgyWIlXr4",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Ounty & Kolkar (Tangy Gravies)",
+    "category": "Bhairi & Appam (Fritters & Tiffin)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -7626,7 +7708,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Vani's Palkar Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=6Sq9T8DW0ks",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Ounty & Kolkar (Tangy Gravies)",
+    "category": "Bhairi & Appam (Fritters & Tiffin)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -7770,8 +7852,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-L1WEy5YE2fA",
-    "name": "With only 4 ingredients make yummy Sweet Bonda",
-    "englishSubtitle": "With only 4 ingredients make yummy Sweet Bonda",
+    "name": "Gullu Bonda (Sweet Wheat-Jaggery Bonda)",
+    "englishSubtitle": "Golden Crispy Jaggery & Banana Sweet Fritters",
     "sourceAttribution": "Vani's Palkar Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=L1WEy5YE2fA",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -7804,7 +7886,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Vani's Palkar Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=B-P-v20oaNk",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Ounty & Kolkar (Tangy Gravies)",
+    "category": "Bhaath & Pongal (Rice Specialties)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Milk",
@@ -7978,7 +8060,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "sourceAttribution": "Vani's Palkar Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=P83PTFA_V4U",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Ounty & Kolkar (Tangy Gravies)",
+    "category": "Bhairi & Appam (Fritters & Tiffin)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -8004,8 +8086,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-dMeRx7PYAu8",
-    "name": "Capsicum masala curry, Onion capsicum curry, easy and tasty capsicum curry, sourashtra",
-    "englishSubtitle": "Capsicum masala curry, Onion capsicum curry, easy and tasty capsicum curry, sourashtra",
+    "name": "Kudamilagai Ambat (Capsicum Masala Curry)",
+    "englishSubtitle": "Spiced Onion & Bell Pepper Masala Gravy",
     "sourceAttribution": "Mekan Recipes",
     "youtubeUrl": "https://www.youtube.com/watch?v=dMeRx7PYAu8",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -8063,12 +8145,12 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-qOWoHXXqAhM",
-    "name": "murukku intamil,ulundumurukku,thenkuzhalrecipe,uraddal murukku,sourashtra,chaklirecipe ,arimurukku",
-    "englishSubtitle": "murukku intamil,ulundumurukku,thenkuzhalrecipe,uraddal murukku,sourashtra,chaklirecipe ,arimurukku",
+    "name": "Udidu Murukku (Ulundhu Murukku)",
+    "englishSubtitle": "Crispy Sourashtra Urad Dal & Rice Flour Chakli",
     "sourceAttribution": "Mekan Recipes",
     "youtubeUrl": "https://www.youtube.com/watch?v=qOWoHXXqAhM",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Bhairi & Appam (Fritters & Tiffin)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -8149,8 +8231,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-a4U48kb4960",
-    "name": "chicken kurma, chicken korma recipe in Tamil, kozhi kurma, chicken recipes, Sourashtra",
-    "englishSubtitle": "chicken kurma, chicken korma recipe in Tamil, kozhi kurma, chicken recipes, Sourashtra",
+    "name": "Koli Kurma (Kozhi Kurma)",
+    "englishSubtitle": "Creamy Coconut & Spice Chicken Kurma",
     "sourceAttribution": "Mekan Recipes",
     "youtubeUrl": "https://www.youtube.com/watch?v=a4U48kb4960",
     "webUrl": "https://jaleelacooking.blogspot.com/search?q=saurashtra",
@@ -8178,8 +8260,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-4zlyuYeVzws",
-    "name": "Mint chutney,pudina chutney,mint coriander chutney,dhaniya pudina chutney,sourashtra,chutney recipes",
-    "englishSubtitle": "Mint chutney,pudina chutney,mint coriander chutney,dhaniya pudina chutney,sourashtra,chutney recipes",
+    "name": "Pudina Kothmir Chutni",
+    "englishSubtitle": "Fresh Mint & Coriander Chutney",
     "sourceAttribution": "Mekan Recipes",
     "youtubeUrl": "https://www.youtube.com/watch?v=4zlyuYeVzws",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -8206,12 +8288,12 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-177Mz15sBLo",
-    "name": "Thakkali kuzhambhu,tomato kuzhambu, sourashtra thakkali amti,tomato gravy,kuzhambu recipe",
-    "englishSubtitle": "Thakkali kuzhambhu,tomato kuzhambu, sourashtra thakkali amti,tomato gravy,kuzhambu recipe",
+    "name": "Thakkali Ounty (Tomato Kuzhambu)",
+    "englishSubtitle": "Tangy Sourashtra Tomato & Shallot Gravy",
     "sourceAttribution": "Mekan Recipes",
     "youtubeUrl": "https://www.youtube.com/watch?v=177Mz15sBLo",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Ounty & Kolkar (Tangy Gravies)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Tomato",
@@ -8264,8 +8346,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-DUntILCScAc",
-    "name": "Rava uttapam,Sooji uttappam,semolina uttapam,Rava recipe, sourashtra,appe recipe",
-    "englishSubtitle": "Rava uttapam,Sooji uttappam,semolina uttapam,Rava recipe, sourashtra,appe recipe",
+    "name": "Rava Uttapam (Sooji Diido)",
+    "englishSubtitle": "Instant Semolina Vegetable Uttapam",
     "sourceAttribution": "Mekan Recipes",
     "youtubeUrl": "https://www.youtube.com/watch?v=DUntILCScAc",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -8293,8 +8375,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-DYSedowYZdc",
-    "name": "Rajma recipe,Punjabi Rajma masala,rajma chawal,kidneybeans recipe,sourashtra,rajma curry,rajma gravy",
-    "englishSubtitle": "Rajma recipe,Punjabi Rajma masala,rajma chawal,kidneybeans recipe,sourashtra,rajma curry,rajma gravy",
+    "name": "Rajma Ambat (Kidney Beans Gravy)",
+    "englishSubtitle": "Spiced Red Kidney Beans Masala Curry",
     "sourceAttribution": "Mekan Recipes",
     "youtubeUrl": "https://www.youtube.com/watch?v=DYSedowYZdc",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -8351,8 +8433,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-xk3bjOD98io",
-    "name": "Sambar powder recipe,sambar podi in Tamil,sourashtra sambaar burko,Homemade sambar powder,masalapodi",
-    "englishSubtitle": "Sambar powder recipe,sambar podi in Tamil,sourashtra sambaar burko,Homemade sambar powder,masalapodi",
+    "name": "Sambar Bhurko (Homemade Sambar Podi)",
+    "englishSubtitle": "Traditional Sun-Dried Roasted Lentil & Chilli Sambar Spice Blend",
     "sourceAttribution": "Mekan Recipes",
     "youtubeUrl": "https://www.youtube.com/watch?v=xk3bjOD98io",
     "webUrl": "https://www.sailajakitchen.org/search?q=sourashtra",
@@ -8410,8 +8492,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-4yRD9MKNrFY",
-    "name": "Jeera rice recipe,restaurant style jeera rice ,sourashtra,ghee rice, cumin rice,variety rice",
-    "englishSubtitle": "Jeera rice recipe,restaurant style jeera rice ,sourashtra,ghee rice, cumin rice,variety rice",
+    "name": "Jeera Bhaath (Cumin Ghee Rice)",
+    "englishSubtitle": "Fragrant Ghee & Cumin Tempered Basmati Rice",
     "sourceAttribution": "Mekan Recipes",
     "youtubeUrl": "https://www.youtube.com/watch?v=4yRD9MKNrFY",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -8439,8 +8521,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-8Dt666JZPxA",
-    "name": "Semiya kesari recipe in tamil,vermicelli kesari,seviyaan kesari,,sweet recipes, Sourashtra",
-    "englishSubtitle": "Semiya kesari recipe in tamil,vermicelli kesari,seviyaan kesari,,sweet recipes, Sourashtra",
+    "name": "Semiya Kesari (Vermicelli Sweet)",
+    "englishSubtitle": "Ghee-Roasted Vermicelli Pudding with Cardamom & Cashews",
     "sourceAttribution": "Mekan Recipes",
     "youtubeUrl": "https://www.youtube.com/watch?v=8Dt666JZPxA",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -8468,8 +8550,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-IbbEoQKs8-M",
-    "name": "sou sou samayal",
-    "englishSubtitle": "sou sou samayal",
+    "name": "Chou Chou Kootu (Chayote Lentil Stew)",
+    "englishSubtitle": "Mild Chayote Squash & Moong Dal Coconut Stew",
     "sourceAttribution": "Sou Sou Samayal",
     "youtubeUrl": "https://www.youtube.com/watch?v=IbbEoQKs8-M",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -8498,8 +8580,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-pRApBdMtFGc",
-    "name": "Four types of vegetable tamarind",
-    "englishSubtitle": "Four types of vegetable tamarind",
+    "name": "Kadamba Ambat (Mixed Vegetable Tamarind Gravy)",
+    "englishSubtitle": "Four-Vegetable Tangy Tamarind & Ounty Bhurko Stew",
     "sourceAttribution": "Sou Sou Samayal",
     "youtubeUrl": "https://www.youtube.com/watch?v=pRApBdMtFGc",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -8559,8 +8641,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-vx5h8eDoySI",
-    "name": "How to Make Tasty Rava Upma ❓",
-    "englishSubtitle": "How to Make Tasty Rava Upma ❓",
+    "name": "Rava Upma (Sooji Upma)",
+    "englishSubtitle": "Light Fluffy Roasted Semolina Breakfast Upma",
     "sourceAttribution": "Sou Sou Samayal",
     "youtubeUrl": "https://www.youtube.com/watch?v=vx5h8eDoySI",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -8616,13 +8698,13 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-XxhG0Qb0wXI",
-    "name": "ஈஸியா சிக்கன் கிரேவி ரெடி பன்றது எப்படி சௌராஷ்ட்ரா முறையில்",
-    "englishSubtitle": "ஈஸியா சிக்கன் கிரேவி ரெடி பன்றது எப்படி சௌராஷ்ட்ரா முறையில்",
+    "name": "Koli Ounty (Homestyle Chicken Gravy)",
+    "englishSubtitle": "Easy Traditional Sourashtra Spiced Chicken Curry",
     "sourceAttribution": "Sou Sou Samayal",
     "youtubeUrl": "https://www.youtube.com/watch?v=XxhG0Qb0wXI",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Ounty & Kolkar (Tangy Gravies)",
-    "dietaryType": "Vegetarian",
+    "category": "Non-Veg Ounty, Chaino & Kodhi",
+    "dietaryType": "Non-Veg",
     "fridgeTriggers": [
       "Tomato",
       "Onion",
@@ -8703,8 +8785,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-CZCtuxr-Hz4",
-    "name": "FASTEST Green Mango Masala Recipe (Only 3 Ingredients?!)",
-    "englishSubtitle": "Easy Raw Mango Dish",
+    "name": "Amba Masala (Raw Mango Stir-Fry)",
+    "englishSubtitle": "Tangy Spiced Green Raw Mango Relish",
     "sourceAttribution": "Sou Sou Samayal",
     "youtubeUrl": "https://www.youtube.com/watch?v=CZCtuxr-Hz4",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -8820,8 +8902,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-EGb09UDoayU",
-    "name": "QUICK SIDEDISH - SOURASHTRA SPL -ONE POT RECIPE-இட்லி, தோசை, பொங்கலுக்கு உகந்தது.",
-    "englishSubtitle": "QUICK SIDEDISH - SOURASHTRA SPL -ONE POT RECIPE-இட்லி, தோசை, பொங்கலுக்கு உகந்தது.",
+    "name": "One-Pot Tiffin Ounty",
+    "englishSubtitle": "Quick Sourashtra One-Pot Tangy Side Dish for Idli, Dosa & Pongal",
     "sourceAttribution": "Veggies Recipe",
     "youtubeUrl": "https://www.youtube.com/watch?v=EGb09UDoayU",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -8850,8 +8932,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-M7P2GJt5C7k",
-    "name": "Ragi rava Dosa in sourashtra language",
-    "englishSubtitle": "Ragi rava Dosa in sourashtra language",
+    "name": "Ragi Rava Diido (Ragi Rava Dosa)",
+    "englishSubtitle": "Crispy Finger Millet & Semolina Lace Dosa",
     "sourceAttribution": "SS Cooking Galatta",
     "youtubeUrl": "https://www.youtube.com/watch?v=M7P2GJt5C7k",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -8879,8 +8961,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-mfKOdnwiDh0",
-    "name": "Pangarappan Bhairi",
-    "englishSubtitle": "பங்கராபான் பைரி • முள்ளு முருங்கை கீரை வடை",
+    "name": "Pangarapaan Bhairi (Mullumurungai Vadai)",
+    "englishSubtitle": "Traditional Herbal Coral Tree Leaf Fritters",
     "sourceAttribution": "Traditional Sourashtra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=mfKOdnwiDh0",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -8908,8 +8990,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-sB7A-pIdTVk",
-    "name": "நளர் பைரி Nalar Bhairi Sourashtra",
-    "englishSubtitle": "நளர் பைரி Nalar Bhairi Sourashtra",
+    "name": "Nalar Bhairi (Coconut Rice Fritters)",
+    "englishSubtitle": "Crispy Fresh Coconut & Rice Flour Fritters",
     "sourceAttribution": "sourashtra films",
     "youtubeUrl": "https://www.youtube.com/watch?v=sB7A-pIdTVk",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -9024,12 +9106,12 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-wrxtraCiZmM",
-    "name": "Pangarapan Bairi recipe in Sourashtra (Mullumurungai Bairi)",
-    "englishSubtitle": "Pangarapan Bairi recipe in Sourashtra (Mullumurungai Bairi)",
+    "name": "Pangarapaan Bhairi (Mullumurungai Vadai)",
+    "englishSubtitle": "Crispy Madurai Herbal Greens Rice Fritters",
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=wrxtraCiZmM",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Bhairi & Appam (Fritters & Tiffin)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Drumstick",
@@ -9053,8 +9135,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-psCu0ILsBaY",
-    "name": "Miri Bhairi",
-    "englishSubtitle": "மிரி பைரி • Miri Bhairi Recipe",
+    "name": "Miri Bhairi (Pepper Rice Fritters)",
+    "englishSubtitle": "Crispy Crushed Black Pepper & Rice Flour Fritters",
     "sourceAttribution": "Sahazhya's Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=psCu0ILsBaY",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -9082,8 +9164,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-sXYhp8mlKrQ",
-    "name": "முள்ளு முருங்கை வடை Madurai Spl Roadside Snack",
-    "englishSubtitle": "Pangarapaan Bhairi • Cold&Cough Remedy",
+    "name": "Pangarapaan Bhairi (Mullumurungai Vadai)",
+    "englishSubtitle": "Crispy Madurai Herbal Mullumurungai Greens Fritters",
     "sourceAttribution": "Shree Creations World",
     "youtubeUrl": "https://www.youtube.com/watch?v=sXYhp8mlKrQ",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -9168,8 +9250,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-DxCVQEh3ugc",
-    "name": "Madurai Urad dal rice",
-    "englishSubtitle": "Madurai Ulundhu Sadam • மதுரை உளுந்து சாதம்",
+    "name": "Koli Kurma (Chicken Korma)",
+    "englishSubtitle": "Rich Coconut-Fennel Spiced Chicken Kurma",
     "sourceAttribution": "Buddy Recipes",
     "youtubeUrl": "https://www.youtube.com/watch?v=DxCVQEh3ugc",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -9195,12 +9277,12 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-ZYWFm8JXEWU",
-    "name": "தொவ்ளோ கோனக் ஹன்தத்தே Dhovlo sourashtra #GeethaBeiKitchen Geetha Bei Kitchen",
-    "englishSubtitle": "தொவ்ளோ கோனக் ஹன்தத்தே Dhovlo sourashtra #GeethaBeiKitchen Geetha Bei Kitchen",
+    "name": "Panim Dhowlo (Steamed Rice Dumplings)",
+    "englishSubtitle": "Traditional Sourashtra Steamed Rice Flour Dumplings",
     "sourceAttribution": "sourashtra films",
     "youtubeUrl": "https://www.youtube.com/watch?v=ZYWFm8JXEWU",
     "webUrl": "https://www.palkar.org/recipes/",
-    "category": "Bhaath & Pongal (Rice Specialties)",
+    "category": "Bhairi & Appam (Fritters & Tiffin)",
     "dietaryType": "Vegetarian",
     "fridgeTriggers": [
       "Coconut",
@@ -9370,8 +9452,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-XyLGjnjuRII",
-    "name": "சௌராஷ்டிரா ஸ்டைலில் ருசியான ஸ்பெஷல் லொசன் கொல்க்கர் (ருசியான பூண்டு குழம்பு)",
-    "englishSubtitle": "சௌராஷ்டிரா ஸ்டைலில் ருசியான ஸ்பெஷல் லொசன் கொல்க்கர் (ருசியான பூண்டு குழம்பு)",
+    "name": "Losan Kolkar (Poondu Kulambu)",
+    "englishSubtitle": "Authentic Sourashtra Whole Garlic & Tamarind Gravy",
     "sourceAttribution": "Kalatthai Vellalam",
     "youtubeUrl": "https://www.youtube.com/watch?v=XyLGjnjuRII",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -9399,8 +9481,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-48AYr8gNoBU",
-    "name": "Garlic Kuzhambu",
-    "englishSubtitle": "பூண்டு காரக் குழம்பு • லொசன் கொல்கர்",
+    "name": "Polda Koli (Boiled & Spiced Chicken)",
+    "englishSubtitle": "Pepper-Sauteed Steamed Chicken Roast",
     "sourceAttribution": "Traditional Sourashtra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=48AYr8gNoBU",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -9517,8 +9599,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-ys_JG9_ptT8",
-    "name": "Viskaila kolkar(sourashtra)",
-    "englishSubtitle": "Viskaila kolkar(sourashtra)",
+    "name": "Viskaila Kolkar (Vathal Kuzhambu)",
+    "englishSubtitle": "Sun-Dried Berry & Shallot Sesame-Oil Tamarind Gravy",
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=ys_JG9_ptT8",
     "webUrl": "https://www.sailajakitchen.org/search?q=sourashtra",
@@ -9546,8 +9628,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-8Y1LvneBccc",
-    "name": "dhumbrastu kolkar",
-    "englishSubtitle": "dhumbrastu kolkar",
+    "name": "Dhumbrastu Kolkar (Siththarathai Kulambu)",
+    "englishSubtitle": "Medicinal Galangal Root & Garlic Herbal Tamarind Gravy",
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=8Y1LvneBccc",
     "webUrl": "https://www.sailajakitchen.org/search?q=sourashtra",
@@ -9725,8 +9807,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-RDSaa9aWAPM",
-    "name": "Chicken kurma in sourashtra",
-    "englishSubtitle": "Chicken kurma in sourashtra",
+    "name": "Koli Kurma (Chicken Kurma)",
+    "englishSubtitle": "Coconut-Cashew Spiced Sourashtra Chicken Kurma",
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=RDSaa9aWAPM",
     "webUrl": "https://jaleelacooking.blogspot.com/search?q=saurashtra",
@@ -9788,8 +9870,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-1Gni8_Yxh9E",
-    "name": "Sourashtra receipes",
-    "englishSubtitle": "koddi fry • Thirukkallil koddi fry 2 min non veg ready",
+    "name": "Thirukkai Koddi Fry (Stingray Dry Fish Roast)",
+    "englishSubtitle": "Crispy Spiced Stingray Dry Fish Pan Fry",
     "sourceAttribution": "VIP Kids favourite",
     "youtubeUrl": "https://www.youtube.com/watch?v=1Gni8_Yxh9E",
     "webUrl": "https://jaleelacooking.blogspot.com/search?q=saurashtra",
@@ -9817,8 +9899,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-RgulA5xVTjU",
-    "name": "Sourashtrastyle karuvattu kuzhambu& karuvattu kothu varuval",
-    "englishSubtitle": "கருவாட்டு குழம்பு&கருவாட்டு கொத்துவறுவல்",
+    "name": "Karuvadu Kodhi & Kothu Varuval",
+    "englishSubtitle": "Sourashtra Dry Fish Tamarind Curry & Shredded Dry Fish Fry",
     "sourceAttribution": "Shawes log",
     "youtubeUrl": "https://www.youtube.com/watch?v=RgulA5xVTjU",
     "webUrl": "https://jaleelacooking.blogspot.com/search?q=saurashtra",
@@ -9876,8 +9958,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-Q8jgwgTREPA",
-    "name": "Quick and Easy Sambar - World Famous Recipes By Sangeetha!  Sambar  Recipes",
-    "englishSubtitle": "Quick and Easy Sambar - World Famous Recipes By Sangeetha!  Sambar  Recipes",
+    "name": "Sourashtra Sambar",
+    "englishSubtitle": "Homestyle Madurai Toor Dal & Vegetable Sambar",
     "sourceAttribution": "Puliady’s Kitchen!",
     "youtubeUrl": "https://www.youtube.com/watch?v=Q8jgwgTREPA",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -9906,8 +9988,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-gvL7Ok-YzkU",
-    "name": "Pudalangkai kootu in Sourashtra",
-    "englishSubtitle": "Pudalangkai kootu in Sourashtra",
+    "name": "Pudalangai Kootu (Snake Gourd Lentil Stew)",
+    "englishSubtitle": "Mild Snake Gourd & Moong Dal Coconut Kootu",
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=gvL7Ok-YzkU",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -10001,8 +10083,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-MEOwll9Can0",
-    "name": "Sambar - World famous recipes by Sangeetha!",
-    "englishSubtitle": "Sambar - World famous recipes by Sangeetha!",
+    "name": "Sourashtra Sambar",
+    "englishSubtitle": "Homestyle Madurai Toor Dal & Vegetable Sambar",
     "sourceAttribution": "Puliady’s Kitchen!",
     "youtubeUrl": "https://www.youtube.com/watch?v=MEOwll9Can0",
     "webUrl": "https://www.palkar.org/recipes/",
@@ -10116,8 +10198,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-cEb6qaJOlMs",
-    "name": "Alla Chutney typeII",
-    "englishSubtitle": "Alla Chutney typeII",
+    "name": "Alla Chutni (Ginger Chutney)",
+    "englishSubtitle": "Spicy Tangy Ginger & Tamarind Tiffin Chutney",
     "sourceAttribution": "Yummy Sourashtra",
     "youtubeUrl": "https://www.youtube.com/watch?v=cEb6qaJOlMs",
     "webUrl": "http://www.yummysourashtra.com/",
@@ -10145,8 +10227,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   },
   {
     "id": "yt-A0uKTXq9WMQ",
-    "name": "Home Made Limbu(Lime pickle) in Sourashtra",
-    "englishSubtitle": "Home Made Limbu(Lime pickle) in Sourashtra",
+    "name": "Limbu Rubbin (Homemade Lime Pickle)",
+    "englishSubtitle": "Sun-Matured Sourashtra Spiced Lemon Pickle",
     "sourceAttribution": "Rani's Sourastra Kitchen",
     "youtubeUrl": "https://www.youtube.com/watch?v=A0uKTXq9WMQ",
     "webUrl": "https://www.palkar.org/recipes/",

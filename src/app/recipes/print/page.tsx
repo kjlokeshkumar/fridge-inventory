@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { calculateWeeklyShopping, WeeklyShoppingAnalysis, WeeklyShoppingDay } from '@/lib/weekly-shopping';
+import { readCurrentWeeklyPlan } from '@/lib/weekly-plan-storage';
 import { formatItemName, formatDishTitle, toTamilDayName, UI_TRANSLATIONS } from '@/lib/translations';
 
 interface DayMealPlan {
@@ -29,6 +30,12 @@ export default function RecipesPrintPage() {
       try {
         plan = JSON.parse(saved);
       } catch (_) {}
+    }
+    if (!plan || plan.length === 0) {
+      const current = readCurrentWeeklyPlan();
+      if (current && current.length > 0) {
+        plan = current as unknown as DayMealPlan[];
+      }
     }
     if (!plan || plan.length === 0) {
       const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -133,7 +140,8 @@ export default function RecipesPrintPage() {
     <div style={{ maxWidth: '850px', margin: '0 auto', padding: '20px', fontFamily: 'system-ui, -apple-system, sans-serif', color: '#111827', background: '#ffffff' }}>
       <style>{`
         @media print {
-          .no-print { display: none !important; }
+          .no-print, .navbar, .bottom-nav, .site-footer { display: none !important; }
+          .page-wrapper { padding: 0 !important; }
           body { background: #ffffff !important; color: #000000 !important; }
         }
         table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; }
@@ -164,11 +172,45 @@ export default function RecipesPrintPage() {
             className="btn btn-secondary"
             onClick={() => {
               const htmlContent = document.documentElement.outerHTML;
+              const filename = `Sourashtra_7Day_Meal_Plan_${new Date().toISOString().slice(0, 10)}.html`;
+              const isNativeAndroidWebView =
+                typeof window !== 'undefined' &&
+                Boolean(
+                  (window as unknown as { AndroidShareBridge?: unknown; AndroidPrintBridge?: unknown }).AndroidShareBridge ||
+                  (window as unknown as { AndroidPrintBridge?: unknown }).AndroidPrintBridge
+                );
+
+              if (isNativeAndroidWebView || /Android/i.test(navigator.userAgent)) {
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '/api/recipes/offline-html';
+                form.style.display = 'none';
+
+                const htmlInput = document.createElement('input');
+                htmlInput.type = 'hidden';
+                htmlInput.name = 'html';
+                htmlInput.value = htmlContent;
+                form.appendChild(htmlInput);
+
+                const nameInput = document.createElement('input');
+                nameInput.type = 'hidden';
+                nameInput.name = 'filename';
+                nameInput.value = filename;
+                form.appendChild(nameInput);
+
+                document.body.appendChild(form);
+                form.submit();
+                setTimeout(() => {
+                  if (form.parentNode) form.parentNode.removeChild(form);
+                }, 2000);
+                return;
+              }
+
               const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
               const url = URL.createObjectURL(blob);
               const a = document.createElement('a');
               a.href = url;
-              a.download = `Sourashtra_7Day_Meal_Plan_${new Date().toISOString().slice(0, 10)}.html`;
+              a.download = filename;
               document.body.appendChild(a);
               a.click();
               document.body.removeChild(a);

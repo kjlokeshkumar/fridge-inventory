@@ -44,21 +44,68 @@ export default function Navigation() {
     window.addEventListener('userAuthChange', handleAuthChange);
 
     // Global keyboard visibility detection for mobile webview & browsers
+    const NON_TEXT_INPUTS = new Set([
+      'checkbox',
+      'radio',
+      'button',
+      'submit',
+      'reset',
+      'file',
+      'range',
+      'color',
+      'hidden',
+      'image',
+    ]);
+
     const isTextInput = (el: Element | null): boolean => {
       if (!el) return false;
       const tag = el.tagName;
-      return tag === 'INPUT' || tag === 'TEXTAREA' || (el as HTMLElement).isContentEditable;
+      if (tag === 'TEXTAREA') {
+        return !(el as HTMLTextAreaElement).readOnly && !(el as HTMLTextAreaElement).disabled;
+      }
+      if (tag === 'INPUT') {
+        const input = el as HTMLInputElement;
+        const inputType = (input.type || 'text').toLowerCase();
+        if (NON_TEXT_INPUTS.has(inputType)) return false;
+        if (input.readOnly || input.disabled) return false;
+        return true;
+      }
+      return Boolean((el as HTMLElement).isContentEditable);
+    };
+
+    let maxClientHeight =
+      typeof window !== 'undefined'
+        ? Math.max(window.innerHeight || 0, window.visualViewport?.height || 0)
+        : 800;
+
+    const updateMaxClientHeight = () => {
+      if (typeof window === 'undefined') return;
+      if (!isTextInput(document.activeElement)) {
+        const currentH = Math.max(window.innerHeight || 0, window.visualViewport?.height || 0);
+        if (currentH > 0) {
+          maxClientHeight = Math.max(maxClientHeight, currentH);
+        }
+      }
     };
 
     const isKeyboardPhysicallyUp = (): boolean => {
       if (typeof window === 'undefined' || !window.visualViewport) return false;
-      const screenH = (window.screen && window.screen.height) || window.innerHeight || 800;
-      return window.visualViewport.height < (screenH * 0.78);
+      const baseline = maxClientHeight || window.innerHeight || 800;
+      return window.visualViewport.height < baseline * 0.80;
     };
 
     const handleFocusIn = (e: FocusEvent) => {
-      if (window.innerWidth <= 768 && isTextInput(e.target as Element)) {
+      const target = e.target as Element | null;
+      if (window.innerWidth <= 768 && isTextInput(target)) {
         document.body.classList.add('keyboard-open');
+        setTimeout(() => {
+          if (!target || document.activeElement !== target) return;
+          const vvHeight = window.visualViewport?.height || window.innerHeight;
+          const rect = (target as HTMLElement).getBoundingClientRect();
+          if (rect.bottom > vvHeight - 20) {
+            (target as HTMLElement).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }, 220);
       }
     };
 
@@ -71,11 +118,23 @@ export default function Navigation() {
         }
         if (!isTextInput(document.activeElement)) {
           document.body.classList.remove('keyboard-open');
+          updateMaxClientHeight();
         }
       }, 150);
     };
 
+    const handleWindowResize = () => {
+      if (!isTextInput(document.activeElement)) {
+        maxClientHeight = Math.max(window.innerHeight || 0, window.visualViewport?.height || 0);
+      }
+    };
+
     const handleVisualResize = () => {
+      if (!isTextInput(document.activeElement) && window.visualViewport) {
+        if (window.visualViewport.height >= maxClientHeight * 0.90) {
+          maxClientHeight = Math.max(maxClientHeight, window.visualViewport.height, window.innerHeight || 0);
+        }
+      }
       if (isTextInput(document.activeElement) || isKeyboardPhysicallyUp()) {
         document.body.classList.add('keyboard-open');
       } else {
@@ -85,6 +144,7 @@ export default function Navigation() {
 
     window.addEventListener('focusin', handleFocusIn);
     window.addEventListener('focusout', handleFocusOut);
+    window.addEventListener('resize', handleWindowResize);
     if (window.visualViewport) {
       window.visualViewport.addEventListener('resize', handleVisualResize);
       window.visualViewport.addEventListener('scroll', handleVisualResize);
@@ -94,6 +154,7 @@ export default function Navigation() {
       window.removeEventListener('userAuthChange', handleAuthChange);
       window.removeEventListener('focusin', handleFocusIn);
       window.removeEventListener('focusout', handleFocusOut);
+      window.removeEventListener('resize', handleWindowResize);
       if (window.visualViewport) {
         window.visualViewport.removeEventListener('resize', handleVisualResize);
         window.visualViewport.removeEventListener('scroll', handleVisualResize);

@@ -999,6 +999,8 @@ export default function RecipesPage() {
     }, 4500);
   };
 
+  const historyPushedRef = useRef(false);
+
   // Synchronize modal open states with browser history so the Android hardware / gesture Back button
   // smoothly closes open modals instead of exiting the entire app to the home screen!
   useEffect(() => {
@@ -1011,18 +1013,27 @@ export default function RecipesPage() {
       showWalkthrough
     );
 
-    if (isAnyModalOpen) {
+    if (isAnyModalOpen && !historyPushedRef.current) {
       window.history.pushState({ modalOpen: true }, '');
+      historyPushedRef.current = true;
+    } else if (!isAnyModalOpen && historyPushedRef.current) {
+      historyPushedRef.current = false;
+      if (window.history.state?.modalOpen) {
+        window.history.back();
+      }
     }
 
     const handlePopState = () => {
-      setActivePlannerModal(null);
-      setCalendarTargetDay(null);
-      setCalendarSyncStatus('idle');
-      setShowMobilePrintModal(false);
-      setShowBhurkoModal(false);
-      setInspectingIngredient(null);
-      setShowWalkthrough(false);
+      if (historyPushedRef.current) {
+        historyPushedRef.current = false;
+        setActivePlannerModal(null);
+        setCalendarTargetDay(null);
+        setCalendarSyncStatus('idle');
+        setShowMobilePrintModal(false);
+        setShowBhurkoModal(false);
+        setInspectingIngredient(null);
+        setShowWalkthrough(false);
+      }
     };
 
     window.addEventListener('popstate', handlePopState);
@@ -1817,8 +1828,42 @@ ${groceryList}
 </body>
 </html>`;
 
-      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
       const filename = `Sourashtra_7Day_Meal_Plan_${new Date().toISOString().slice(0, 10)}.html`;
+      const isNativeAndroidWebView =
+        typeof window !== 'undefined' &&
+        Boolean(
+          (window as unknown as { AndroidShareBridge?: unknown; AndroidPrintBridge?: unknown }).AndroidShareBridge ||
+          (window as unknown as { AndroidPrintBridge?: unknown }).AndroidPrintBridge
+        );
+
+      if (isNativeAndroidWebView || /Android/i.test(navigator.userAgent)) {
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '/api/recipes/offline-html';
+        form.style.display = 'none';
+
+        const htmlInput = document.createElement('input');
+        htmlInput.type = 'hidden';
+        htmlInput.name = 'html';
+        htmlInput.value = htmlContent;
+        form.appendChild(htmlInput);
+
+        const nameInput = document.createElement('input');
+        nameInput.type = 'hidden';
+        nameInput.name = 'filename';
+        nameInput.value = filename;
+        form.appendChild(nameInput);
+
+        document.body.appendChild(form);
+        form.submit();
+        setTimeout(() => {
+          if (form.parentNode) form.parentNode.removeChild(form);
+        }, 2000);
+        showToast('✓ Downloading offline meal plan to Downloads folder!');
+        return;
+      }
+
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
       const blobUrl = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = blobUrl;
@@ -3107,25 +3152,6 @@ ${groceryList}
                     : 'Search recipes (e.g. Dosa, Budith, Ounty, Pilchar, Biryani, Sambar, தக்காளி)...'
                 }
                 value={searchQuery}
-                onFocus={() => {
-                  if (typeof window !== 'undefined' && window.innerWidth <= 768) {
-                    document.body.classList.add('keyboard-open');
-                  }
-                }}
-                onBlur={() => {
-                  setTimeout(() => {
-                    if (typeof window !== 'undefined' && window.visualViewport) {
-                      const screenH = (window.screen && window.screen.height) || window.innerHeight || 800;
-                      if (window.visualViewport.height < (screenH * 0.78)) {
-                        return; // Keep keyboard-open active while software keyboard is physically visible
-                      }
-                    }
-                    const active = document.activeElement;
-                    if (!active || (active.tagName !== 'INPUT' && active.tagName !== 'TEXTAREA')) {
-                      document.body.classList.remove('keyboard-open');
-                    }
-                  }, 150);
-                }}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
                     (e.target as HTMLInputElement).blur();
@@ -3304,52 +3330,6 @@ ${groceryList}
               )}
             </section>
           )}
-
-      {/* Collapsible Sourashtra Bhurko (Spice Blend) Reference */}
-      {isAuthenticated && showBhurkoModal && bhurkoGuide.length > 0 && (
-        <section className="bhurko-guide-panel glass-pane mb-24">
-          <h3>🥣 Authentic Sourashtra Bhurko (Homemade Spice Powders)</h3>
-          <p className="selector-sub mb-16">
-            In Sourashtra kitchens, these foundational sun-dried/roasted spice blends are kept in the pantry and added to gravies (<em>Ounty</em>), stews (<em>Sambar</em>), and broths (<em>Pilchar</em>):
-          </p>
-          <div className="bhurko-grid">
-            {bhurkoGuide.map((b, idx) => (
-              <div key={idx} className="bhurko-card">
-                <h4>{safeString(b.name)}</h4>
-                <p className="bhurko-used-for"><strong>Used for:</strong> {safeString(b.usedFor)}</p>
-                <ul className="bhurko-ing-list">
-                  {Array.isArray(b.ingredients) && b.ingredients.map((ing, i) => (
-                    <li key={i}>{safeString(ing)}</li>
-                  ))}
-                </ul>
-                <p className="bhurko-prep"><strong>Method:</strong> {safeString(b.preparation)}</p>
-                <div className="recipe-source-links">
-                  {b.youtubeUrl && (
-                    <a
-                      href={b.youtubeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="source-link-btn source-link-yt"
-                    >
-                      ▶️ Watch Bhurko Video
-                    </a>
-                  )}
-                  {b.webUrl && (
-                    <a
-                      href={b.webUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="source-link-btn source-link-web"
-                    >
-                      🌐 Web Recipe
-                    </a>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
 
       {error && <div className="error-message mb-24">{error}</div>}
 

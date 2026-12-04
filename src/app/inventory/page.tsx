@@ -679,9 +679,11 @@ export default function InventoryPage() {
               <div className="item-header">
                 <span className="item-category">{language === 'Tamil' ? toTamilCategory(item.category) : item.category}</span>
                 <button 
+                  type="button"
                   className="delete-btn" 
                   onClick={(e) => handleDelete(item, e)}
                   title={t.removeFromInventory}
+                  aria-label={`${t.removeFromInventory || 'Remove'} ${formatItemName(item.name, language)}`}
                 >
                   ✕
                 </button>
