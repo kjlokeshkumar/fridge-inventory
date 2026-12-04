@@ -1181,7 +1181,15 @@ export default function RecipesPage() {
 
   const scrollToModalSection = (sectionId: string) => {
     const el = document.getElementById(sectionId);
-    if (el) {
+    const container = modalScrollRef.current;
+    if (el && container) {
+      // Scroll only the modal container so the backdrop/viewport never scrolls under the status bar.
+      const containerRect = container.getBoundingClientRect();
+      const elRect = el.getBoundingClientRect();
+      const targetTop = container.scrollTop + (elRect.top - containerRect.top) - 12;
+      container.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+      setModalScrolled(true);
+    } else if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       setModalScrolled(true);
     }
