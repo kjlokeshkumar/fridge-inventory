@@ -54,7 +54,7 @@ test('Calendar ICS API - POST supports custom weekly payloads', async () => {
       dayName: 'Monday',
       isoDate: '2026-11-09',
       breakfast: { mainDishTitle: 'Loni Appam', pairedWithTitle: 'Kandha Chutney' },
-      lunch: { mainDishTitle: 'Saadu + Losan Kolkar', pairedWithTitle: 'Joman Pilchar' },
+      lunch: { mainDishTitle: 'Bhaath + Losan Kolkar', pairedWithTitle: 'Joman Pilchar' },
       dinner: { mainDishTitle: 'Phulka', pairedWithTitle: 'Sengu Poriyal' }
     }
   ];

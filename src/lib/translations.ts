@@ -864,7 +864,7 @@ const DISH_TITLE_TRANSLATION_MAP: Record<string, string> = {
   'Sourashtra Tiffin Sambar & Idli Chenna Bhurko with Gingelly Oil': 'டிபன் சாம்பார் & நல்லெண்ணெய் இட்லி பொடி',
 
   // Lunch Combos
-  'Steamed Rice (Saadu) + Losan Kolkar (Whole Garlic & Sesame Oil Tamarind Gravy)': 'சாதம் + லோசன் கொல்கார் (பூண்டு குழம்பு)',
+  'Steamed Rice (Bhaath) + Losan Kolkar (Whole Garlic & Sesame Oil Tamarind Gravy)': 'சாதம் + லோசன் கொல்கார் (பூண்டு குழம்பு)',
   'Joman Pilchar (Wedding-Style Tomato Rasam) + Kachana Bela Kutkiri (Chana Dal Masiyal)': 'ஜோமன் பில்ச்சார் (கல்யாண ரசம்) + கச்சனா பேலா குத்கிரி (பருப்பு மசியல்)',
   'Steamed Rice + Sengu-Vangi-Batata Sambar (Drumstick, Brinjal & Potato Sambar)': 'சாதம் + செங்கு-வாங்கி-படாடா சாம்பார் (முருங்கை, கத்திரி, உருளை சாம்பார்)',
   'Thakkali Charu (Sourashtra Tomato Broth) + Polte Bhajji (Mashed Greens / Keerai Kadayal)': 'தக்காளி சாறு (ரசம்) + போல்டே பஜ்ஜி (கீரை கடையல்)',
@@ -948,7 +948,7 @@ const DISH_TITLE_TRANSLATION_MAP: Record<string, string> = {
   'Soft Phalar (Steamed Madurai Idli) & Crispy Diido (Dosa)': 'மென்மையான பலார் (இட்லி) & மொறுமொறு தீதோ (தோசை)',
   'Hot Kal Diido (Sponge Dosa) & Onion Uttapam': 'சூடான கல் தீதோ (கல் தோசை) & வெங்காய ஊத்தப்பம்',
   'Soft Phulka / Chappathi & Steamed Idiyappam': 'மென்மையான புல்கா / சப்பாத்தி & இடியாப்பம்',
-  'Steamed Rice (Saadu)': 'சூடான சாதம் (சாடு)',
+  'Steamed Rice (Bhaath)': 'சூடான சாதம் (பாத்)',
   'Dhi Bhaath (Curd Rice)': 'தி பாத் (தயிர் சாதம்)',
   'Tiffin Sambar': 'டிபன் சாம்பார்',
   'Crispy Appalam': 'மொறுமொறு அப்பளம்',
@@ -1319,7 +1319,7 @@ const SOURASHTRA_EN_TA_TITLES: Record<string, string> = {
   'rava pongal in tamil': 'Rava Pongal / Rava Pongal',
   'rava pongal in sourashtra': 'Rava Pongal / Rava Pongal',
   'kuska recipe in sourashtra': 'Kuska Bhaath / Madurai Kuska',
-  'madurai urad dal rice': 'Udidu Saadu / Ulundhu Sadam',
+  'madurai urad dal rice': 'Udidu Bhaath / Ulundhu Sadam',
   'vaangi bhaath': 'Vangi Bhaath / Kathirikai Sadam',
   'jeera rice recipe,restaurant style jeera rice ,sourashtra,ghee rice, cumin rice,variety rice': 'Jeera Bhaath / Jeera Sadam',
   'healthy broccoli pulao recipe': 'Broccoli Bhaath / Broccoli Pulao',

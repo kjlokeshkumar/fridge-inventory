@@ -585,7 +585,7 @@ export const PANTRY_ADDITIVES_CATALOG = {
     'Besan (Chickpea Flour)'
   ],
   grainsAndFlours: [
-    'Raw Rice (Saadu / Pacharisi)',
+    'Raw Rice (Bhaath / Pacharisi)',
     'Parboiled / Idli Rice',
     'Boiled Steamed Rice',
     'Fermented Rice Water / Kanji (Koduk)',

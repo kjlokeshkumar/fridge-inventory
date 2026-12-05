@@ -468,7 +468,7 @@ function buildAuthenticSourashtraCombos(catalog: Recipe[]) {
   const lunchBlueprints = [
     {
       comboId: 'ln-losan-kolkar-joman-pilchar',
-      mainDishTitle: 'Steamed Rice (Saadu) + Losan Kolkar (Whole Garlic & Sesame Oil Tamarind Gravy)',
+      mainDishTitle: 'Steamed Rice (Bhaath) + Losan Kolkar (Whole Garlic & Sesame Oil Tamarind Gravy)',
       pairedWithTitle: 'Joman Pilchar (Wedding-Style Tomato Rasam) + Kachana Bela Kutkiri (Chana Dal Masiyal)',
       pairingTraditionNote: 'Rich sesame-oil garlic Kolkar balanced with soothing chana dal kutkiri and pepper-cumin Joman Pilchar.',
       primaryKeys: ['losan-kolkar', 'Losan Kolgar'],
@@ -889,7 +889,7 @@ function buildAuthenticSourashtraCombos(catalog: Recipe[]) {
           titleLow.includes('rice');
         lunchCombos.push({
           comboId: cid,
-          mainDishTitle: isRiceDish ? `${cleanMain} + Dhi Bhaath (Curd Rice)` : `Steamed Rice (Saadu) + ${cleanMain}`,
+          mainDishTitle: isRiceDish ? `${cleanMain} + Dhi Bhaath (Curd Rice)` : `Steamed Rice (Bhaath) + ${cleanMain}`,
           pairedWithTitle: isRiceDish
             ? `${cleanDishTitle(side1.title)} & Crispy Appalam`
             : `${cleanDishTitle(rasam1.title)} + ${cleanDishTitle(side1.title)}`,
@@ -2021,7 +2021,7 @@ ${groceryList}
     ரசம்: ['rasam', 'pilchar', 'charu', 'ரசம்', 'சாரூ'],
 
     // Rice Varieties
-    rice: ['rice', 'bhaath', 'sadam', 'saadu', 'சோறு', 'சாதம்', 'பாத்', 'pongal'],
+    rice: ['rice', 'bhaath', 'sadam', 'சோறு', 'சாதம்', 'பாத்', 'pongal'],
     bhaath: ['bhaath', 'bath', 'baath', 'rice', 'பாத்', 'சாதம்'],
     pongal: ['pongal', 'mudha', 'பொங்கல்', 'ven pongal'],
     பொங்கல்: ['pongal', 'mudha', 'பொங்கல்'],

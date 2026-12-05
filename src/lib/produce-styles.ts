@@ -338,7 +338,6 @@ export function getIngredientImage(name: string, categoryHint?: string): string 
     !lower.includes('beaten') &&
     (
       lower.includes('rice') ||
-      lower.includes('saadu') ||
       lower.includes('pacharisi') ||
       lower.includes('அரிசி') ||
       lower.includes('bhaath') ||

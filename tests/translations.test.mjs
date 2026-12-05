@@ -40,7 +40,7 @@ test('translates dish titles and blueprint combos into authentic Tamil', () => {
     'முத்தா பொங்கல் (நெய் வெண் பொங்கல்)'
   );
   assert.equal(
-    formatDishTitle('Steamed Rice (Saadu) + Losan Kolkar (Whole Garlic & Sesame Oil Tamarind Gravy)', 'Tamil'),
+    formatDishTitle('Steamed Rice (Bhaath) + Losan Kolkar (Whole Garlic & Sesame Oil Tamarind Gravy)', 'Tamil'),
     'சாதம் + லோசன் கொல்கார் (பூண்டு குழம்பு)'
   );
   assert.equal(

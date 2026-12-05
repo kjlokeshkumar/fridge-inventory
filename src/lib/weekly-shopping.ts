@@ -16,9 +16,9 @@ export const CULINARY_EQUIVALENCE_GROUPS: EquivalenceGroup[] = [
     satisfies: ['curd', 'yogurt', 'dheim', 'dahi', 'buttermilk', 'taak', 'thayir'],
   },
   {
-    canonical: 'Cooked Rice (Saadu)',
-    aliases: ['cooked rice', 'bhaath', 'saadu', 'boiled rice', 'steamed rice', 'leftover rice', 'rice'],
-    satisfies: ['cooked rice', 'bhaath', 'saadu', 'rice'],
+    canonical: 'Cooked Rice (Bhaath)',
+    aliases: ['cooked rice', 'bhaath', 'boiled rice', 'steamed rice', 'leftover rice', 'rice'],
+    satisfies: ['cooked rice', 'bhaath', 'rice'],
   },
   {
     canonical: 'Boiled Eggs (Anda)',

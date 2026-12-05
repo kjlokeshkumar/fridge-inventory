@@ -85,7 +85,7 @@ function estimateAdditiveCalories(additive: string): IngredientCalorieItem {
   if (lower.includes('dal') || lower.includes('bela') || lower.includes('chickpea') || lower.includes('besan') || lower.includes('gram')) {
     return { name: additive, weightGrams: 80, calories: 270 };
   }
-  if (lower.includes('rice') || lower.includes('saadu')) {
+  if (lower.includes('rice') || lower.includes('bhaath')) {
     return { name: additive, weightGrams: 150, calories: 520 };
   }
   if (lower.includes('jaggery') || lower.includes('gullu') || lower.includes('sugar')) {

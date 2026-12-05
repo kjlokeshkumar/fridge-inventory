@@ -81,7 +81,7 @@ export function buildFridgeVisionPrompt(todayIsoDate: string): string {
     4. IDENTIFY CONFIRMED FOOD ITEMS ("items"):
        For all clearly identifiable edible produce, dairy, meats, packaged groceries, drinks, or grocery receipt items:
        - "name": Clean culinary English name (e.g. "Tomato", "Milk", "Curd", "Brinjal", "Egg")
-       - "sourashtraName": Authentic Sourashtra Latin transliteration (e.g. Tomato -> "Takkali", Milk -> "Taani", Rice -> "Saadu", Brinjal -> "Vangi")
+       - "sourashtraName": Authentic Sourashtra Latin transliteration (e.g. Tomato -> "Takkali", Milk -> "Taani", Rice -> "Bhaath", Brinjal -> "Vangi")
        - "quantity": Estimated count or pack quantity (number, default 1)
        - "category": One of "Produce", "Dairy", "Meat", "Pantry", "Other"
        - "expirationDate": Estimated YYYY-MM-DD from today (${todayIsoDate})
@@ -89,7 +89,7 @@ export function buildFridgeVisionPrompt(todayIsoDate: string): string {
     5. SMART SUGGESTIONS FOR UNLABELED / HOMEMADE PREPS ("suggestions"):
        In Indian/Sourashtra fridges, people frequently keep homemade preparations in plain steel vessels or plastic dabbas with no label:
        - White batter in a vessel or container -> Suggest "Idli / Dosa Batter" (category: "Pantry", hint: "White batter in vessel", sourashtraName: "Maavu")
-       - Cooked rice in a box/pot -> Suggest "Cooked Rice (Saadu)" (category: "Pantry", hint: "Cooked rice in container", sourashtraName: "Saadu")
+       - Cooked rice in a box/pot -> Suggest "Cooked Rice (Bhaath)" (category: "Pantry", hint: "Cooked rice in container", sourashtraName: "Bhaath")
        - Thick white curd/yogurt -> Suggest "Curd / Yogurt (Dheim)" (category: "Dairy", hint: "Curd/yogurt in bowl", sourashtraName: "Dheim")
        - Cooked dal or sambar in a pot -> Suggest "Vegetable Sambar / Ounty" (category: "Produce", hint: "Cooked gravy/sambar in vessel")
        - Green paste in a small jar -> Suggest "Mint / Coriander Chutney" (category: "Produce", hint: "Green chutney paste")

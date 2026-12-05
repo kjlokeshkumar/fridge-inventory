@@ -93,7 +93,7 @@ export function inferRecipeCategory(name: string, dietaryType: DietaryType): Rec
   if (lower.includes('budith') || lower.includes('losto') || lower.includes('polte') || lower.includes('chutney') || lower.includes('thuvaiyal')) {
     return 'Budith, Losto & Polte (Chutneys/Masiyal)';
   }
-  if (lower.includes('bhaath') || lower.includes('pongal') || lower.includes('rice') || lower.includes('saadu') || lower.includes('kichdi') || lower.includes('pulao')) {
+  if (lower.includes('bhaath') || lower.includes('pongal') || lower.includes('rice') || lower.includes('kichdi') || lower.includes('pulao')) {
     return 'Bhaath & Pongal (Rice Specialties)';
   }
   if (lower.includes('bhairi') || lower.includes('vadai') || lower.includes('appam') || lower.includes('phalar') || lower.includes('idli') || lower.includes('diido') || lower.includes('dosa') || lower.includes('poori') || lower.includes('roti')) {
@@ -119,7 +119,7 @@ export function calculateRecipeNutrition(recipe: Partial<SourashtraRecipeReferen
     if (lower.includes('dal') || lower.includes('gram') || lower.includes('chickpea') || lower.includes('besan')) {
       return { name: additive, weightGrams: 80, calories: 270 };
     }
-    if (lower.includes('rice') || lower.includes('saadu')) {
+    if (lower.includes('rice') || lower.includes('bhaath')) {
       return { name: additive, weightGrams: 150, calories: 520 };
     }
     if (lower.includes('cashew') || lower.includes('peanut') || lower.includes('poppy')) {
