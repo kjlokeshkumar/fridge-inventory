@@ -565,7 +565,6 @@ export const MADURAI_SOURASHTRA_BHURKOS: SourashtraBhurko[] = [
     name: 'Baltin Bhurko & Khaaru Bhurko (Traditional Medicinal / Digestive Powders)',
     sourashtraName: 'Baltin & Khaaru Bhurko',
     youtubeUrl: 'https://www.youtube.com/watch?v=7VBS54BabNo',
-    webUrl: 'https://sugi-writes.blogspot.com/search/label/Sourashtra%20Recipes',
     usedFor: 'Healing postpartum/winter curries (Baltin Ounty) & digestive hot rice mix with ghee',
     ingredients: [
       'Coriander seeds, Black pepper, Cumin seeds',
