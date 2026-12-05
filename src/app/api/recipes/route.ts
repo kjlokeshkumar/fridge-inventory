@@ -45,7 +45,7 @@ const SOURASHTRA_TERM_MAP: Record<string, string> = {
   drumstick: 'Drumstick (Sengu) - 150g',
   beans: 'Beans / Butter Beans (Jinnavara) - 150g',
   'butter beans': 'Butter Beans (Beans) - 150g',
-  garlic: 'Whole Garlic Cloves (Losan / Lasan) - 50g',
+  garlic: 'Whole Garlic Cloves (Losan) - 50g',
   ginger: 'Fresh Ginger (Alla / Allam) - 25g',
   'green chilli': 'Green Chillies (Mirsang) - 20g',
   'curry leaves': 'Fresh Curry Leaves (Kariveppilai) - 10g',

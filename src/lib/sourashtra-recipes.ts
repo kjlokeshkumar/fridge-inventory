@@ -655,7 +655,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "losan-kolkar",
     "youtubeUrl": "https://www.youtube.com/watch?v=1cKPmolVaeA",
-    "name": "Losan Kolkar (Lasan Ounty)",
+    "name": "Losan Kolkar (Losan Ounty)",
     "englishSubtitle": "Sourashtra Whole Garlic & Sesame Oil Tamarind Gravy",
     "sourceAttribution": "Sugi Cooks / Sourashtra Samayal YouTube",
     "category": "Ounty & Kolkar (Tangy Gravies)",

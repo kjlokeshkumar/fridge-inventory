@@ -140,7 +140,6 @@ export function getIngredientImage(name: string, categoryHint?: string): string 
   // 10. Garlic
   if (
     lower.includes('garlic') ||
-    lower.includes('lasan') ||
     lower.includes('losan') ||
     lower.includes('பூண்டு')
   ) {
@@ -1582,7 +1581,6 @@ function getBaseRamekinStyle(name: string): Omit<RamekinStyle, 'image'> {
   if (
     lower.includes('garlic') ||
     lower.includes('losan') ||
-    lower.includes('lasan') ||
     lower.includes('பூண்டு') ||
     lower.includes('lehsun')
   ) {
@@ -2106,7 +2104,7 @@ export function getProduceStyle(name: string): ProduceStyle {
   if (lower.includes('coriander') || lower.includes('kothmir') || lower.includes('mint') || lower.includes('pudina') || lower.includes('கொத்தமல்லி') || lower.includes('புதினா')) return { icon: '🌿', bg: '#dcfce7' };
   if (lower.includes('pepper') || lower.includes('capsicum') || lower.includes('குடைமிளகாய்')) return { icon: '🫑', bg: '#fed99b' };
   if (lower.includes('chilli') || lower.includes('chili') || lower.includes('mirsang') || lower.includes('மிளகாய்')) return { icon: '🌶️', bg: '#fee2e2' };
-  if (lower.includes('garlic') || lower.includes('losan') || lower.includes('lasan') || lower.includes('பூண்டு')) return { icon: '🧄', bg: '#e0d2bc' };
+  if (lower.includes('garlic') || lower.includes('losan') || lower.includes('பூண்டு')) return { icon: '🧄', bg: '#e0d2bc' };
   if (lower.includes('ginger') || lower.includes('alla') || lower.includes('இஞ்சி')) return { icon: '🫚', bg: '#fef08a' };
   if (lower.includes('cucumber') || lower.includes('வெள்ளரிக்காய்')) return { icon: '🥒', bg: '#dcfce7' };
   if (lower.includes('corn') || lower.includes('மக்காச்சோளம்')) return { icon: '🌽', bg: '#fef08a' };

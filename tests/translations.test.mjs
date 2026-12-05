@@ -52,7 +52,7 @@ test('translates dish titles and blueprint combos into authentic Tamil', () => {
     'தக்காளி அவ்வுண்டி'
   );
   assert.equal(
-    formatDishTitle('Losan Kolkar (Lasan Ounty)', 'Tamil'),
+    formatDishTitle('Losan Kolkar (Losan Ounty)', 'Tamil'),
     'லோசன் கொல்கார் (பூண்டு குழம்பு)'
   );
   assert.equal(
