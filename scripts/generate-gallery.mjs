@@ -12,7 +12,7 @@ const deduped = deduplicateSourashtraRecipes(MADURAI_SOURASHTRA_RECIPES);
 const rows = deduped.map((r, idx) => {
   const imgUrl = getRecipeImageUrl(r);
   const isLocal = imgUrl.startsWith('/');
-  const htmlImgSrc = isLocal ? `.${imgUrl}` : imgUrl;
+  const htmlImgSrc = isLocal ? `./public${imgUrl}` : imgUrl;
   const taTitle = formatDishTitle(r.title, 'Tamil') || r.title || '';
   return {
     idx: idx + 1,
