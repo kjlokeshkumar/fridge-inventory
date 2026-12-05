@@ -3236,6 +3236,83 @@
   transform: scale(1.08);
 }
 
+/* Left-Edge Vertical Pull-Out Dock on Recipe Modal Image Hero (keeps right scrollbar unobstructed) */
+.modal-side-pullout-dock {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 25;
+}
+
+.modal-pullout-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.modal-pullout-tab {
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  border-left: none;
+  border-radius: 0 12px 12px 0;
+  background: rgba(31, 26, 23, 0.78);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.28);
+  transition: background 0.15s ease, transform 0.15s ease;
+  touch-action: manipulation;
+}
+
+.modal-pullout-tab:hover,
+.modal-pullout-tab.active {
+  background: var(--primary-teal, #2d6e77);
+  transform: translateX(2px);
+}
+
+.modal-pullout-tab.modal-pullout-yt:hover {
+  background: #dc2626;
+}
+
+.modal-pullout-tab.modal-pullout-web:hover {
+  background: #0284c7;
+}
+
+.modal-pullout-drawer {
+  position: absolute;
+  left: 44px;
+  top: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: rgba(31, 26, 23, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+  white-space: nowrap;
+  z-index: 30;
+}
+
+.pullout-chip {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fffdf6;
+}
+
 /* Modal Bottom Sticky Bar with Safe Area Inset (Never overlaps Android Home Button) */
 .modal-bottom-sticky-bar {
   position: sticky;

@@ -334,7 +334,6 @@ const PHULKA_IDIYAPPAM_BASE_RECIPE: Recipe = {
   category: 'Bhairi & Appam (Fritters & Tiffin)',
   sourceAttribution: 'Sugi Cooks / Sourashtra Home Kitchens',
   youtubeUrl: 'https://www.youtube.com/watch?v=pM3CsN9W5Gw',
-  webUrl: 'https://sugi-writes.blogspot.com/search/label/Sourashtra%20Recipes',
   fridgeIngredientsUsed: ['Fresh Grated Coconut (Nalar) - 50g'],
   pantryAdditives: [
     'Whole Wheat Flour (Atta) or Roasted Rice Flour (Pavit Flour - 2 cups)',
@@ -977,6 +976,7 @@ export default function RecipesPage() {
   const [checkedShoppingItems, setCheckedShoppingItems] = useState<string[]>([]);
   const [activePlannerModal, setActivePlannerModal] = useState<ActivePlannerModalState | null>(null);
   const [modalScrolled, setModalScrolled] = useState(false);
+  const [showModalMetaPullout, setShowModalMetaPullout] = useState(false);
   const modalScrollRef = useRef<HTMLDivElement>(null);
   const [isWeekPinned, setIsWeekPinned] = useState(false);
   const [plannerSeed, setPlannerSeed] = useState(0);
@@ -1199,6 +1199,7 @@ export default function RecipesPage() {
     if (e) triggerSparklesAtElement(e.currentTarget as HTMLElement, 'open');
     else triggerSparkles(window.innerWidth / 2, window.innerHeight / 3, 'open');
     setModalScrolled(false);
+    setShowModalMetaPullout(false);
     setActivePlannerModal(state);
     if (modalScrollRef.current) modalScrollRef.current.scrollTop = 0;
   };
@@ -2172,6 +2173,57 @@ ${groceryList}
                 alt={safeString(modalRecipe?.title)}
                 className="modal-recipe-img"
               />
+              {/* Left-edge vertical pull-out dock (keeps right scrollbar clear & saves vertical space) */}
+              <div className="modal-side-pullout-dock" aria-label="Recipe Quick Info and Links">
+                <div className="modal-pullout-item">
+                  <button
+                    type="button"
+                    className={`modal-pullout-tab ${showModalMetaPullout ? 'active' : ''}`}
+                    onClick={() => setShowModalMetaPullout((prev) => !prev)}
+                    aria-expanded={showModalMetaPullout}
+                    title={language === 'Tamil' ? 'நாள் & சமையல் நிலை' : 'Schedule & Difficulty'}
+                    aria-label={language === 'Tamil' ? 'நாள் & சமையல் நிலை' : 'Schedule & Difficulty'}
+                  >
+                    {activePlannerModal.isCatalogView || !activePlannerModal.dayName ? '📖' : '📅'}
+                  </button>
+                  {showModalMetaPullout && (
+                    <div className="modal-pullout-drawer">
+                      <span className="pullout-chip">
+                        {activePlannerModal.isCatalogView || !activePlannerModal.dayName
+                          ? (language === 'Tamil' ? 'சமையல் குறிப்பு' : 'Recipe Details')
+                          : `${formatDayName(activePlannerModal.dayName, language)} • ${activePlannerModal.slotLabel}`}
+                      </span>
+                      <span className={`pullout-chip diff-${getDifficultyClass(modalRecipe.difficulty)}`}>
+                        {getDifficultyClass(modalRecipe.difficulty) === 'easy' ? '🟢' : getDifficultyClass(modalRecipe.difficulty) === 'medium' ? '🟡' : '🔴'} {safeString(modalRecipe.difficulty || 'Easy')}
+                      </span>
+                    </div>
+                  )}
+                </div>
+                {modalRecipe.youtubeUrl && (
+                  <a
+                    href={modalRecipe.youtubeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="modal-pullout-tab modal-pullout-yt"
+                    title={language === 'Tamil' ? 'காணொளியைக் காண்க' : 'Watch Video'}
+                    aria-label={language === 'Tamil' ? 'காணொளியைக் காண்க' : 'Watch Video'}
+                  >
+                    ▶️
+                  </a>
+                )}
+                {modalRecipe.webUrl && (
+                  <a
+                    href={modalRecipe.webUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="modal-pullout-tab modal-pullout-web"
+                    title={language === 'Tamil' ? 'இணைய குறிப்பு' : 'Web Recipe'}
+                    aria-label={language === 'Tamil' ? 'இணைய குறிப்பு' : 'Web Recipe'}
+                  >
+                    🌐
+                  </a>
+                )}
+              </div>
               <button
                 type="button"
                 className="modal-floating-close-btn"
@@ -2181,39 +2233,12 @@ ${groceryList}
                 ✕
               </button>
             </div>
-            {/* Unified Metadata Pill Row: Calendar slot or Recipe details, category, difficulty */}
-            <div className="modal-recipe-meta-row">
-              {activePlannerModal.isCatalogView || !activePlannerModal.dayName ? (
-                <span className="modal-meta-chip meta-chip-calendar">
-                  📖 {language === 'Tamil' ? 'சமையல் குறிப்பு விவரம்' : 'Recipe Details'}
-                </span>
-              ) : (
-                <span className="modal-meta-chip meta-chip-calendar">
-                  📅 {formatDayName(activePlannerModal.dayName, language)} • {activePlannerModal.slotLabel}
-                </span>
-              )}
-              {modalRecipe.category && (
-                <span className="modal-meta-chip meta-chip-category">
-                  🏷️ {language === 'Tamil' ? 'வகை: ' : 'Category: '}{formatRecipeCategory(safeString(modalRecipe.category), language)}
-                </span>
-              )}
-              <span className={`modal-meta-chip meta-chip-diff ${getDifficultyClass(modalRecipe.difficulty)}`}>
-                {getDifficultyClass(modalRecipe.difficulty) === 'easy' ? '🟢' : getDifficultyClass(modalRecipe.difficulty) === 'medium' ? '🟡' : '🔴'} {safeString(modalRecipe.difficulty || 'Easy')}
-              </span>
-            </div>
 
-            {/* Harmonious Recipe Title */}
+            {/* Dish Heading immediately after Image */}
             <div className="modal-recipe-title-group">
               <h3 className="modal-recipe-title">
                 {formatDishTitle(safeString(modalRecipe.title), language)}
               </h3>
-              {modalRecipe.sourceAttribution && (
-                <div className="modal-recipe-author-banner">
-                  <span className="author-icon">👨‍🍳</span>
-                  <span className="author-label">{language === 'Tamil' ? 'சமையல் குறிப்பு & காணொளி:' : 'Recipe & Video by:'}</span>
-                  <span className="author-name">{safeString(modalRecipe.sourceAttribution)}</span>
-                </div>
-              )}
             </div>
 
             {/* Symmetrical 50/50 Segmented Combo Switcher (only shown when secondary recipe exists) */}
@@ -2226,6 +2251,7 @@ ${groceryList}
                   className={`modal-segmented-tab ${activePlannerModal.activeTab === 'main' ? 'active' : ''}`}
                   onClick={() => {
                     setModalScrolled(false);
+                    setShowModalMetaPullout(false);
                     setActivePlannerModal({ ...activePlannerModal, activeTab: 'main' });
                     if (modalScrollRef.current) modalScrollRef.current.scrollTop = 0;
                   }}
@@ -2240,6 +2266,7 @@ ${groceryList}
                   className={`modal-segmented-tab ${activePlannerModal.activeTab === 'paired' ? 'active' : ''}`}
                   onClick={() => {
                     setModalScrolled(false);
+                    setShowModalMetaPullout(false);
                     setActivePlannerModal({ ...activePlannerModal, activeTab: 'paired' });
                     if (modalScrollRef.current) modalScrollRef.current.scrollTop = 0;
                   }}
@@ -2247,53 +2274,6 @@ ${groceryList}
                 >
                   🥣 <span className="tab-label-prefix">{language === 'Tamil' ? 'துணை:' : 'Side:'}</span> <span className="tab-dish-name">{formatDishTitle(safeString(activePlannerModal.combo.pairedWithTitle), language)}</span>
                 </button>
-              </div>
-            )}
-
-            {/* Direct YouTube & Web Recipe Links */}
-            {(modalRecipe.youtubeUrl || modalRecipe.webUrl) && (
-              <div className="recipe-source-links">
-                {modalRecipe.youtubeUrl && (
-                  <a
-                    href={modalRecipe.youtubeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="source-link-btn source-link-yt"
-                  >
-                    ▶️ {language === 'Tamil' ? 'யூடியூபில் காணொளியைக் காண்க' : 'Watch on YouTube'} ({safeString(modalRecipe.sourceAttribution || 'Video')})
-                  </a>
-                )}
-                {modalRecipe.webUrl && (
-                  <a
-                    href={modalRecipe.webUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="source-link-btn source-link-web"
-                  >
-                    🌐 {language === 'Tamil' ? 'இணைய சமையல் குறிப்பு' : 'Web Recipe Reference'}
-                  </a>
-                )}
-                {Array.isArray(modalRecipe.additionalVideos) && modalRecipe.additionalVideos.length > 0 && (
-                  <div className="additional-kitchen-videos" style={{ width: '100%', marginTop: '8px' }}>
-                    <span style={{ fontSize: '0.80rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
-                      🎥 {language === 'Tamil' ? 'பிற சமையல்கலைஞர்களின் செய்முறை:' : 'Also cooked by other kitchens:'}
-                    </span>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '4px' }}>
-                      {modalRecipe.additionalVideos.map((vid, vIdx) => (
-                        <a
-                          key={vIdx}
-                          href={vid.youtubeUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="source-link-btn source-link-yt"
-                          style={{ fontSize: '0.78rem', padding: '3px 8px' }}
-                        >
-                          ▶️ {safeString(vid.source || 'Kitchen')}
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                )}
               </div>
             )}
 
@@ -2926,39 +2906,6 @@ ${groceryList}
                           ✨ {formatPairingNote(safeString(combo.pairingTraditionNote), language)}
                         </div>
                       )}
-
-                      {/* Direct YouTube & Web Recipe Links for Both Dishes in the Combo */}
-                      <div className="meal-slot-links">
-                        {combo?.primaryRecipe?.youtubeUrl && (
-                          <a
-                            href={combo.primaryRecipe.youtubeUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            ▶️ Main Video
-                          </a>
-                        )}
-                        {combo?.secondaryRecipe?.youtubeUrl &&
-                          combo.secondaryRecipe.youtubeUrl !== combo?.primaryRecipe?.youtubeUrl && (
-                            <a
-                              href={combo.secondaryRecipe.youtubeUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
-                              ▶️ Paired Side Video
-                            </a>
-                          )}
-                        {combo?.primaryRecipe?.webUrl && (
-                          <a
-                            href={combo.primaryRecipe.webUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="web-ref"
-                          >
-                            🌐 Web Recipe
-                          </a>
-                        )}
-                      </div>
                     </div>
                   );
                 })}
@@ -3397,23 +3344,12 @@ ${groceryList}
                 <div className="recipe-card-body">
                   <div className="recipe-header">
                     <div>
-                      {recipe.category && (
-                        <span className="recipe-category-badge">
-                          🏷️ {language === 'Tamil' ? 'வகை: ' : 'Category: '}{formatRecipeCategory(safeString(recipe.category), language)}
-                        </span>
-                      )}
                       <h3
                         onClick={() => openCatalogRecipeModal(recipe)}
                         style={{ cursor: 'pointer' }}
                       >
                         {formatDishTitle(safeString(recipe.title), language)}
                       </h3>
-                      {recipe.sourceAttribution && (
-                        <div className="card-recipe-author">
-                          <span className="author-icon">👨‍🍳</span>
-                          <span className="author-name">{safeString(recipe.sourceAttribution)}</span>
-                        </div>
-                      )}
                     </div>
                   </div>
 
@@ -3434,32 +3370,6 @@ ${groceryList}
                     >
                       📖 {language === 'Tamil' ? 'செய்முறை & தட்டு விவரம்' : 'View Recipe & Prep Plate'}
                     </button>
-                    {(recipe.youtubeUrl || recipe.webUrl) && (
-                      <div className="catalog-source-links">
-                        {recipe.youtubeUrl && (
-                          <a
-                            href={recipe.youtubeUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="source-link-btn source-link-yt"
-                            title={`Watch ${safeString(recipe.title)} by ${safeString(recipe.sourceAttribution || 'creator')} on YouTube`}
-                          >
-                            ▶️ {recipe.sourceAttribution ? `Video • ${safeString(recipe.sourceAttribution).split('/')[0].trim()}` : 'Video'}
-                          </a>
-                        )}
-                        {recipe.webUrl && (
-                          <a
-                            href={recipe.webUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="source-link-btn source-link-web"
-                            title="Web Recipe Reference"
-                          >
-                            🌐 Web
-                          </a>
-                        )}
-                      </div>
-                    )}
                   </div>
                 </div>
               </div>

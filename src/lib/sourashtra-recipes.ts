@@ -695,7 +695,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "koduk-ounty",
     "youtubeUrl": "https://www.youtube.com/watch?v=wcBpaS93nfM",
-    "webUrl": "https://sugi-writes.blogspot.com/search/label/Sourashtra%20Recipes",
     "name": "Koduk Ounty",
     "englishSubtitle": "Ancient Sourashtra Fermented Rice-Starch Probiotic Tangy Curry",
     "sourceAttribution": "Sugi Cooks / Sourashtra Heritage Archives",
@@ -727,7 +726,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "vangi-budith",
     "youtubeUrl": "https://www.youtube.com/watch?v=GRLitI8ZapU",
-    "webUrl": "https://www.abiscookbook.com/vangi-bhudid-eggplant-chutney-sourashtra-style/",
     "name": "Vangi Budith",
     "englishSubtitle": "Iconic Sourashtra Pressure-Cooked Brinjal Chutney",
     "sourceAttribution": "Abi's Cookbook / Palkar.org / Sourashtra Samayal",
@@ -1005,7 +1003,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "ambat-bhaath",
     "youtubeUrl": "https://www.youtube.com/watch?v=zeSmDlcDjvg",
-    "webUrl": "https://www.palkar.org/recipes/ambat-bhaath/",
     "name": "Ambat Bhaath",
     "englishSubtitle": "Signature Sourashtra Tamarind Rice with Roasted Methi & Sesame Oil",
     "sourceAttribution": "Palkar.org / Sugi Cooks / Shalikuta",
@@ -1036,7 +1033,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "mudha-ambat-bhaath",
     "youtubeUrl": "https://www.youtube.com/watch?v=zeSmDlcDjvg",
-    "webUrl": "https://www.palkar.org/recipes/ambat-bhaath/",
     "name": "Mudha Ambat Bhaath",
     "englishSubtitle": "Soft One-Pot Sourashtra Tamarind Rice with Sesame Oil",
     "sourceAttribution": "Palkar.org / Sugi Cooks / Shalikuta",
@@ -1093,7 +1089,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "serki-bhaath-gullu-pongal",
     "youtubeUrl": "https://www.youtube.com/watch?v=TiTswoU0X5Y",
-    "webUrl": "https://www.shalikuta.org/",
     "name": "Serki Bhaath",
     "englishSubtitle": "Traditional Sourashtra Cottonseed-Milk & Palm Jaggery Sweet Rice",
     "sourceAttribution": "Palkar.org / Shalikuta / Sourashtra Samayal",
@@ -1120,7 +1115,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "gullu-pongal",
     "youtubeUrl": "https://www.youtube.com/watch?v=TiTswoU0X5Y",
-    "webUrl": "https://www.shalikuta.org/",
     "name": "Gullu Pongal",
     "englishSubtitle": "Traditional Sourashtra Sweet Jaggery & Moong Dal Pongal",
     "sourceAttribution": "Palkar.org / Shalikuta / Sourashtra Samayal",
@@ -1146,7 +1140,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "limbu-thoop-mhuri-pongal",
     "youtubeUrl": "https://www.youtube.com/watch?v=7zY526OUAsM",
-    "webUrl": "https://sugi-writes.blogspot.com/search/label/Sourashtra%20Recipes",
     "name": "Limbu Pongal",
     "englishSubtitle": "Sourashtra Tangy Lemon Rice with Peanuts & Curry Leaves",
     "sourceAttribution": "Sugi Cooks / Palkar.org",
@@ -1173,7 +1166,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "thoop-pongal",
     "youtubeUrl": "https://www.youtube.com/watch?v=7zY526OUAsM",
-    "webUrl": "https://sugi-writes.blogspot.com/search/label/Sourashtra%20Recipes",
     "name": "Thoop Pongal",
     "englishSubtitle": "Sourashtra Pepper-Ghee Rice",
     "sourceAttribution": "Sugi Cooks / Palkar.org",
@@ -1197,7 +1189,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "mhuri-pongal",
     "youtubeUrl": "https://www.youtube.com/watch?v=7zY526OUAsM",
-    "webUrl": "https://sugi-writes.blogspot.com/search/label/Sourashtra%20Recipes",
     "name": "Mhuri Pongal",
     "englishSubtitle": "Sourashtra Tempered Mustard-Coconut Rice",
     "sourceAttribution": "Sugi Cooks / Palkar.org",
@@ -1256,7 +1247,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "pangarapaan-nalar-bhairi",
     "youtubeUrl": "https://www.youtube.com/watch?v=48-yqurWwzk",
-    "webUrl": "https://www.palkar.org/recipes/pangarapaan-bhairi/",
     "name": "Pangarapaan Bhairi",
     "englishSubtitle": "Madurai Street-Style Herbal Greens Rice Vadai",
     "sourceAttribution": "Palkar.org / The Hindu Madurai Food Archives / YouTube",
@@ -1287,7 +1277,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "nalar-bhairi",
     "youtubeUrl": "https://www.youtube.com/watch?v=48-yqurWwzk",
-    "webUrl": "https://www.palkar.org/recipes/pangarapaan-bhairi/",
     "name": "Nalar Bhairi",
     "englishSubtitle": "Madurai Street-Style Crispy Coconut Rice Fritters",
     "sourceAttribution": "Palkar.org / The Hindu Madurai Food Archives / YouTube",
@@ -1340,7 +1329,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "polte-chaino",
     "youtubeUrl": "https://www.youtube.com/watch?v=7434-2h3eKg",
-    "webUrl": "https://sugi-writes.blogspot.com/search/label/Sourashtra%20Recipes",
     "name": "Sourashtra Polte Chaino (Mutton Uppu Kari)",
     "englishSubtitle": "Oil-Free / Low-Oil Pepper-Cumin Mutton Roast with Crunchy Coconut Bits",
     "sourceAttribution": "Sugi Cooks (SomethingDifferent, FOR ALL) YouTube",
@@ -1372,7 +1360,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "chaino-kolkar",
     "youtubeUrl": "https://www.youtube.com/watch?v=J1FI_2w4Mb0",
-    "webUrl": "https://sugi-writes.blogspot.com/search/label/Sourashtra%20Recipes",
     "name": "Chaino Kolkar (Sourashtra Mutton Ounty)",
     "englishSubtitle": "Traditional Bone-In Mutton Gravy with Ounty Bhurko & Sesame Oil",
     "sourceAttribution": "Sugi Cooks / Sourashtra Veetu Samayal",
@@ -1409,7 +1396,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "sugi-pilchar-bhurko-chicken-varuval",
     "youtubeUrl": "https://www.youtube.com/watch?v=HKsGBBz-Arc",
-    "webUrl": "https://sugi-writes.blogspot.com/2015/07/chicken-varuval-with-rasam-powder.html",
     "name": "Pilchar Bhurko Koli Varuval (Rasam Powder Chicken Roast)",
     "englishSubtitle": "Sugi Cooks' Grandmother-Style Curd & Pilchar Bhurko Dry Chicken Roast",
     "sourceAttribution": "Sugi Cooks / Cooking Simplified Blog & YouTube",
@@ -1443,7 +1429,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "jaleela-koli-ounty",
     "youtubeUrl": "https://www.youtube.com/watch?v=juhH5lr44Tc",
-    "webUrl": "https://jaleelacooking.blogspot.com/search?q=saurashtra+chicken",
     "name": "Saurashtra Koli Ounty (Pepper & Poppy Seed Chicken Gravy)",
     "englishSubtitle": "Traditional Sourashtra Pepper-Cumin-Khus Khus Chicken Curry",
     "sourceAttribution": "Cook Book Jaleela",
@@ -1475,7 +1460,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "meen-karuvadu-kodhi",
     "youtubeUrl": "https://www.youtube.com/watch?v=CHC1Vv5cZPQ",
-    "webUrl": "https://jaleelacooking.blogspot.com/search?q=saurashtra+fish",
     "name": "Sourashtra Meen Kodhi (Fish Ounty)",
     "englishSubtitle": "Tangy Tamarind, Shallot & Whole Garlic Fresh Fish Curry",
     "sourceAttribution": "Sourashtra Samayal YouTube / Cook Book Jaleela",
@@ -1508,7 +1492,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "karuvadu-kodhi",
     "youtubeUrl": "https://www.youtube.com/watch?v=CHC1Vv5cZPQ",
-    "webUrl": "https://jaleelacooking.blogspot.com/search?q=saurashtra+fish",
     "name": "Sourashtra Karuvadu Kodhi",
     "englishSubtitle": "Tangy Tamarind, Shallot & Whole Garlic Dry Fish Curry",
     "sourceAttribution": "Sourashtra Samayal YouTube / Cook Book Jaleela",
@@ -1541,7 +1524,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "anda-ounty",
     "youtubeUrl": "https://www.youtube.com/watch?v=XyS4XovNc0g",
-    "webUrl": "https://sugi-writes.blogspot.com/search/label/Sourashtra%20Recipes",
     "name": "Sourashtra Anda Ounty (Muttai Ounty)",
     "englishSubtitle": "Buddy Recipes Style Boiled Egg Curry with Ounty Bhurko & Fennel-Pepper Paste",
     "sourceAttribution": "Buddy Recipes YouTube / Sugi Cooks",
