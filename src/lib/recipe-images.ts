@@ -75,8 +75,8 @@ const RECIPE_IMAGE_MAP: Record<string, string> = {
   'madurai-halwa': '/images/recipes/madurai-halwa.jpg',
   'boondi-laddu': '/images/recipes/boondi-laddu.jpg',
   'semiya-kesari': '/images/recipes/semiya-kesari.jpg',
-  'madurai-phalar-diido-base': '/images/recipes/dosa-diido.jpg',
-  'madurai-phulka-idiyappam-base': '/images/recipes/mudha_pongal.jpg',
+  'madurai-phalar-diido-base': '/images/recipes/soft-phalar-idli.jpg',
+  'madurai-phulka-idiyappam-base': '/images/recipes/phulka-chappathi.jpg',
 
   // 8. Non-Veg Ounty, Chaino & Kodhi
   'polte-chaino': '/images/recipes/polte-chaino.jpg',
