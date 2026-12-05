@@ -26,10 +26,10 @@ export function getIngredientImage(name: string, categoryHint?: string): string 
   if (!name) return '/images/ingredients/standard-ingredient.svg';
   const lower = name.toLowerCase().trim();
 
-  // 1. Onion / Shallots
+  // 1. Onion / Chinna Vengayam
   if (
     lower.includes('onion') ||
-    lower.includes('shallot') ||
+    lower.includes('chinna vengayam') ||
     lower.includes('kando') ||
     lower.includes('வெங்காயம்') ||
     lower.includes('சின்ன வெங்காயம்')
@@ -1597,10 +1597,10 @@ function getBaseRamekinStyle(name: string): Omit<RamekinStyle, 'image'> {
     };
   }
 
-  // Onion / Shallot / Kando
+  // Onion / Chinna Vengayam / Kando
   if (
     lower.includes('onion') ||
-    lower.includes('shallot') ||
+    lower.includes('chinna vengayam') ||
     lower.includes('kando') ||
     lower.includes('வெங்காயம்') ||
     lower.includes('சின்ன வெங்காயம்') ||
@@ -2096,7 +2096,7 @@ export function getProduceStyle(name: string): ProduceStyle {
 
   // Fresh Vegetables & Alliums
   if (lower.includes('tomato') || lower.includes('takkali') || lower.includes('தக்காளி')) return { icon: '🍅', bg: '#fcd3b6' };
-  if (lower.includes('onion') || lower.includes('shallot') || lower.includes('kando') || lower.includes('வெங்காயம்')) return { icon: '🧅', bg: '#f9c5d1' };
+  if (lower.includes('onion') || lower.includes('chinna vengayam') || lower.includes('kando') || lower.includes('வெங்காயம்')) return { icon: '🧅', bg: '#f9c5d1' };
   if (lower.includes('potato') || lower.includes('batata') || lower.includes('உருளைக்கிழங்கு')) return { icon: '🥔', bg: '#f5ebe0' };
   if (lower.includes('brinjal') || lower.includes('eggplant') || lower.includes('aubergine') || lower.includes('vangi') || lower.includes('கத்திரிக்காய்')) return { icon: '🍆', bg: '#ede9fe' };
   if (lower.includes('carrot') || lower.includes('கேரட்')) return { icon: '🥕', bg: '#ffedd5' };

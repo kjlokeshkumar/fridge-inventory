@@ -515,8 +515,7 @@ const TAMIL_ITEM_TRANSLATION_MAP: Record<string, string> = {
   tomatoes: "தக்காளி",
   onion: "வெங்காயம்",
   onions: "வெங்காயம்",
-  shallot: "சின்ன வெங்காயம்",
-  shallots: "சின்ன வெங்காயம்",
+  "chinna vengayam": "சின்ன வெங்காயம்",
   potato: "உருளைக்கிழங்கு",
   potatoes: "உருளைக்கிழங்கு",
   brinjal: "கத்திரிக்காய்",
@@ -597,7 +596,7 @@ const TAMIL_ITEM_TRANSLATION_MAP: Record<string, string> = {
 const TAMIL_TO_ENGLISH_ITEM_MAP: Record<string, string> = {
   "தக்காளி": "Tomato",
   "வெங்காயம்": "Onion",
-  "சின்ன வெங்காயம்": "Shallots",
+  "சின்ன வெங்காயம்": "Chinna Vengayam",
   "உருளைக்கிழங்கு": "Potato",
   "கத்திரிக்காய்": "Brinjal",
   "முருங்கைக்காய்": "Drumstick",

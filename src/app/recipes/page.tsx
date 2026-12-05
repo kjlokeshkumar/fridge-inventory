@@ -1954,7 +1954,7 @@ ${groceryList}
     tomato: ['tomato', 'thakkali', 'takkali', 'தக்காளி'],
     thakkali: ['tomato', 'thakkali', 'takkali', 'தக்காளி'],
     தக்காளி: ['tomato', 'thakkali', 'தக்காளி'],
-    onion: ['onion', 'kando', 'kandha', 'shallots', 'vengayam', 'வெங்காயம்', 'கந்தா'],
+    onion: ['onion', 'kando', 'kandha', 'chinna vengayam', 'vengayam', 'வெங்காயம்', 'கந்தா'],
     kando: ['onion', 'kando', 'kandha', 'வெங்காயம்'],
     vengayam: ['onion', 'vengayam', 'வெங்காயம்'],
     வெங்காயம்: ['onion', 'vengayam', 'வெங்காயம்'],

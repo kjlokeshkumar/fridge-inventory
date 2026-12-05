@@ -645,7 +645,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "bhurkoUsed": "Ounty Bhurko (contains roasted raw rice & urad dal that thicken the gravy naturally)",
     "processSteps": [
-      "Chop or puree 3–4 ripe tomatoes (Takkali) and finely slice 1 medium onion (or 8 shallots) and 1 slit green chilli.",
+      "Chop or puree 3–4 ripe tomatoes (Takkali) and finely slice 1 medium onion (or 8 chinna vengayam) and 1 slit green chilli.",
       "Whisk 3–4 tsp of Ounty Bhurko into 1.5 cups of water (or thin tamarind extract) until lump-free.",
       "Heat 2 tbsp sesame oil in a kadai; splutter mustard seeds, urad dal, hing, and fresh curry leaves.",
       "Sauté sliced onions and green chilli until golden, then add tomatoes and salt; cook until mushy and oil separates.",
@@ -677,10 +677,10 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     ],
     "bhurkoUsed": "Ounty Bhurko",
     "processSteps": [
-      "Peel 50–60g of whole garlic cloves (Losan) and 10–12 small shallots.",
+      "Peel 50–60g of whole garlic cloves (Losan) and 10–12 small chinna vengayam.",
       "Extract 1.5 cups of tamarind juice and mix in 3 tbsp Ounty Bhurko and salt.",
       "Heat 4 tbsp gingelly oil in a heavy pan; crackle mustard seeds, fenugreek seeds, urad dal, hing, and curry leaves.",
-      "Add the whole garlic cloves and shallots; slow-roast in the sesame oil for 4–5 minutes until the garlic turns golden and aromatic, then sauté 1 chopped tomato.",
+      "Add the whole garlic cloves and chinna vengayam; slow-roast in the sesame oil for 4–5 minutes until the garlic turns golden and aromatic, then sauté 1 chopped tomato.",
       "Pour in the tamarind-Ounty Bhurko mixture and simmer on low heat for 12–15 minutes with a pinch of jaggery until dark, thick, and sesame oil floats on top."
     ]
   },
@@ -710,7 +710,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "bhurkoUsed": "Ounty Bhurko",
     "processSteps": [
       "Use 2 cups of traditional soured/fermented drained rice starch water (Koduk / Pulicha Kanji) and whisk in 1.5 tbsp Ounty Bhurko, turmeric, and salt.",
-      "Heat sesame oil in a pot; temper mustard seeds, fenugreek, cumin, crushed garlic, slit green chillies, chopped shallots, and curry leaves.",
+      "Heat sesame oil in a pot; temper mustard seeds, fenugreek, cumin, crushed garlic, slit green chillies, chopped chinna vengayam, and curry leaves.",
       "Pour in the seasoned Koduk (fermented rice water) and simmer gently on medium-low flame for 8–10 minutes until velvety and aromatic.",
       "Traditionally served hot with Polte Bhajji (mashed greens), Polte Kennu (roasted beans), or crispy fried fish (Bhunje Kodhi)."
     ]
@@ -1221,7 +1221,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "bhurkoUsed": "Sambar Bhurko",
     "processSteps": [
       "Pressure cook Toor Dal with turmeric and a drop of oil until soft and mash well.",
-      "Boil drumstick pieces (Sengu), quartered brinjals (Vangi), cubed potatoes (Batata), shallots, and tomatoes in water with turmeric and salt.",
+      "Boil drumstick pieces (Sengu), quartered brinjals (Vangi), cubed potatoes (Batata), chinna vengayam, and tomatoes in water with turmeric and salt.",
       "Add tamarind extract and 2 tbsp Sourashtra Sambar Bhurko; boil for 6–8 minutes.",
       "Stir in mashed Toor Dal, simmer 5 minutes, and finish with a mustard, cumin, fenugreek, hing, and curry leaf tempering in ghee/oil."
     ]
@@ -1331,8 +1331,8 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Salt (Mhoda Meet)"
     ],
     "processSteps": [
-      "Cut 500g Mutton (Chaino / Mansa) into bite-sized pieces; slice 1/2 cup fresh coconut into thin bite-sized bits and slice 10 small shallots.",
-      "In a pressure cooker, combine washed mutton, sliced shallots, broken dry red chillies, 1.5 tsp cumin seeds, coconut bits, curry leaves, salt, and 1 cup water.",
+      "Cut 500g Mutton (Chaino / Mansa) into bite-sized pieces; slice 1/2 cup fresh coconut into thin bite-sized bits and slice 10 small chinna vengayam.",
+      "In a pressure cooker, combine washed mutton, sliced chinna vengayam, broken dry red chillies, 1.5 tsp cumin seeds, coconut bits, curry leaves, salt, and 1 cup water.",
       "Pressure cook for 5 whistles until mutton is tender and the coconut bits absorb the savory mutton juices.",
       "Open the cooker and simmer on medium-high flame until all moisture evaporates and the mutton roasts in its own rendered fat.",
       "Toss in 1.25 tsp freshly crushed black pepper powder and fresh curry leaves; roast for 2 minutes and serve with Ambat Bhaath or Joman Pilchar."
@@ -1369,7 +1369,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "processSteps": [
       "Pressure cook 500g bone-in Mutton with turmeric, ginger-garlic paste, salt, and 1.5 cups water for 5–6 whistles.",
       "Heat 3 tbsp gingelly oil in a heavy pot; temper fennel seeds, cinnamon, cloves, and curry leaves.",
-      "Sauté 15 chopped shallots, 8 crushed garlic cloves, ginger-garlic paste, and 2 chopped tomatoes until mushy.",
+      "Sauté 15 chopped chinna vengayam, 8 crushed garlic cloves, ginger-garlic paste, and 2 chopped tomatoes until mushy.",
       "Add 3 tbsp Sourashtra Ounty Bhurko (and 2 tbsp ground coconut-fennel-pepper paste if desired) along with the cooked mutton and bone stock.",
       "Simmer on low flame for 12–15 minutes until oil separates into a rich, aromatic Chaino Kolkar."
     ]
@@ -1442,7 +1442,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "id": "meen-karuvadu-kodhi",
     "youtubeUrl": "https://www.youtube.com/watch?v=CHC1Vv5cZPQ",
     "name": "Sourashtra Meen Kodhi (Fish Ounty)",
-    "englishSubtitle": "Tangy Tamarind, Shallot & Whole Garlic Fresh Fish Curry",
+    "englishSubtitle": "Tangy Tamarind, Chinna Vengayam & Whole Garlic Fresh Fish Curry",
     "sourceAttribution": "Sourashtra Samayal YouTube / Cook Book Jaleela",
     "category": "Non-Veg Ounty, Chaino & Kodhi",
     "dietaryType": "Non-Veg",
@@ -1465,7 +1465,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "processSteps": [
       "Clean 500g fresh Fish steaks. Extract 1.5 cups tamarind juice and mix with 3 tsp Ounty Bhurko and turmeric.",
       "Heat 4 tbsp gingelly oil in a clay pot or pan; temper mustard seeds, cumin, and fenugreek seeds (Methi) with fresh curry leaves.",
-      "Sauté 12–15 peeled shallots and 10 whole garlic cloves until golden, then cook 2 chopped tomatoes until pulpy.",
+      "Sauté 12–15 peeled chinna vengayam and 10 whole garlic cloves until golden, then cook 2 chopped tomatoes until pulpy.",
       "Pour in the spiced tamarind mixture and boil for 10 minutes until the raw smell disappears and sesame oil floats.",
       "Gently slide in the fish pieces and simmer on low heat for 5 minutes until flaky. Garnish with coriander."
     ]
@@ -1474,7 +1474,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "id": "karuvadu-kodhi",
     "youtubeUrl": "https://www.youtube.com/watch?v=CHC1Vv5cZPQ",
     "name": "Sourashtra Karuvadu Kodhi",
-    "englishSubtitle": "Tangy Tamarind, Shallot & Whole Garlic Dry Fish Curry",
+    "englishSubtitle": "Tangy Tamarind, Chinna Vengayam & Whole Garlic Dry Fish Curry",
     "sourceAttribution": "Sourashtra Samayal YouTube / Cook Book Jaleela",
     "category": "Non-Veg Ounty, Chaino & Kodhi",
     "dietaryType": "Non-Veg",
@@ -1497,7 +1497,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "bhurkoUsed": "Ounty Bhurko",
     "processSteps": [
       "Soak 100g Karuvadu dry fish in warm water for 15 minutes, scrub clean, and rinse thoroughly.",
-      "Heat 4 tbsp gingelly oil; temper mustard seeds, cumin, and fenugreek seeds (Methi) with curry leaves, then sauté shallots, whole garlic cloves, and tomatoes.",
+      "Heat 4 tbsp gingelly oil; temper mustard seeds, cumin, and fenugreek seeds (Methi) with curry leaves, then sauté chinna vengayam, whole garlic cloves, and tomatoes.",
       "Pour in 1.5 cups tamarind juice mixed with 3 tsp Ounty Bhurko and turmeric; boil 10 minutes until sesame oil floats.",
       "Add the cleaned dry fish pieces and simmer on low heat for 6–8 minutes until tender and aromatic."
     ]
@@ -1561,7 +1561,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "bhurkoUsed": "Ounty Bhurko",
     "processSteps": [
       "Mix 1 cup gram flour (besan) with turmeric, chili powder, crushed fennel, and water into a thick paste; steam for 12 minutes, cool, and slice into diamond pieces.",
-      "Heat sesame oil in a kadai; temper with fennel seeds, cinnamon, curry leaves, and sauté sliced shallots and ginger-garlic paste.",
+      "Heat sesame oil in a kadai; temper with fennel seeds, cinnamon, curry leaves, and sauté sliced chinna vengayam and ginger-garlic paste.",
       "Add chopped tomatoes, turmeric, salt, and 2 tbsp Ounty Bhurko; cook until the masala releases oil.",
       "Add 1.5 cups water, simmer the gravy for 6 minutes, gently slide in the steamed besan diamond cubes, and let simmer for 4 minutes until they soak the spicy flavors."
     ]
@@ -1617,7 +1617,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "bhurkoUsed": "Ounty Bhurko",
     "processSteps": [
       "Dry roast 1.5 tsp fenugreek seeds until deep reddish-brown and aromatic; grind into a fragrant powder.",
-      "Heat 3 tbsp gingelly oil in a clay pot; splutter mustard seeds, hing, whole garlic cloves, shallots, and curry leaves.",
+      "Heat 3 tbsp gingelly oil in a clay pot; splutter mustard seeds, hing, whole garlic cloves, chinna vengayam, and curry leaves.",
       "Add chopped tomato, turmeric, salt, and 2 tbsp Ounty Bhurko; sauté until oil glistens.",
       "Pour in thick tamarind extract and 1 cup water; simmer for 10 minutes until reduced and thick.",
       "Stir in the roasted fenugreek powder right before turning off the stove for an unforgettable digestive aroma."
@@ -1646,7 +1646,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "bhurkoUsed": "Ounty Bhurko or Sambar Bhurko",
     "processSteps": [
       "Pressure-cook 1/2 cup toor dal with turmeric and a drop of castor oil until creamy; mash well.",
-      "Boil shallots and tomatoes in tamarind water with 2 tbsp Ounty Bhurko and salt for 8 minutes.",
+      "Boil chinna vengayam and tomatoes in tamarind water with 2 tbsp Ounty Bhurko and salt for 8 minutes.",
       "Stir in the mashed toor dal and simmer for 5 minutes until balanced and velvety.",
       "Temper with mustard seeds, cumin, hing, and curry leaves in pure ghee and stir into the bubbling dal gravy."
     ]
@@ -1688,13 +1688,13 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Curry Leaves"
     ],
     "pantryAdditives": [
-      "Shallots / Small Onions (1 cup, peeled)",
+      "Chinna Vengayam / Small Onions (1 cup, peeled)",
       "Dry Red Chillies (5–6)",
       "Tamarind (small piece)",
       "Sesame Oil, Mustard Seeds & Salt (Mhoda Meet)"
     ],
     "processSteps": [
-      "Sauté shallots and dry red chillies in sesame oil until translucent.",
+      "Sauté chinna vengayam and dry red chillies in sesame oil until translucent.",
       "Grind with tamarind and salt into a coarse paste, then dilute with water to a pouring consistency.",
       "Finish with a sizzling mustard seed and curry leaf tempering in gingelly oil."
     ]

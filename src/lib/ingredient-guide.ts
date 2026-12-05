@@ -197,7 +197,7 @@ export const INGREDIENT_VISUAL_GUIDE: Record<string, IngredientVisualInfo> = {
     culinaryUse: 'Core vegetable in sambar, aviyal, poriyal, and sweet halwa.'
   },
   'onion': {
-    name: 'Red Onions / Shallots (Kando / Vengayam)',
+    name: 'Red Onions / Chinna Vengayam (Kando / Vengayam)',
     tamilName: 'வெங்காயம் / சின்ன வெங்காயம்',
     visualCue: 'Diced translucent layers with magenta-pink outer skin and juicy crisp bite.',
     visualDifferenceNote: 'vs. Cabbage: Multi-layered bulb that caramelizes into rich golden sweetness when sauteed in oil.',

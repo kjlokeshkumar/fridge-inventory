@@ -41,7 +41,7 @@ const SOURASHTRA_TERM_MAP: Record<string, string> = {
   brinjal: 'Brinjal / Eggplant (Vangi) - 250g',
   eggplant: 'Brinjal / Eggplant (Vangi) - 250g',
   potato: 'Potato (Batata) - 200g',
-  onion: 'Onion / Shallots (Kando) - 150g',
+  onion: 'Onion / Chinna Vengayam (Kando) - 150g',
   drumstick: 'Drumstick (Sengu) - 150g',
   beans: 'Beans / Butter Beans (Jinnavara) - 150g',
   'butter beans': 'Butter Beans (Beans) - 150g',
