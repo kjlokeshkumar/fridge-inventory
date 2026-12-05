@@ -81,6 +81,7 @@ function getCheckedItemsKey(plan: WeeklyShoppingDay[]): string {
     day.isoDate || day.dayName,
     day.breakfast?.comboId || day.breakfast?.primaryRecipe?.title || '',
     day.lunch?.comboId || day.lunch?.primaryRecipe?.title || '',
+    day.eveningSnack?.comboId || day.eveningSnack?.primaryRecipe?.title || '',
     day.dinner?.comboId || day.dinner?.primaryRecipe?.title || ''
   ].join(':')).join('|');
   return `checkedWeeklyShoppingItemsV1:${signature || 'no-plan'}`;

@@ -150,6 +150,7 @@ export interface WeeklyShoppingDay {
   dayName: string;
   breakfast?: WeeklyShoppingCombo;
   lunch?: WeeklyShoppingCombo;
+  eveningSnack?: WeeklyShoppingCombo;
   dinner?: WeeklyShoppingCombo;
 }
 
@@ -405,7 +406,7 @@ export function calculateWeeklyShopping(
   const pantryNeeded = new Set<string>();
 
   for (const day of plan) {
-    for (const combo of [day.breakfast, day.lunch, day.dinner]) {
+    for (const combo of [day.breakfast, day.lunch, day.eveningSnack, day.dinner]) {
       if (!combo) continue;
 
       for (const recipe of [combo.primaryRecipe, combo.secondaryRecipe]) {

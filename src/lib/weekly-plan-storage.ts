@@ -1,6 +1,6 @@
 import type { WeeklyShoppingDay } from '@/lib/weekly-shopping';
 
-export const CURRENT_WEEKLY_PLAN_KEY = 'currentSourashtraWeeklyCombosV4';
+export const CURRENT_WEEKLY_PLAN_KEY = 'currentSourashtraWeeklyCombosV5';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -24,7 +24,7 @@ function isCombo(value: unknown): boolean {
 
 function isWeeklyDay(value: unknown): value is WeeklyShoppingDay {
   if (!isRecord(value) || typeof value.dayName !== 'string') return false;
-  return ['breakfast', 'lunch', 'dinner'].every((key) => {
+  return ['breakfast', 'lunch', 'eveningSnack', 'dinner'].every((key) => {
     const combo = value[key];
     return combo === undefined || isCombo(combo);
   });

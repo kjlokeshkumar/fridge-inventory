@@ -255,10 +255,12 @@ interface DayMealPlan {
   isoDate: string;
   breakfast: MealCombo;
   lunch: MealCombo;
+  eveningSnack: MealCombo;
   dinner: MealCombo;
   pinnedSlots: {
     breakfast: boolean;
     lunch: boolean;
+    eveningSnack: boolean;
     dinner: boolean;
   };
 }
@@ -380,11 +382,11 @@ function findRecipeByKeywords(catalog: Recipe[], keywords: string[], fallbackInd
   return catalog[fallbackIndex % catalog.length];
 }
 
-// Curated Authentic Sourashtra Breakfast, Lunch, and Dinner Combinations
+// Curated Authentic Sourashtra Breakfast, Lunch, Evening Snacks, and Dinner Combinations
 // primaryKeys -> Main Dish Recipe; secondaryKeys -> Paired Side / Accompaniment Recipe
 function buildAuthenticSourashtraCombos(catalog: Recipe[]) {
   if (!catalog || catalog.length === 0) {
-    return { breakfastCombos: [], lunchCombos: [], dinnerCombos: [] };
+    return { breakfastCombos: [], lunchCombos: [], eveningSnackCombos: [], dinnerCombos: [] };
   }
 
   const hasNonVeg = catalog.some(
@@ -427,14 +429,6 @@ function buildAuthenticSourashtraCombos(catalog: Recipe[]) {
       pairingTraditionNote: 'Traditional Madurai temple & household breakfast—soft tangy Dhowra Pongal paired with nutty roasted gram thuvaiyal.',
       primaryKeys: ['Dhowra Pongal', 'Muddha Ambatbath', 'Puli Pongal'],
       secondaryKeys: ['Paruppu Thuvaiyal', 'Chenna Dal', 'Bela chutney']
-    },
-    {
-      comboId: 'bf-loni-karupatti-appam-kandha',
-      mainDishTitle: 'Loni Appam / Madurai Karupatti Appam (Palm Jaggery & Butter Appam)',
-      pairedWithTitle: 'Savory Kara Appam & Kandha Chutney (Madurai Thanni Onion-Tomato Chutney)',
-      pairingTraditionNote: 'Famous Sourashtra morning street-style sweet & savory breakfast platter.',
-      primaryKeys: ['loni-karupatti-appam', 'Karuppatti appam', 'Sourashtra Appam'],
-      secondaryKeys: ['Kandha Chutney', 'Thakkali Chutney']
     },
     {
       comboId: 'bf-kenni-paes-pudina-losto',
@@ -581,16 +575,60 @@ function buildAuthenticSourashtraCombos(catalog: Recipe[]) {
         }
   ];
 
-  // 3. AUTHENTIC DINNER / EVENING TIFFIN COMBINATIONS
-  const dinnerBlueprints = [
+  // 3. AUTHENTIC EVENING SNACKS COMBINATIONS
+  const eveningSnackBlueprints = [
     {
-      comboId: 'dn-pangarapaan-nalar-bhairi-chenna',
-      mainDishTitle: 'Pangarapaan Bhairi (Herbal Greens Fritters) & Nalar Bhairi (Crispy Coconut Rice Fritters)',
-      pairedWithTitle: 'Chenna Bhurko (Spicy Roasted Gram Podi) & Thakkali Chutni',
-      pairingTraditionNote: 'Iconic Sourashtra evening street-food tiffin—puffed crispy rice-and-greens Bhairi dipped in nutty Chenna Bhurko.',
+      comboId: 'sn-pangarapaan-bhairi-chenna',
+      mainDishTitle: 'Pangarapaan Bhairi (Herbal Greens Rice Vadai)',
+      pairedWithTitle: 'Kandha Chutney (Madurai Thanni Chutney) & Alla Chutni',
+      pairingTraditionNote: 'Iconic Sourashtra evening street-food tiffin—puffed crispy rice-and-greens Bhairi served hot with spicy chutney.',
       primaryKeys: ['pangarapaan-nalar-bhairi', 'Pangarappan Bhairi'],
-      secondaryKeys: ['Thakkali Chutney', 'Kandha Chutney']
+      secondaryKeys: ['Kandha Chutney', 'Alla Chutni']
     },
+    {
+      comboId: 'sn-nalar-bhairi-alla',
+      mainDishTitle: 'Nalar Bhairi (Crispy Coconut Rice Fritters)',
+      pairedWithTitle: 'Alla Chutni (Ginger Chutney) & Thakkali Ounty',
+      pairingTraditionNote: 'Crispy Madurai tea-time coconut rice fritters paired with fiery-sweet ginger chutney.',
+      primaryKeys: ['nalar-bhairi', 'Nalar Bhairi'],
+      secondaryKeys: ['Alla Chutni', 'Thakkali Ounty']
+    },
+    {
+      comboId: 'sn-loni-karupatti-appam',
+      mainDishTitle: 'Loni Appam (Madurai Karupatti Palm Jaggery Appam)',
+      pairedWithTitle: 'Kandha Chutney (Madurai Thanni Chutney)',
+      pairingTraditionNote: 'Traditional evening sweet karupatti appam balanced with spicy Madurai thanni chutney.',
+      primaryKeys: ['loni-karupatti-appam', 'Karuppatti appam', 'Loni Appam'],
+      secondaryKeys: ['Kandha Chutney', 'Alla Chutni']
+    },
+    {
+      comboId: 'sn-thengai-pooranam-dhowlo',
+      mainDishTitle: 'Thengai Pooranam Dhowlo (Sweet Coconut-Jaggery Kozhukattai)',
+      pairedWithTitle: 'Sourashtra Kothmir Losto',
+      pairingTraditionNote: 'Warm steamed rice dumplings stuffed with fresh grated coconut and jaggery for evening tea time.',
+      primaryKeys: ['thengai-pooranam-dhowlo', 'Pooranam Dhowlo', 'Kozhukattai'],
+      secondaryKeys: ['Kothmir Losto', 'Pudina Losto']
+    },
+    {
+      comboId: 'sn-serki-bhaath-evening',
+      mainDishTitle: 'Serki Bhaath (Cottonseed-Milk & Palm Jaggery Sweet Rice)',
+      pairedWithTitle: 'Nellika Rubbin (Spiced Gooseberry Relish)',
+      pairingTraditionNote: 'Nourishing evening heritage treat featuring Paruthi Paal (cottonseed milk) and palm jaggery.',
+      primaryKeys: ['serki-bhaath-gullu-pongal', 'Serki Bhaath'],
+      secondaryKeys: ['nellika-rubbin', 'Pudina Losto']
+    },
+    {
+      comboId: 'sn-gullu-pongal-evening',
+      mainDishTitle: 'Gullu Pongal (Sweet Jaggery & Moong Dal Pongal)',
+      pairedWithTitle: 'Vangi Budith (Brinjal Chutney)',
+      pairingTraditionNote: 'Warm cardamom-ghee jaggery pongal enjoyed as an evening snack.',
+      primaryKeys: ['gullu-pongal', 'Gullu Pongal'],
+      secondaryKeys: ['vangi-budith', 'Alla Chutni']
+    }
+  ];
+
+  // 4. AUTHENTIC DINNER COMBINATIONS
+  const dinnerBlueprints = [
     {
       comboId: 'dn-chappathi-nalar-doodh-ounty',
       mainDishTitle: 'Soft Phulka / Chappathi & Idiyappam (String Hoppers)',
@@ -598,14 +636,6 @@ function buildAuthenticSourashtraCombos(catalog: Recipe[]) {
       pairingTraditionNote: 'Mild, aromatic coconut-milk curry that pairs effortlessly with evening chappathi, appam, or idiyappam.',
       primaryKeys: ['__PHULKA_IDIYAPPAM__'],
       secondaryKeys: ['Nalar Doodh Ounty', 'Thengai Paal Kulambu']
-    },
-    {
-      comboId: 'dn-sevi-doodhum-panim-dhowlo',
-      mainDishTitle: 'Sevi / Doodhum Dhowlo (Creamy Milk Rice Dumplings)',
-      pairedWithTitle: 'Savory Panim Dhowlo (Steamed Salted Dumplings) & Kothmir Chutni',
-      pairingTraditionNote: 'Traditional Sourashtra steamed rice-flour dumpling duo—one simmered in cardamom milk and one tempered with mustard and sesame.',
-      primaryKeys: ['Doodhum Dhowlo', 'Paal Kolukattai'],
-      secondaryKeys: ['Panim Dhowlo', 'Neer Kolukattai']
     },
     {
       comboId: 'dn-thakkali-pongal-raita',
@@ -622,14 +652,6 @@ function buildAuthenticSourashtraCombos(catalog: Recipe[]) {
       pairingTraditionNote: 'Light, digestible evening tiffin pairing fluffy kal dosas with lentil-based Bela Ounty.',
       primaryKeys: ['__PHALAR_DIIDO__'],
       secondaryKeys: ['Bela Ounty', 'Paruppu Kulambu']
-    },
-    {
-      comboId: 'dn-serki-bhaath-thengai-dhowlo',
-      mainDishTitle: 'Serki Bhaath (Traditional Cottonseed-Milk & Palm Jaggery Rice)',
-      pairedWithTitle: 'Thengai Pooranam Dhowlo (Sweet Coconut-Jaggery Kozhukattai)',
-      pairingTraditionNote: 'Nourishing evening heritage meal featuring Paruthi Paal (cottonseed milk) & palm jaggery.',
-      primaryKeys: ['serki-bhaath-gullu-pongal', 'Serki Bath'],
-      secondaryKeys: ['Sourashtra Dhowlo', 'Kozhukattai']
     },
     {
       comboId: 'dn-chappathi-meal-maker-ambat',
@@ -664,6 +686,7 @@ function buildAuthenticSourashtraCombos(catalog: Recipe[]) {
 
   const breakfastCombos: MealCombo[] = breakfastBlueprints.map(mapBlueprint);
   const lunchCombos: MealCombo[] = lunchBlueprints.map(mapBlueprint);
+  const eveningSnackCombos: MealCombo[] = eveningSnackBlueprints.map(mapBlueprint);
   const dinnerCombos: MealCombo[] = dinnerBlueprints.map(mapBlueprint);
 
   const cleanDishTitle = (raw: string): string => {
@@ -756,6 +779,7 @@ function buildAuthenticSourashtraCombos(catalog: Recipe[]) {
   const seenComboIds = new Set<string>([
     ...breakfastCombos.map((c) => c.comboId),
     ...lunchCombos.map((c) => c.comboId),
+    ...eveningSnackCombos.map((c) => c.comboId),
     ...dinnerCombos.map((c) => c.comboId)
   ]);
 
@@ -769,23 +793,34 @@ function buildAuthenticSourashtraCombos(catalog: Recipe[]) {
     const rasam1 = pilcharsAndBroths[idx % Math.max(1, pilcharsAndBroths.length)] || catalog[(idx + 11) % catalog.length];
     const gravy1 = ountiesAndGravies[idx % Math.max(1, ountiesAndGravies.length)] || catalog[(idx + 17) % catalog.length];
 
+    const isEveningSnackOnly =
+      titleLow.includes('bhairi') ||
+      titleLow.includes('loni appam') ||
+      titleLow.includes('karupatti appam') ||
+      titleLow.includes('dhowlo') ||
+      titleLow.includes('kolukattai') ||
+      titleLow.includes('kozhukattai') ||
+      titleLow.includes('gullu pongal') ||
+      titleLow.includes('serki bhaath');
+
     // 1. Dynamic Breakfast Combinations (Only genuine morning tiffins + Paired Chutney or Ounty)
     if (
-      titleLow.includes('pongal') ||
-      titleLow.includes('upma') ||
-      titleLow.includes('kichadi') ||
-      titleLow.includes('kanji') ||
-      titleLow.includes('paes') ||
-      titleLow.includes('dosai') ||
-      titleLow.includes('dosa') ||
-      titleLow.includes('diido') ||
-      titleLow.includes('idli') ||
-      titleLow.includes('phalar') ||
-      titleLow.includes('poori') ||
-      titleLow.includes('paniyaram') ||
-      titleLow.includes('appam') ||
-      titleLow.includes('idiyappam') ||
-      titleLow.includes('adai')
+      !isEveningSnackOnly &&
+      (titleLow.includes('pongal') ||
+        titleLow.includes('upma') ||
+        titleLow.includes('kichadi') ||
+        titleLow.includes('kanji') ||
+        titleLow.includes('paes') ||
+        titleLow.includes('dosai') ||
+        titleLow.includes('dosa') ||
+        titleLow.includes('diido') ||
+        titleLow.includes('idli') ||
+        titleLow.includes('phalar') ||
+        titleLow.includes('poori') ||
+        titleLow.includes('paniyaram') ||
+        titleLow.includes('appam') ||
+        titleLow.includes('idiyappam') ||
+        titleLow.includes('adai'))
     ) {
       const cid = `bf-dyn-${r.id || idx}`;
       if (!seenComboIds.has(cid)) {
@@ -867,22 +902,35 @@ function buildAuthenticSourashtraCombos(catalog: Recipe[]) {
       }
     }
 
-    // 3. Dynamic Dinner / Evening Tiffin Combinations
+    // 3. Dynamic Evening Snacks Combinations (Bhairi, Loni Appam, Dhowlo, Sweet Pongal/Serki)
+    if (isEveningSnackOnly) {
+      const cid = `sn-dyn-${r.id || idx}`;
+      if (!seenComboIds.has(cid)) {
+        seenComboIds.add(cid);
+        eveningSnackCombos.push({
+          comboId: cid,
+          mainDishTitle: cleanMain,
+          pairedWithTitle: cleanDishTitle(side1.title),
+          pairingTraditionNote: 'Traditional Sourashtra evening snack pairing.',
+          primaryRecipe: r,
+          secondaryRecipe: side1
+        });
+      }
+    }
+
+    // 4. Dynamic Dinner Combinations (excluding evening snacks)
     if (
-      titleLow.includes('bhairi') ||
-      titleLow.includes('dhowlo') ||
-      titleLow.includes('kolukattai') ||
-      titleLow.includes('kozhukattai') ||
-      titleLow.includes('chappathi') ||
-      titleLow.includes('chapati') ||
-      titleLow.includes('parotta') ||
-      titleLow.includes('kurma') ||
-      titleLow.includes('idiyappam') ||
-      titleLow.includes('sevai') ||
-      titleLow.includes('adai') ||
-      titleLow.includes('oothappam') ||
-      titleLow.includes('uttapam') ||
-      titleLow.includes('pongal')
+      !isEveningSnackOnly &&
+      (titleLow.includes('chappathi') ||
+        titleLow.includes('chapati') ||
+        titleLow.includes('parotta') ||
+        titleLow.includes('kurma') ||
+        titleLow.includes('idiyappam') ||
+        titleLow.includes('sevai') ||
+        titleLow.includes('adai') ||
+        titleLow.includes('oothappam') ||
+        titleLow.includes('uttapam') ||
+        titleLow.includes('pongal'))
     ) {
       const cid = `dn-dyn-${r.id || idx}`;
       if (!seenComboIds.has(cid)) {
@@ -892,7 +940,7 @@ function buildAuthenticSourashtraCombos(catalog: Recipe[]) {
           comboId: cid,
           mainDishTitle: isGravy ? 'Soft Phulka / Chappathi & Steamed Idiyappam' : cleanMain,
           pairedWithTitle: isGravy ? cleanMain : `${cleanDishTitle(gravy1.title)} / ${cleanDishTitle(side1.title)}`,
-          pairingTraditionNote: 'Wholesome Sourashtra evening tiffin combination.',
+          pairingTraditionNote: 'Wholesome Sourashtra dinner combination.',
           primaryRecipe: isGravy ? PHULKA_IDIYAPPAM_BASE_RECIPE : r,
           secondaryRecipe: isGravy ? r : side1
         });
@@ -903,6 +951,7 @@ function buildAuthenticSourashtraCombos(catalog: Recipe[]) {
   return {
     breakfastCombos,
     lunchCombos,
+    eveningSnackCombos,
     dinnerCombos
   };
 }
@@ -949,6 +998,7 @@ function getPlanCheckedKey(plan: DayMealPlan[]): string {
     day.isoDate || day.dayName,
     day.breakfast?.comboId || day.breakfast?.primaryRecipe?.title || '',
     day.lunch?.comboId || day.lunch?.primaryRecipe?.title || '',
+    day.eveningSnack?.comboId || day.eveningSnack?.primaryRecipe?.title || '',
     day.dinner?.comboId || day.dinner?.primaryRecipe?.title || ''
   ].join(':')).join('|');
   return `checkedWeeklyShoppingItemsV1:${signature || 'no-plan'}`;
@@ -1060,7 +1110,7 @@ export default function RecipesPage() {
     let authChangeVersion = 0;
 
     const restoreWeeklyPlan = () => {
-      const savedPlan = localStorage.getItem('pinnedSourashtraWeeklyCombosV3');
+      const savedPlan = localStorage.getItem('pinnedSourashtraWeeklyCombosV4');
       if (savedPlan) {
         try {
           const parsed = JSON.parse(savedPlan);
@@ -1300,7 +1350,7 @@ export default function RecipesPage() {
     persistPinnedPlan = isWeekPinned
   ) => {
     if (!catalog || catalog.length === 0) return;
-    const { breakfastCombos, lunchCombos, dinnerCombos } = buildAuthenticSourashtraCombos(catalog);
+    const { breakfastCombos, lunchCombos, eveningSnackCombos, dinnerCombos } = buildAuthenticSourashtraCombos(catalog);
     if (breakfastCombos.length === 0) return;
 
     const upcomingDays = getUpcoming7Days();
@@ -1320,6 +1370,12 @@ export default function RecipesPage() {
         prevUnpinnedIds.add(day.lunch.comboId);
       }
 
+      if (day?.pinnedSlots?.eveningSnack && day.eveningSnack?.comboId) {
+        usedComboIds.add(day.eveningSnack.comboId);
+      } else if (day?.eveningSnack?.comboId) {
+        prevUnpinnedIds.add(day.eveningSnack.comboId);
+      }
+
       if (day?.pinnedSlots?.dinner && day.dinner?.comboId) {
         usedComboIds.add(day.dinner.comboId);
       } else if (day?.dinner?.comboId) {
@@ -1330,6 +1386,7 @@ export default function RecipesPage() {
     // Keep curated signature order on initial load (seedVal === 0), and shuffle on Regenerate / Resample (seedVal > 0)
     const shuffledBreakfast = seedVal === 0 ? breakfastCombos : seededShufflePool(breakfastCombos, seedVal * 13 + 1);
     const shuffledLunch = seedVal === 0 ? lunchCombos : seededShufflePool(lunchCombos, seedVal * 29 + 7);
+    const shuffledEveningSnacks = seedVal === 0 ? eveningSnackCombos : seededShufflePool(eveningSnackCombos, seedVal * 37 + 11);
     const shuffledDinner = seedVal === 0 ? dinnerCombos : seededShufflePool(dinnerCombos, seedVal * 47 + 19);
 
     const pickUniqueCombo = (pool: MealCombo[], fallbackIdx: number): MealCombo => {
@@ -1365,6 +1422,11 @@ export default function RecipesPage() {
           ? prevDay.lunch
           : pickUniqueCombo(shuffledLunch, idx);
 
+      const sn =
+        (preserveWholeWeekPin || prevDay?.pinnedSlots?.eveningSnack) && prevDay?.eveningSnack?.mainDishTitle
+          ? prevDay.eveningSnack
+          : pickUniqueCombo(shuffledEveningSnacks, idx);
+
       const dn =
         (preserveWholeWeekPin || prevDay?.pinnedSlots?.dinner) && prevDay?.dinner?.mainDishTitle
           ? prevDay.dinner
@@ -1377,10 +1439,12 @@ export default function RecipesPage() {
         isoDate: dayMeta.isoDate,
         breakfast: bf,
         lunch: ln,
+        eveningSnack: sn,
         dinner: dn,
         pinnedSlots: {
           breakfast: Boolean(prevDay?.pinnedSlots?.breakfast),
           lunch: Boolean(prevDay?.pinnedSlots?.lunch),
+          eveningSnack: Boolean(prevDay?.pinnedSlots?.eveningSnack),
           dinner: Boolean(prevDay?.pinnedSlots?.dinner)
         }
       };
@@ -1389,7 +1453,7 @@ export default function RecipesPage() {
     setWeeklyPlan(newPlan);
     saveCurrentWeeklyPlan(newPlan);
     if (persistPinnedPlan) {
-      localStorage.setItem('pinnedSourashtraWeeklyCombosV3', JSON.stringify(newPlan));
+      localStorage.setItem('pinnedSourashtraWeeklyCombosV4', JSON.stringify(newPlan));
     }
   };
 
@@ -1426,7 +1490,7 @@ export default function RecipesPage() {
       const usingSample = Boolean(data.isUsingSampleBasket) && customItems.length === 0;
       setIsUsingSampleBasket(usingSample);
 
-      const savedPlan = localStorage.getItem('pinnedSourashtraWeeklyCombosV3');
+      const savedPlan = localStorage.getItem('pinnedSourashtraWeeklyCombosV4');
       const currentPlan = readCurrentWeeklyPlan();
       if (isAuthenticatedRef.current && loadedRecipes.length > 0 && (forceResamplePlanner || (!savedPlan && currentPlan.length === 0))) {
         const activeSeed = forceResamplePlanner ? seed : plannerSeed;
@@ -1464,7 +1528,7 @@ export default function RecipesPage() {
     }
 
     if (isWeekPinned) {
-      localStorage.removeItem('pinnedSourashtraWeeklyCombosV3');
+      localStorage.removeItem('pinnedSourashtraWeeklyCombosV4');
       setIsWeekPinned(false);
     }
 
@@ -1477,7 +1541,7 @@ export default function RecipesPage() {
     fetchRecipes(selectedFridgeItems, nextSeed, true, false);
   };
 
-  const toggleSlotPin = (dayIdx: number, slot: 'breakfast' | 'lunch' | 'dinner') => {
+  const toggleSlotPin = (dayIdx: number, slot: 'breakfast' | 'lunch' | 'eveningSnack' | 'dinner') => {
     const updated = weeklyPlan.map((d, i) => {
       if (i !== dayIdx) return d;
       return {
@@ -1491,14 +1555,21 @@ export default function RecipesPage() {
     setWeeklyPlan(updated);
     saveCurrentWeeklyPlan(updated);
     if (isWeekPinned) {
-      localStorage.setItem('pinnedSourashtraWeeklyCombosV3', JSON.stringify(updated));
+      localStorage.setItem('pinnedSourashtraWeeklyCombosV4', JSON.stringify(updated));
     }
   };
 
-  const swapSingleSlot = (dayIdx: number, slot: 'breakfast' | 'lunch' | 'dinner') => {
+  const swapSingleSlot = (dayIdx: number, slot: 'breakfast' | 'lunch' | 'eveningSnack' | 'dinner') => {
     if (recipes.length === 0) return;
-    const { breakfastCombos, lunchCombos, dinnerCombos } = buildAuthenticSourashtraCombos(recipes);
-    const pool = slot === 'breakfast' ? breakfastCombos : slot === 'lunch' ? lunchCombos : dinnerCombos;
+    const { breakfastCombos, lunchCombos, eveningSnackCombos, dinnerCombos } = buildAuthenticSourashtraCombos(recipes);
+    const pool =
+      slot === 'breakfast'
+        ? breakfastCombos
+        : slot === 'lunch'
+        ? lunchCombos
+        : slot === 'eveningSnack'
+        ? eveningSnackCombos
+        : dinnerCombos;
 
     const currentlyUsedIds = new Set(weeklyPlan.map((d) => d[slot]?.comboId));
     const available = pool.filter((c) => !currentlyUsedIds.has(c.comboId));
@@ -1517,16 +1588,16 @@ export default function RecipesPage() {
     setWeeklyPlan(updated);
     saveCurrentWeeklyPlan(updated);
     if (isWeekPinned) {
-      localStorage.setItem('pinnedSourashtraWeeklyCombosV3', JSON.stringify(updated));
+      localStorage.setItem('pinnedSourashtraWeeklyCombosV4', JSON.stringify(updated));
     }
   };
 
   const togglePinEntireWeek = () => {
     if (isWeekPinned) {
-      localStorage.removeItem('pinnedSourashtraWeeklyCombosV3');
+      localStorage.removeItem('pinnedSourashtraWeeklyCombosV4');
       setIsWeekPinned(false);
     } else {
-      localStorage.setItem('pinnedSourashtraWeeklyCombosV3', JSON.stringify(weeklyPlan));
+      localStorage.setItem('pinnedSourashtraWeeklyCombosV4', JSON.stringify(weeklyPlan));
       saveCurrentWeeklyPlan(weeklyPlan);
       setIsWeekPinned(true);
     }
@@ -1551,6 +1622,9 @@ export default function RecipesPage() {
       '',
       `☀️ LUNCH: ${day.lunch?.mainDishTitle} + ${day.lunch?.pairedWithTitle}`,
       day.lunch?.primaryRecipe?.youtubeUrl ? `   YouTube: ${day.lunch.primaryRecipe.youtubeUrl}` : '',
+      '',
+      `☕ EVENING SNACKS: ${day.eveningSnack?.mainDishTitle} + ${day.eveningSnack?.pairedWithTitle}`,
+      day.eveningSnack?.primaryRecipe?.youtubeUrl ? `   YouTube: ${day.eveningSnack.primaryRecipe.youtubeUrl}` : '',
       '',
       `🌙 DINNER: ${day.dinner?.mainDishTitle} + ${day.dinner?.pairedWithTitle}`,
       day.dinner?.primaryRecipe?.youtubeUrl ? `   YouTube: ${day.dinner.primaryRecipe.youtubeUrl}` : '',
@@ -1599,6 +1673,9 @@ export default function RecipesPage() {
       lunch: day.lunch?.mainDishTitle || '',
       l_side: day.lunch?.pairedWithTitle || '',
       l_note: day.lunch?.pairingTraditionNote || '',
+      snack: day.eveningSnack?.mainDishTitle || '',
+      s_side: day.eveningSnack?.pairedWithTitle || '',
+      s_note: day.eveningSnack?.pairingTraditionNote || '',
       dinner: day.dinner?.mainDishTitle || '',
       d_side: day.dinner?.pairedWithTitle || '',
       d_note: day.dinner?.pairingTraditionNote || ''
@@ -1610,7 +1687,7 @@ export default function RecipesPage() {
       serverUrl,
       `Sourashtra_Menu_${day.isoDate || day.dayName}.ics`,
       `Sourashtra Menu (${day.dayName})`,
-      `Breakfast: ${day.breakfast?.mainDishTitle || ''}\nLunch: ${day.lunch?.mainDishTitle || ''}\nDinner: ${day.dinner?.mainDishTitle || ''}`
+      `Breakfast: ${day.breakfast?.mainDishTitle || ''}\nLunch: ${day.lunch?.mainDishTitle || ''}\nEvening Snacks: ${day.eveningSnack?.mainDishTitle || ''}\nDinner: ${day.dinner?.mainDishTitle || ''}`
     );
   };
 
@@ -1626,6 +1703,7 @@ export default function RecipesPage() {
       const mealLines: string[] = [];
       if (day.breakfast) mealLines.push(`🌅 Breakfast: ${day.breakfast.mainDishTitle} + ${day.breakfast.pairedWithTitle}`);
       if (day.lunch) mealLines.push(`☀️ Lunch: ${day.lunch.mainDishTitle} + ${day.lunch.pairedWithTitle}`);
+      if (day.eveningSnack) mealLines.push(`☕ Evening Snacks: ${day.eveningSnack.mainDishTitle} + ${day.eveningSnack.pairedWithTitle}`);
       if (day.dinner) mealLines.push(`🌙 Dinner: ${day.dinner.mainDishTitle} + ${day.dinner.pairedWithTitle}`);
       const descText = mealLines.join('\n');
       const titleText = `🍲 Sourashtra Menu (${day.dayName})`;
@@ -2781,15 +2859,17 @@ ${groceryList}
                   </button>
                 </div>
 
-                {/* Breakfast, Lunch, Dinner Paired Combination Slots */}
-                {(['breakfast', 'lunch', 'dinner'] as const).map((slotKey) => {
+                {/* Breakfast, Lunch, Evening Snacks, Dinner Paired Combination Slots */}
+                {(['breakfast', 'lunch', 'eveningSnack', 'dinner'] as const).map((slotKey) => {
                   const combo = day[slotKey];
-                  const isSlotPinned = day.pinnedSlots[slotKey];
+                  const isSlotPinned = Boolean(day.pinnedSlots?.[slotKey]);
                   const slotIcon =
                     slotKey === 'breakfast'
                       ? `🌅 ${t.breakfast}`
                       : slotKey === 'lunch'
                       ? `☀️ ${t.lunch}`
+                      : slotKey === 'eveningSnack'
+                      ? `☕ ${t.eveningSnack || 'Evening Snacks'}`
                       : `🌙 ${t.dinner}`;
 
                   return (
@@ -2902,10 +2982,11 @@ ${groceryList}
             <table className="print-plan-table">
               <thead>
                 <tr>
-                  <th style={{ width: '15%' }}>{t.printDayCol || 'Day'}</th>
-                  <th style={{ width: '28%' }}>🌅 {t.breakfast}</th>
-                  <th style={{ width: '28%' }}>☀️ {t.lunch}</th>
-                  <th style={{ width: '29%' }}>🌙 {t.dinner}</th>
+                  <th style={{ width: '12%' }}>{t.printDayCol || 'Day'}</th>
+                  <th style={{ width: '22%' }}>🌅 {t.breakfast}</th>
+                  <th style={{ width: '22%' }}>☀️ {t.lunch}</th>
+                  <th style={{ width: '22%' }}>☕ {t.eveningSnack || 'Evening Snacks'}</th>
+                  <th style={{ width: '22%' }}>🌙 {t.dinner}</th>
                 </tr>
               </thead>
               <tbody>
@@ -2925,6 +3006,12 @@ ${groceryList}
                       <div className="print-dish-main">🍽️ {formatDishTitle(safeString(day.lunch?.mainDishTitle), language)}</div>
                       {day.lunch?.secondaryRecipe && (
                         <div className="print-dish-side">+ {formatDishTitle(safeString(day.lunch.pairedWithTitle), language)}</div>
+                      )}
+                    </td>
+                    <td>
+                      <div className="print-dish-main">🍽️ {formatDishTitle(safeString(day.eveningSnack?.mainDishTitle), language)}</div>
+                      {day.eveningSnack?.secondaryRecipe && (
+                        <div className="print-dish-side">+ {formatDishTitle(safeString(day.eveningSnack.pairedWithTitle), language)}</div>
                       )}
                     </td>
                     <td>
@@ -3435,6 +3522,12 @@ ${groceryList}
                     {calendarTargetDay.lunch.mainDishTitle} + {calendarTargetDay.lunch.pairedWithTitle}
                   </div>
                 )}
+                {calendarTargetDay.eveningSnack && (
+                  <div>
+                    <strong>☕ {language === 'Tamil' ? 'மாலை சிற்றுண்டி:' : 'Evening Snacks:'}</strong>{' '}
+                    {calendarTargetDay.eveningSnack.mainDishTitle} + {calendarTargetDay.eveningSnack.pairedWithTitle}
+                  </div>
+                )}
                 {calendarTargetDay.dinner && (
                   <div>
                     <strong>🌙 {language === 'Tamil' ? 'இரவு:' : 'Dinner:'}</strong>{' '}
@@ -3494,7 +3587,7 @@ ${groceryList}
                           lastIcsDownloadUrl,
                           `Sourashtra_Menu_${calendarTargetDay.isoDate || calendarTargetDay.dayName}.ics`,
                           `Sourashtra Menu (${calendarTargetDay.dayName})`,
-                          `Breakfast: ${calendarTargetDay.breakfast?.mainDishTitle || ''}\nLunch: ${calendarTargetDay.lunch?.mainDishTitle || ''}\nDinner: ${calendarTargetDay.dinner?.mainDishTitle || ''}`
+                          `Breakfast: ${calendarTargetDay.breakfast?.mainDishTitle || ''}\nLunch: ${calendarTargetDay.lunch?.mainDishTitle || ''}\nEvening Snacks: ${calendarTargetDay.eveningSnack?.mainDishTitle || ''}\nDinner: ${calendarTargetDay.dinner?.mainDishTitle || ''}`
                         );
                       }}
                     >
@@ -3569,10 +3662,11 @@ ${groceryList}
                 <table className="print-modal-table">
                   <thead>
                     <tr>
-                      <th style={{ width: '18%' }}>{t.printDayCol || 'Day'}</th>
-                      <th style={{ width: '27%' }}>🌅 {t.breakfast}</th>
-                      <th style={{ width: '27%' }}>☀️ {t.lunch}</th>
-                      <th style={{ width: '28%' }}>🌙 {t.dinner}</th>
+                      <th style={{ width: '12%' }}>{t.printDayCol || 'Day'}</th>
+                      <th style={{ width: '22%' }}>🌅 {t.breakfast}</th>
+                      <th style={{ width: '22%' }}>☀️ {t.lunch}</th>
+                      <th style={{ width: '22%' }}>☕ {t.eveningSnack || 'Evening Snacks'}</th>
+                      <th style={{ width: '22%' }}>🌙 {t.dinner}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -3592,6 +3686,12 @@ ${groceryList}
                           <div className="print-modal-dish-main">🍽️ {formatDishTitle(safeString(day.lunch?.mainDishTitle), language)}</div>
                           {day.lunch?.pairedWithTitle && (
                             <div className="print-modal-dish-side">+ {formatDishTitle(safeString(day.lunch.pairedWithTitle), language)}</div>
+                          )}
+                        </td>
+                        <td>
+                          <div className="print-modal-dish-main">🍽️ {formatDishTitle(safeString(day.eveningSnack?.mainDishTitle), language)}</div>
+                          {day.eveningSnack?.pairedWithTitle && (
+                            <div className="print-modal-dish-side">+ {formatDishTitle(safeString(day.eveningSnack.pairedWithTitle), language)}</div>
                           )}
                         </td>
                         <td>

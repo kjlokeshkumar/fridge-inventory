@@ -10,6 +10,7 @@ interface DayPayload {
   dayName?: string;
   breakfast?: MealSlotPayload;
   lunch?: MealSlotPayload;
+  eveningSnack?: MealSlotPayload;
   dinner?: MealSlotPayload;
 }
 
@@ -53,6 +54,7 @@ function generateIcs(days: DayPayload[], calendarTitle = 'Sourashtra Chef Meal P
     const slots: { label: string; timeStart: string; timeEnd: string; meal?: MealSlotPayload }[] = [
       { label: '🌅 Breakfast', timeStart: '080000', timeEnd: '090000', meal: day.breakfast },
       { label: '☀️ Lunch', timeStart: '130000', timeEnd: '140000', meal: day.lunch },
+      { label: '☕ Evening Snacks', timeStart: '163000', timeEnd: '173000', meal: day.eveningSnack },
       { label: '🌙 Dinner', timeStart: '193000', timeEnd: '203000', meal: day.dinner }
     ];
 
@@ -161,6 +163,10 @@ export async function GET(request: Request) {
   const lunchSide = searchParams.get('l_side') || '';
   const lunchNote = searchParams.get('l_note') || '';
 
+  const snackMain = searchParams.get('snack') || '';
+  const snackSide = searchParams.get('s_side') || '';
+  const snackNote = searchParams.get('s_note') || '';
+
   const dinnerMain = searchParams.get('dinner') || '';
   const dinnerSide = searchParams.get('d_side') || '';
   const dinnerNote = searchParams.get('d_note') || '';
@@ -170,6 +176,7 @@ export async function GET(request: Request) {
     dayName,
     breakfast: breakfastMain ? { mainDishTitle: breakfastMain, pairedWithTitle: breakfastSide, pairingTraditionNote: breakfastNote } : undefined,
     lunch: lunchMain ? { mainDishTitle: lunchMain, pairedWithTitle: lunchSide, pairingTraditionNote: lunchNote } : undefined,
+    eveningSnack: snackMain ? { mainDishTitle: snackMain, pairedWithTitle: snackSide, pairingTraditionNote: snackNote } : undefined,
     dinner: dinnerMain ? { mainDishTitle: dinnerMain, pairedWithTitle: dinnerSide, pairingTraditionNote: dinnerNote } : undefined
   };
 

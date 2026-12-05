@@ -11,6 +11,7 @@ interface DayMealPlan {
   isoDate?: string;
   breakfast?: { mainDishTitle: string; pairedWithTitle?: string };
   lunch?: { mainDishTitle: string; pairedWithTitle?: string };
+  eveningSnack?: { mainDishTitle: string; pairedWithTitle?: string };
   dinner?: { mainDishTitle: string; pairedWithTitle?: string };
 }
 
@@ -24,7 +25,7 @@ export default function RecipesPrintPage() {
     const lang = localStorage.getItem('appLanguage') || 'English';
     setLanguage(lang);
 
-    const saved = localStorage.getItem('pinnedSourashtraWeeklyCombosV3');
+    const saved = localStorage.getItem('pinnedSourashtraWeeklyCombosV4');
     let plan: DayMealPlan[] = [];
     if (saved) {
       try {
@@ -44,6 +45,7 @@ export default function RecipesPrintPage() {
         dateLabel: `Day ${i + 1}`,
         breakfast: { mainDishTitle: 'Phalar / Idli & Medhu Vadai', pairedWithTitle: 'Sourashtra Tiffin Sambar & Chenna Bhurko' },
         lunch: { mainDishTitle: 'Steamed Rice + Losan Kolkar', pairedWithTitle: 'Joman Pilchar + Kachana Bela Kutkiri' },
+        eveningSnack: { mainDishTitle: 'Pangarapaan Bhairi', pairedWithTitle: 'Kandha Chutney & Alla Chutni' },
         dinner: { mainDishTitle: 'Soft Phulka / Chapathi & Sengu Poriyal', pairedWithTitle: 'Tomato Thokku & Thanni Chutney' }
       }));
     }
@@ -108,6 +110,7 @@ export default function RecipesPrintPage() {
       lines.push(`\n🗓️ ${d.dayName} (${d.dateLabel})`);
       if (d.breakfast) lines.push(`  🌅 Breakfast: ${d.breakfast.mainDishTitle} + ${d.breakfast.pairedWithTitle || ''}`);
       if (d.lunch) lines.push(`  ☀️ Lunch: ${d.lunch.mainDishTitle} + ${d.lunch.pairedWithTitle || ''}`);
+      if (d.eveningSnack) lines.push(`  ☕ Evening Snacks: ${d.eveningSnack.mainDishTitle} + ${d.eveningSnack.pairedWithTitle || ''}`);
       if (d.dinner) lines.push(`  🌙 Dinner: ${d.dinner.mainDishTitle} + ${d.dinner.pairedWithTitle || ''}`);
     }
     if (shoppingAnalysis && shoppingAnalysis.toPurchase.length > 0) {
@@ -228,16 +231,17 @@ export default function RecipesPrintPage() {
       {/* Printable Sheet */}
       <div style={{ borderBottom: '2px solid #0f172a', paddingBottom: '12px', marginBottom: '16px' }}>
         <h1 style={{ margin: 0, fontSize: '22px', fontWeight: 800 }}>🍲 {t.printPlanHeader || '7-Day Sourashtra Meal Plan'}</h1>
-        <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#4b5563' }}>Traditional Madurai Sourashtra Breakfast, Lunch & Dinner with Authentic Paired Combinations</p>
+        <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#4b5563' }}>Traditional Madurai Sourashtra Breakfast, Lunch, Evening Snacks & Dinner with Authentic Paired Combinations</p>
       </div>
 
       <table>
         <thead>
           <tr>
-            <th style={{ width: '16%' }}>{t.printDayCol || 'Day'}</th>
-            <th style={{ width: '28%' }}>🌅 {t.breakfast}</th>
-            <th style={{ width: '28%' }}>☀️ {t.lunch}</th>
-            <th style={{ width: '28%' }}>🌙 {t.dinner}</th>
+            <th style={{ width: '12%' }}>{t.printDayCol || 'Day'}</th>
+            <th style={{ width: '22%' }}>🌅 {t.breakfast}</th>
+            <th style={{ width: '22%' }}>☀️ {t.lunch}</th>
+            <th style={{ width: '22%' }}>☕ {t.eveningSnack || 'Evening Snacks'}</th>
+            <th style={{ width: '22%' }}>🌙 {t.dinner}</th>
           </tr>
         </thead>
         <tbody>
@@ -257,6 +261,12 @@ export default function RecipesPrintPage() {
                 <div style={{ fontWeight: 600 }}>🍽️ {formatDishTitle(d.lunch?.mainDishTitle || '', language)}</div>
                 {d.lunch?.pairedWithTitle && (
                   <div style={{ fontSize: '12px', color: '#0369a1', marginTop: '2px' }}>+ {formatDishTitle(d.lunch.pairedWithTitle, language)}</div>
+                )}
+              </td>
+              <td>
+                <div style={{ fontWeight: 600 }}>🍽️ {formatDishTitle(d.eveningSnack?.mainDishTitle || '', language)}</div>
+                {d.eveningSnack?.pairedWithTitle && (
+                  <div style={{ fontSize: '12px', color: '#0369a1', marginTop: '2px' }}>+ {formatDishTitle(d.eveningSnack.pairedWithTitle, language)}</div>
                 )}
               </td>
               <td>
