@@ -316,8 +316,7 @@ const PHALAR_DIIDO_BASE_RECIPE: Recipe = {
     'Wash and soak 4 cups idli parboiled rice (with 1/4 cup poha) and 1 cup whole urad dal (with 1 tsp fenugreek seeds) separately for 4–5 hours.',
     'Grind the urad dal first in a wet grinder adding ice-cold water gradually until fluffy and airy like butter, then grind the rice to a slightly silky-coarse texture.',
     'Mix both batters together with rock salt (Lenu) using clean hands and ferment overnight (8–10 hours) in a warm spot.',
-    'For Phalar (Idli): Spoon the risen batter without deflating into greased idli plates and steam for 10–12 minutes until pillowy soft.',
-    'For Diido (Dosa): Thin a portion of batter slightly with water, spread in concentric circles on a hot cast-iron tawa, drizzle sesame oil or ghee around the edges, and roast golden.'
+    'Spoon the risen batter without deflating into greased idli plates and steam for 10–12 minutes until pillowy soft Phalar is ready.'
   ],
   totalCalories: 310,
   ingredientsBreakdown: [
@@ -415,10 +414,10 @@ function buildAuthenticSourashtraCombos(catalog: Recipe[]) {
     },
     {
       comboId: 'bf-diido-alla-chutni',
-      mainDishTitle: 'Crispy Roast Diido (Sourashtra Dosa) & Uttapam',
-      pairedWithTitle: 'Alla Chutni (Fiery Ginger-Tamarind Chutney) & White Coconut Chutney',
-      pairingTraditionNote: "Sugi Cooks' famous Madurai 'Killer Combo'—fiery sweet-tangy ginger chutney balanced with cool coconut chutney.",
-      primaryKeys: ['__PHALAR_DIIDO__'],
+      mainDishTitle: 'Crispy Diido (Sourashtra Dosa)',
+      pairedWithTitle: 'Alla Chutni (Ginger Chutney)',
+      pairingTraditionNote: "Sugi Cooks' famous Madurai 'Killer Combo'—crispy Diido paired with tangy, fiery Alla Chutni.",
+      primaryKeys: ['dosa-diido', 'Dosa', 'Diido'],
       secondaryKeys: ['Alla chutni', 'Inji Chutney', 'Ginger Chutney']
     },
     {
