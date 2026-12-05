@@ -81,8 +81,10 @@ const RECIPE_IMAGE_MAP: Record<string, string> = {
 
   // 9. Curated Studio Photography Mapped to Canonical YouTube IDs (Zero Collisions)
   // 10. Smart Dish-Matched Local Studio Photos (Preventing generic fallback collisions)
-  'yt-CafJQB1FyrI': '/images/recipes/kenni-paes.jpg',
-  'yt-6dKww-XPZZQ': '/images/recipes/madurai-halwa.jpg',
+  'yt-CafJQB1FyrI': '/images/recipes/apple-milkshake.jpg',
+  'yt-6dKww-XPZZQ': '/images/recipes/chocolate-biscuit.jpg',
+  'yt-t-x8MTyLowU': '/images/recipes/pasta-marinara.jpg',
+  'yt-6IITw_lJY2Y': '/images/recipes/palak-paneer.jpg',
   'yt-KnSlYCcaSso': '/images/ingredients/sambar_powder.jpg',
   'yt-7an3SSvAJuE': '/images/ingredients/sambar_powder.jpg',
   'yt-akz_wjC36VI': '/images/ingredients/sambar_powder.jpg',
