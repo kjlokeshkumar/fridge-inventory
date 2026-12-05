@@ -482,7 +482,6 @@ export function deduplicateSourashtraRecipes(recipes: SourashtraRecipeReference[
         existing.additionalVideos.push({
           source: r.sourceAttribution,
           youtubeUrl: r.youtubeUrl,
-          webUrl: r.webUrl
         });
       }
     }
@@ -495,7 +494,6 @@ export const MADURAI_SOURASHTRA_BHURKOS: SourashtraBhurko[] = [
     name: 'Ounty Bhurko (Avunti Bhurko / Sourashtra Kulambu Podi)',
     sourashtraName: 'Ounty Bhurko',
     youtubeUrl: 'https://www.youtube.com/watch?v=xbxwE09W8i8',
-    webUrl: 'https://www.sailajakitchen.org/search?q=kuzhambu+podi',
     usedFor: 'Thakkali Ounty, Losan Kolkar, Vangi Ounty, Kachchana Ambat, Chaino Kolkar, Meen Kodhi, Anda Ounty',
     ingredients: [
       'Coriander seeds (1.5 cups / ~100g)',
@@ -512,7 +510,6 @@ export const MADURAI_SOURASHTRA_BHURKOS: SourashtraBhurko[] = [
     name: 'Pilchar Bhurko (Sourashtra Rasam Podi)',
     sourashtraName: 'Pilchar Bhurko',
     youtubeUrl: 'https://www.youtube.com/watch?v=umE7wDIcpfw',
-    webUrl: 'https://www.palkar.org/recipes/pilchar-bhurko/',
     usedFor: 'Joman Pilchar, Thakkali Charu, Limbu Pilchar, and Sugi Cooks Pilchar Bhurko Chicken Varuval',
     ingredients: [
       'Black peppercorns (100g / ~1 cup)',
@@ -529,7 +526,6 @@ export const MADURAI_SOURASHTRA_BHURKOS: SourashtraBhurko[] = [
     name: 'Sambar Bhurko (Sourashtra Sambar Powder)',
     sourashtraName: 'Sambar Bhurko',
     youtubeUrl: 'https://www.youtube.com/watch?v=n79vRnUDSfE',
-    webUrl: 'https://www.palkar.org/recipes/',
     usedFor: 'Sengu-Vangi-Batata Sambar, Nilam Bela Sambar, Vegetable Kootu',
     ingredients: [
       'Coriander seeds (1 cup)',
@@ -548,7 +544,6 @@ export const MADURAI_SOURASHTRA_BHURKOS: SourashtraBhurko[] = [
     name: 'Chenna Bhurko / Idli Bhurko (Pottukadalai Chutney Podi)',
     sourashtraName: 'Chenna Bhurko',
     youtubeUrl: 'https://www.youtube.com/watch?v=48-yqurWwzk',
-    webUrl: 'https://www.palkar.org/recipes/',
     usedFor: 'Accompaniment for Pangarapaan Bhairi, Nalar Bhairi, Phalar (Idli), and Diido (Dosa)',
     ingredients: [
       'Roasted gram / Pottukadalai (1 cup)',
@@ -628,7 +623,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "thakkali-ounty",
     "youtubeUrl": "https://www.youtube.com/watch?v=ANrgSgIelP4",
-    "webUrl": "https://www.palkar.org/recipes/thakkali-ounty/",
     "name": "Thakkali Ounty",
     "englishSubtitle": "Classic Sourashtra Tangy Tomato Gravy",
     "sourceAttribution": "Palkar.org / Sailaja Kitchen / Sugi Cooks",
@@ -661,7 +655,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "losan-kolkar",
     "youtubeUrl": "https://www.youtube.com/watch?v=1cKPmolVaeA",
-    "webUrl": "https://www.sailajakitchen.org/search?q=poondu+kulambu",
     "name": "Losan Kolkar (Lasan Ounty)",
     "englishSubtitle": "Sourashtra Whole Garlic & Sesame Oil Tamarind Gravy",
     "sourceAttribution": "Sugi Cooks / Sourashtra Samayal YouTube",
@@ -757,7 +750,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "pudina-kothmir-losto",
     "youtubeUrl": "https://www.youtube.com/watch?v=iydGPZae8wc",
-    "webUrl": "https://www.palkar.org/recipes/",
     "name": "Sourashtra Pudina Losto",
     "englishSubtitle": "Zero-Coconut, Zero-Onion Fiery Mint Paste",
     "sourceAttribution": "Sourashtra Samayal YouTube / Palkar Recipes",
@@ -784,7 +776,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "kothmir-losto",
     "youtubeUrl": "https://www.youtube.com/watch?v=iydGPZae8wc",
-    "webUrl": "https://www.palkar.org/recipes/",
     "name": "Sourashtra Kothmir Losto",
     "englishSubtitle": "Zero-Coconut, Zero-Onion Fiery Coriander Paste",
     "sourceAttribution": "Sourashtra Samayal YouTube / Palkar Recipes",
@@ -811,7 +802,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "polte-bhajji",
     "youtubeUrl": "https://www.youtube.com/watch?v=kaMAd2eVBu4",
-    "webUrl": "https://www.palkar.org/recipes/",
     "name": "Polte Bhajji (Sourashtra Keerai Masiyal)",
     "englishSubtitle": "Pressure-Cooked Mashed Greens with Garlic, Cumin & Tamarind",
     "sourceAttribution": "Sourashtra Samayal YouTube",
@@ -843,7 +833,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "nellika-rubbin",
     "youtubeUrl": "https://www.youtube.com/watch?v=SOpwMJ1xBSo",
-    "webUrl": "https://www.palkar.org/recipes/",
     "name": "Nellika Rubbin (Lubbin)",
     "englishSubtitle": "Zero-Oil Salted & Spiced Gooseberry Relish",
     "sourceAttribution": "Sourashtra Heritage Recipes",
@@ -870,7 +859,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "beans-batata-ambat",
     "youtubeUrl": "https://www.youtube.com/watch?v=diIpBTr5AKU",
-    "webUrl": "https://www.palkar.org/recipes/",
     "name": "Beans & Batata Ambat",
     "englishSubtitle": "Madurai Feast Double Beans & Potato Gravy",
     "sourceAttribution": "Sourashtra Feast Archives",
@@ -904,7 +892,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "kachchana-ambat",
     "youtubeUrl": "https://www.youtube.com/watch?v=-DLgK2eHzyw",
-    "webUrl": "https://www.palkar.org/recipes/",
     "name": "Kachchana Ambat",
     "englishSubtitle": "Sourashtra Black Chickpea (Kala Chana) Spiced Gravy",
     "sourceAttribution": "Sourashtra Samayal YouTube",
@@ -938,7 +925,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "joman-pilchar",
     "youtubeUrl": "https://www.youtube.com/watch?v=uig8xhgsFSk",
-    "webUrl": "https://www.palkar.org/recipes/joman-pilchar/",
     "name": "Joman Pilchar (Thakkali Charu)",
     "englishSubtitle": "Sourashtra Wedding-Style Pepper-Cumin Tomato Rasam",
     "sourceAttribution": "Palkar.org / Buddy Recipes / Sugi Cooks",
@@ -971,7 +957,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "bhajji-keerai-charu",
     "youtubeUrl": "https://www.youtube.com/watch?v=PO5Pu0r0wkY",
-    "webUrl": "https://www.palkar.org/recipes/",
     "name": "Bhajji Charu (Keerai Chaaru)",
     "englishSubtitle": "Sourashtra Greens Broth with Coconut, Cumin, Poppy Seeds & Warm Milk",
     "sourceAttribution": "Palkar.org / Sourashtra Samayal YouTube",
@@ -1060,7 +1045,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "mudha-pongal",
     "youtubeUrl": "https://www.youtube.com/watch?v=5IfOVAZboes",
-    "webUrl": "https://www.palkar.org/recipes/",
     "name": "Mudha Pongal (with Milk & Ghee)",
     "englishSubtitle": "Velvety Sourashtra Ven Pongal Paired with Vangi Budith",
     "sourceAttribution": "Sourashtra Samayal YouTube / Palkar.org",
@@ -1213,7 +1197,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "sengu-vangi-batata-sambar",
     "youtubeUrl": "https://www.youtube.com/watch?v=i1Q3DzBMum4",
-    "webUrl": "https://www.palkar.org/recipes/",
     "name": "Sengu-Vangi-Batata Sambar",
     "englishSubtitle": "Sourashtra Drumstick, Brinjal & Potato Sambar",
     "sourceAttribution": "Sourashtra Home Kitchens",
@@ -1302,7 +1285,6 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "loni-karupatti-appam",
     "youtubeUrl": "https://www.youtube.com/watch?v=J8rbxOK7DAs",
-    "webUrl": "https://www.palkar.org/recipes/",
     "name": "Loni Appam (Madurai Karupatti Appam)",
     "englishSubtitle": "Soft Fermented Rice & Palm Jaggery Sweet Appam in Ghee",
     "sourceAttribution": "Sourashtra Street Food / YouTube",

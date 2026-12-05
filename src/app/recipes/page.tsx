@@ -300,7 +300,6 @@ const PHALAR_DIIDO_BASE_RECIPE: Recipe = {
   category: 'Bhairi & Appam (Fritters & Tiffin)',
   sourceAttribution: 'Sourashtra Traditional Home Kitchens / Palkar.org',
   youtubeUrl: 'https://www.youtube.com/watch?v=ANrgSgIelP4',
-  webUrl: 'https://www.palkar.org/recipes/',
   fridgeIngredientsUsed: ['Curry Leaves & Coriander (for garnish)'],
   pantryAdditives: [
     'Idli Parboiled Rice (4 cups)',
@@ -2211,18 +2210,6 @@ ${groceryList}
                     ▶️
                   </a>
                 )}
-                {modalRecipe.webUrl && (
-                  <a
-                    href={modalRecipe.webUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="modal-pullout-tab modal-pullout-web"
-                    title={language === 'Tamil' ? 'இணைய குறிப்பு' : 'Web Recipe'}
-                    aria-label={language === 'Tamil' ? 'இணைய குறிப்பு' : 'Web Recipe'}
-                  >
-                    🌐
-                  </a>
-                )}
               </div>
               <button
                 type="button"
@@ -2583,16 +2570,6 @@ ${groceryList}
                         className="source-link-btn source-link-yt"
                       >
                         {t.bhurkoWatchVideo || '▶️ Watch Bhurko Preparation Video'}
-                      </a>
-                    )}
-                    {b.webUrl && (
-                      <a
-                        href={b.webUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="source-link-btn source-link-web"
-                      >
-                        {t.bhurkoWebRecipe || '🌐 Open Web Recipe Archive'}
                       </a>
                     )}
                   </div>
