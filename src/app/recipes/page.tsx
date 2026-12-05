@@ -331,13 +331,13 @@ const PHALAR_DIIDO_BASE_RECIPE: Recipe = {
 
 const PHULKA_IDIYAPPAM_BASE_RECIPE: Recipe = {
   id: 'madurai-phulka-idiyappam-base',
-  title: 'Soft Phulka / Chappathi & Steamed Idiyappam (String Hoppers)',
+  title: 'Soft Phulka / Chappathi',
   category: 'Bhairi & Appam (Fritters & Tiffin)',
   sourceAttribution: 'Sugi Cooks / Sourashtra Home Kitchens',
   youtubeUrl: 'https://www.youtube.com/watch?v=pM3CsN9W5Gw',
-  fridgeIngredientsUsed: ['Fresh Grated Coconut (Nalar) - 50g'],
+  fridgeIngredientsUsed: [],
   pantryAdditives: [
-    'Whole Wheat Flour (Atta) or Roasted Rice Flour (Pavit Flour - 2 cups)',
+    'Whole Wheat Flour (Atta - 2 cups)',
     'Gingelly Oil or Ghee (Thup - 2 tbsp)',
     'Salt (Mhoda Meet) & Warm Water'
   ],
@@ -345,16 +345,15 @@ const PHULKA_IDIYAPPAM_BASE_RECIPE: Recipe = {
   missingIngredients: [],
   difficulty: 'Easy',
   steps: [
-    'For Soft Chappathi: Knead 2 cups whole wheat flour with salt, 1 tsp oil, and warm water into a pliable dough; rest covered for 20 minutes.',
-    'Roll into thin discs, cook on a hot tawa until bubbles appear, flip, and puff directly over the flame; brush lightly with ghee (Thup).',
-    'For Idiyappam: Stir boiling salted water with 1 tsp sesame oil into 2 cups roasted rice flour until a soft dough forms.',
-    'Press through an idiyappam sevai press onto greased steamer plates topped with grated coconut (Nalar) and steam for 8 minutes.',
+    'Knead 2 cups whole wheat flour (Atta) with salt (Mhoda Meet), 1 tsp oil, and warm water into a smooth, pliable dough; rest covered for 20 minutes.',
+    'Divide into small balls and roll into thin, even discs.',
+    'Cook on a hot tawa until bubbles appear, flip, and puff directly over the flame; brush lightly with ghee (Thup).',
     'Serve piping hot with Nalar Doodh Ounty (Coconut Milk Gravy) or Meal Maker Ambat.'
   ],
-  totalCalories: 330,
+  totalCalories: 280,
   ingredientsBreakdown: [
-    { name: 'Wheat / Rice Flour', weightGrams: 160, calories: 240 },
-    { name: 'Grated Coconut & Ghee', weightGrams: 40, calories: 90 }
+    { name: 'Whole Wheat Flour (Atta)', weightGrams: 160, calories: 220 },
+    { name: 'Ghee (Thup)', weightGrams: 10, calories: 60 }
   ]
 };
 
@@ -645,7 +644,7 @@ function buildAuthenticSourashtraCombos(rawCatalog: Recipe[], includeNonVeg = fa
   const dinnerBlueprints = [
     {
       comboId: 'dn-chappathi-nalar-doodh-ounty',
-      mainDishTitle: 'Soft Phulka / Chappathi & Idiyappam (String Hoppers)',
+      mainDishTitle: 'Soft Phulka / Chappathi',
       pairedWithTitle: 'Nalar Doodh Ounty (Thengai Paal Kulambu — Creamy Coconut Milk Gravy)',
       pairingTraditionNote: 'Mild, aromatic coconut-milk curry that pairs effortlessly with evening chappathi, appam, or idiyappam.',
       primaryKeys: ['__PHULKA_IDIYAPPAM__'],
@@ -661,7 +660,7 @@ function buildAuthenticSourashtraCombos(rawCatalog: Recipe[], includeNonVeg = fa
     },
     {
       comboId: 'dn-kal-dosa-bela-ounty',
-      mainDishTitle: 'Soft Sponge Kal Diido (Dosa) & Steamed Phalar (Idli)',
+      mainDishTitle: 'Crispy Diido (Sourashtra Dosa)',
       pairedWithTitle: 'Sourashtra Bela Ounty (Paruppu Kulambu) & Alla Chutni (Ginger Chutney)',
       pairingTraditionNote: 'Light, digestible evening tiffin pairing fluffy kal dosas with lentil-based Bela Ounty.',
       primaryKeys: ['__PHALAR_DIIDO__'],
@@ -669,7 +668,7 @@ function buildAuthenticSourashtraCombos(rawCatalog: Recipe[], includeNonVeg = fa
     },
     {
       comboId: 'dn-chappathi-meal-maker-ambat',
-      mainDishTitle: 'Hot Layered Chappathi / Coin Parotta',
+      mainDishTitle: 'Soft Phulka / Chappathi',
       pairedWithTitle: 'Sourashtra Meal Maker Ambat (Spiced Soya Chunks Gravy) & Onion Salad',
       pairingTraditionNote: 'High-protein Sourashtra dinner curry made with Ounty Bhurko and soya chunks.',
       primaryKeys: ['__PHULKA_IDIYAPPAM__'],
@@ -677,7 +676,7 @@ function buildAuthenticSourashtraCombos(rawCatalog: Recipe[], includeNonVeg = fa
     },
     {
       comboId: 'dn-idli-dheim-ounty-podi',
-      mainDishTitle: 'Hot Mini Phalar (Idlis) & Crispy Onion Uttapam',
+      mainDishTitle: 'Soft Phalar (Sourashtra Steamed Idli)',
       pairedWithTitle: 'Dheim Ounty (Seasoned Curd & Besan Gravy) & Sesame Oil Idli Bhurko',
       pairingTraditionNote: 'Comforting, light evening curd-based Ounty that settles the stomach at night.',
       primaryKeys: ['__PHALAR_DIIDO__'],
@@ -955,7 +954,7 @@ function buildAuthenticSourashtraCombos(rawCatalog: Recipe[], includeNonVeg = fa
         const isGravy = titleLow.includes('kurma') || titleLow.includes('ounty') || titleLow.includes('ambat') || titleLow.includes('masala');
         dinnerCombos.push({
           comboId: cid,
-          mainDishTitle: isGravy ? 'Soft Phulka / Chappathi & Steamed Idiyappam' : cleanMain,
+          mainDishTitle: isGravy ? 'Soft Phulka / Chappathi' : cleanMain,
           pairedWithTitle: isGravy ? cleanMain : `${cleanDishTitle(gravy1.title)} / ${cleanDishTitle(side1.title)}`,
           pairingTraditionNote: 'Wholesome Sourashtra dinner combination.',
           primaryRecipe: isGravy ? PHULKA_IDIYAPPAM_BASE_RECIPE : r,

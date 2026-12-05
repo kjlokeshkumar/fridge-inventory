@@ -894,7 +894,7 @@ const DISH_TITLE_TRANSLATION_MAP: Record<string, string> = {
   // Dinner Combos
   'Pangarapaan Bhairi (Herbal Greens Fritters) & Nalar Bhairi (Crispy Coconut Rice Fritters)': 'பங்காரபான் பைரி (கீரை வடை) & நாலார் பைரி (தேங்காய் அரிசி வடை)',
   'Chenna Bhurko (Spicy Roasted Gram Podi) & Thakkali Chutni': 'சென்னா புர்கோ (பொட்டுக்கடலை பொடி) & தக்காளி சட்னி',
-  'Soft Phulka / Chappathi & Idiyappam (String Hoppers)': 'சப்பாத்தி & இடியாப்பம்',
+  'Soft Phulka / Chappathi': 'மென்மையான புல்கா / சப்பாத்தி',
   'Nalar Doodh Ounty (Thengai Paal Kulambu — Creamy Coconut Milk Gravy)': 'நாலார் தூத் அவ்வுண்டி (தேங்காய்ப்பால் குழம்பு)',
   'Sevi / Doodhum Dhowlo (Creamy Milk Rice Dumplings)': 'சேவி / தூதும் தௌலோ (பால் கொழுக்கட்டை)',
   'Savory Panim Dhowlo (Steamed Salted Dumplings) & Kothmir Chutni': 'பானிம் தௌலோ (கார கொழுக்கட்டை) & கொத்தமல்லி சட்னி',
@@ -947,7 +947,7 @@ const DISH_TITLE_TRANSLATION_MAP: Record<string, string> = {
   // Dynamic 7-Day Planner Wrapper Keys
   'Soft Phalar (Steamed Madurai Idli) & Crispy Diido (Dosa)': 'மென்மையான பலார் (இட்லி) & மொறுமொறு தீதோ (தோசை)',
   'Hot Kal Diido (Sponge Dosa) & Onion Uttapam': 'சூடான கல் தீதோ (கல் தோசை) & வெங்காய ஊத்தப்பம்',
-  'Soft Phulka / Chappathi & Steamed Idiyappam': 'மென்மையான புல்கா / சப்பாத்தி & இடியாப்பம்',
+  'Soft Phulka / Chappathi (Wheat Flatbread)': 'மென்மையான புல்கா / சப்பாத்தி',
   'Steamed Rice (Bhaath)': 'சூடான சாதம் (பாத்)',
   'Dhi Bhaath (Curd Rice)': 'தி பாத் (தயிர் சாதம்)',
   'Tiffin Sambar': 'டிபன் சாம்பார்',
