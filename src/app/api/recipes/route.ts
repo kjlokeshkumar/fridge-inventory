@@ -258,8 +258,8 @@ function formulateSourashtraRecipesFromFridge(
       fridgeIngredientsUsed: usedFridge,
       pantryAdditives: cleanAdditives,
       bhurkoNote: recipe.bhurkoUsed
-        ? `${recipe.bhurkoUsed} • Source: ${recipe.sourceAttribution}`
-        : `Traditional Sourashtra tempering & preparation • Source: ${recipe.sourceAttribution}`,
+        ? `${recipe.bhurkoUsed}`
+        : 'Traditional Sourashtra tempering & preparation',
       missingIngredients: missingTriggers,
       difficulty: recipe.dietaryType === 'Non-Veg' || recipe.processSteps.length > 5 ? 'Medium' : 'Easy',
       steps: recipe.processSteps,

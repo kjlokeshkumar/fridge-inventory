@@ -296,7 +296,7 @@ const FRIDGE_QUICK_ITEMS = [
 // Built-in traditional Sourashtra Tiffin Base recipes (for Phalar/Diido & Phulka/Idiyappam when clicked as the Main Dish)
 const PHALAR_DIIDO_BASE_RECIPE: Recipe = {
   id: 'madurai-phalar-diido-base',
-  title: 'Soft Phalar (Sourashtra Idli) & Crispy Diido (Dosa)',
+  title: 'Soft Phalar (Sourashtra Steamed Idli)',
   category: 'Bhairi & Appam (Fritters & Tiffin)',
   sourceAttribution: 'Sourashtra Traditional Home Kitchens / Palkar.org',
   youtubeUrl: 'https://www.youtube.com/watch?v=ANrgSgIelP4',
@@ -655,8 +655,8 @@ function buildAuthenticSourashtraCombos(catalog: Recipe[]) {
     const secondary = findRecipeByKeywords(catalog, bp.secondaryKeys, idx + 7);
     return {
       comboId: bp.comboId,
-      mainDishTitle: bp.mainDishTitle,
-      pairedWithTitle: bp.pairedWithTitle,
+      mainDishTitle: primary?.title || bp.mainDishTitle,
+      pairedWithTitle: secondary?.title || bp.pairedWithTitle,
       pairingTraditionNote: bp.pairingTraditionNote,
       primaryRecipe: primary,
       secondaryRecipe: secondary

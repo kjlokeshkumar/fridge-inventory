@@ -842,6 +842,7 @@ export function formatDateLabel(dateLabel: string, language: string): string {
 
 const DISH_TITLE_TRANSLATION_MAP: Record<string, string> = {
   // Breakfast Combos
+  'Soft Phalar (Sourashtra Steamed Idli)': 'மென்மையான பலார் (ஆவி இட்லி)',
   'Soft Phalar (Steamed Idli) & Crispy Diido (Dosa)': 'மென்மையான பலார் (இட்லி) & மொறுமொறு தீதோ (தோசை)',
   'Thakkali Ounty (Tangy Tomato Gravy) & Nalar Chutni (Coconut Chutney)': 'தக்காளி அவ்வுண்டி & தேங்காய் சட்னி',
   'Mudha Pongal (Velvety Milk & Ghee Ven Pongal)': 'முத்தா பொங்கல் (நெய் வெண் பொங்கல்)',
