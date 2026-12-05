@@ -329,6 +329,34 @@ const PHALAR_DIIDO_BASE_RECIPE: Recipe = {
   ]
 };
 
+const CRISPY_DIIDO_BASE_RECIPE: Recipe = {
+  id: 'crispy-diido-dosa',
+  title: 'Crispy Diido (Sourashtra Dosa)',
+  category: 'Bhairi & Appam (Fritters & Tiffin)',
+  sourceAttribution: 'Sugi Cooks / Sourashtra Home Kitchens',
+  youtubeUrl: 'https://www.youtube.com/watch?v=xJ6_nO9V8mU',
+  fridgeIngredientsUsed: [],
+  pantryAdditives: [
+    'Idli / Dosa Rice (3 cups) & Whole Urad Dal (1 cup)',
+    'Fenugreek Seeds (Methi - 1 tsp)',
+    'Salt (Mhoda Meet) & Gingelly Oil (Nalla Ennai)'
+  ],
+  bhurkoNote: 'Authentic Madurai Sourashtra Crispy Diido—served hot with Alla Chutni (Ginger Chutney) or Thakkali Ounty.',
+  missingIngredients: [],
+  difficulty: 'Easy',
+  steps: [
+    'Soak rice, urad dal, and fenugreek seeds for 4 hours, grind to a smooth batter, and ferment overnight with salt (Mhoda Meet).',
+    'Heat a cast-iron tawa, pour a ladle of batter, and spread thinly in circular spirals.',
+    'Drizzle gingelly oil or ghee (Thup) around the edges and roast until crisp and golden brown.',
+    'Serve piping hot with Alla Chutni or Thakkali Ounty.'
+  ],
+  totalCalories: 260,
+  ingredientsBreakdown: [
+    { name: 'Fermented Rice & Urad Batter', weightGrams: 160, calories: 220 },
+    { name: 'Gingelly Oil', weightGrams: 5, calories: 40 }
+  ]
+};
+
 const PHULKA_IDIYAPPAM_BASE_RECIPE: Recipe = {
   id: 'madurai-phulka-idiyappam-base',
   title: 'Soft Phulka / Chappathi',
@@ -370,6 +398,7 @@ function safeString(val: any): string {
 function findRecipeByKeywords(catalog: Recipe[], keywords: string[], fallbackIndex = 0): Recipe {
   for (const kw of keywords) {
     if (kw === '__PHALAR_DIIDO__') return PHALAR_DIIDO_BASE_RECIPE;
+    if (kw === '__CRISPY_DIIDO__') return CRISPY_DIIDO_BASE_RECIPE;
     if (kw === '__PHULKA_IDIYAPPAM__') return PHULKA_IDIYAPPAM_BASE_RECIPE;
     const low = kw.toLowerCase();
     const match = catalog.find(
@@ -432,48 +461,48 @@ function buildAuthenticSourashtraCombos(rawCatalog: Recipe[], includeNonVeg = fa
       mainDishTitle: 'Crispy Diido (Sourashtra Dosa)',
       pairedWithTitle: 'Alla Chutni (Ginger Chutney)',
       pairingTraditionNote: "Sugi Cooks' famous Madurai 'Killer Combo'—crispy Diido paired with tangy, fiery Alla Chutni.",
-      primaryKeys: ['dosa-diido', 'Dosa', 'Diido'],
-      secondaryKeys: ['Alla chutni', 'Inji Chutney', 'Ginger Chutney']
+      primaryKeys: ['__CRISPY_DIIDO__'],
+      secondaryKeys: ['alla-chutni', 'Alla chutni']
     },
     {
       comboId: 'bf-dhowra-pongal-chenna-thuvaiyal',
-      mainDishTitle: 'Dhowra Pongal / Muddha Ambat Bhaath (Pressure-Cooker Tamarind Pongal)',
-      pairedWithTitle: 'Odachakadalai Thuvaiyal (Roasted Gram / Chenna Chutney) & Crispy Appalam',
-      pairingTraditionNote: 'Traditional Madurai temple & household breakfast—soft tangy Dhowra Pongal paired with nutty roasted gram thuvaiyal.',
-      primaryKeys: ['Dhowra Pongal', 'Muddha Ambatbath', 'Puli Pongal'],
-      secondaryKeys: ['Paruppu Thuvaiyal', 'Chenna Dal', 'Bela chutney']
+      mainDishTitle: 'Mudha Ambat Bhaath (Soft One-Pot Tamarind Rice)',
+      pairedWithTitle: 'Vangi Budith (Brinjal Chutney)',
+      pairingTraditionNote: 'Traditional Madurai temple & household breakfast—soft tangy Mudha Ambat Bhaath paired with smoky brinjal chutney.',
+      primaryKeys: ['mudha-ambat-bhaath'],
+      secondaryKeys: ['vangi-budith', 'pudina-kothmir-losto']
     },
     {
       comboId: 'bf-kenni-paes-pudina-losto',
       mainDishTitle: 'Kenni Paes / Ulundhu Kanji (Nourishing Urad Dal & Coconut Milk Porridge)',
       pairedWithTitle: 'Sourashtra Pudina Losto (Zero-Oil Fiery Mint-Tamarind Thogayal)',
       pairingTraditionNote: 'Traditional cooling morning kanji—creamy coconut-urad porridge contrasted with a fiery dab of Pudina Losto.',
-      primaryKeys: ['Kenni Paes', 'Coconut Milk Kanji', 'ULUNDHU KANJI'],
-      secondaryKeys: ['pudina-kothmir-losto', 'Pudina Pickle', 'Losto']
+      primaryKeys: ['kenni-paes', 'Kenni Paes'],
+      secondaryKeys: ['pudina-kothmir-losto', 'Losto']
     },
     {
       comboId: 'bf-mhuri-pongal-bela-chutney',
       mainDishTitle: 'Mhuri Pongal (Sourashtra Mustard-Coconut Seasoned Rice)',
-      pairedWithTitle: 'Bela Chutney (Roasted Chana Dal Chutney) & Curd',
+      pairedWithTitle: 'Vangi Budith (Brinjal Chutney)',
       pairingTraditionNote: 'Unique Sourashtra tiffin rice flavored with freshly ground raw mustard and green chilli paste.',
-      primaryKeys: ['mhuri pongal', 'Muri pongal', 'limbu-thoop-mhuri-pongal'],
-      secondaryKeys: ['Bela chutney', 'Paruppu Thuvaiyal']
+      primaryKeys: ['mhuri-pongal', 'Mhuri Pongal'],
+      secondaryKeys: ['vangi-budith', 'pudina-kothmir-losto']
     },
     {
       comboId: 'bf-limbu-thoop-lovebirds',
-      mainDishTitle: 'Limbu Pongal (Lemon Rice) & Thoop Pongal (Ghee-Pepper "Love Birds" Rice)',
-      pairedWithTitle: 'Vangi Chutni & Chenna Bhurko (Pottukadalai Podi)',
-      pairingTraditionNote: 'In Sourashtra homes, tangy Limbu Pongal and mild ghee-pepper Thoop Pongal are served side-by-side as "Love Birds Rice".',
-      primaryKeys: ['limbu-thoop-mhuri-pongal', 'Thoov Pongal'],
-      secondaryKeys: ['Vangi chutni', 'vangi-budith']
+      mainDishTitle: 'Limbu Pongal (Tangy Lemon Rice)',
+      pairedWithTitle: 'Vangi Budith (Brinjal Chutney)',
+      pairingTraditionNote: 'Vibrant Sourashtra lemon rice with roasted peanuts and curry leaves paired with smoky brinjal chutney.',
+      primaryKeys: ['limbu-thoop-mhuri-pongal', 'Limbu Pongal'],
+      secondaryKeys: ['vangi-budith', 'alla-chutni']
     },
     {
       comboId: 'bf-phalar-pongal-sambar',
-      mainDishTitle: 'Hot Steamed Phalar (Mini Idlis) & Medhu Vadai',
-      pairedWithTitle: 'Sourashtra Tiffin Sambar & Idli Chenna Bhurko with Gingelly Oil',
-      pairingTraditionNote: 'Classic Madurai tiffin—fluffy idlis dunked in aromatic Sourashtra Sambar with sesame oil and Bhurko.',
+      mainDishTitle: 'Soft Phalar (Sourashtra Steamed Idli)',
+      pairedWithTitle: 'Sengu-Vangi-Batata Sambar',
+      pairingTraditionNote: 'Classic Madurai tiffin—fluffy Phalar dunked in aromatic Sourashtra Sambar.',
       primaryKeys: ['__PHALAR_DIIDO__'],
-      secondaryKeys: ['Pongal Sambhar', 'sengu-vangi-batata-sambar']
+      secondaryKeys: ['sengu-vangi-batata-sambar']
     }
   ];
 
@@ -513,27 +542,27 @@ function buildAuthenticSourashtraCombos(rawCatalog: Recipe[], includeNonVeg = fa
     },
     {
       comboId: 'ln-bhajji-charu-vangi-pitla',
-      mainDishTitle: 'Steamed Rice + Bhajji Charu (Keerai Chaaru — Greens, Coconut, Poppy Seed & Milk Broth)',
-      pairedWithTitle: 'Sourashtra Vangi / Pavakkai Pitla (Roasted Coconut-Chana Dal Curry) & Appalam',
-      pairingTraditionNote: 'Mild, nourishing greens-and-milk broth paired with a hearty, spiced brinjal/bitter gourd Pitla.',
-      primaryKeys: ['bhajji-keerai-charu', 'Bhajji Char', 'Keera charu'],
-      secondaryKeys: ['pavakkai-vangi-pitla', 'Jinnavara Ambat']
+      mainDishTitle: 'Steamed Rice (Bhaath) + Bhajji Charu (Keerai Chaaru — Greens, Coconut & Milk Broth)',
+      pairedWithTitle: 'Beans & Batata Ambat (Double Beans & Potato Gravy)',
+      pairingTraditionNote: 'Mild, nourishing greens-and-milk broth paired with a hearty double beans and potato gravy.',
+      primaryKeys: ['bhajji-keerai-charu', 'Bhajji Char'],
+      secondaryKeys: ['beans-batata-ambat', 'vangi-budith']
     },
     {
       comboId: 'ln-kachchana-ambat-kachana-pani',
-      mainDishTitle: 'Steamed Rice + Kachchana Ambat (Sourashtra Black Chickpea Gravy)',
-      pairedWithTitle: 'Kachana Pani (Spiced Black Chickpea Broth Rasam) + Kachamba Bhudith (Raw Mango Pachadi)',
-      pairingTraditionNote: 'Protein-rich Madurai meal where the boiled black chickpea stock is turned into aromatic Kachana Pani rasam.',
+      mainDishTitle: 'Steamed Rice (Bhaath) + Kachchana Ambat (Sourashtra Black Chickpea Gravy)',
+      pairedWithTitle: 'Joman Pilchar (Tomato Rasam) + Nellika Rubbin',
+      pairingTraditionNote: 'Protein-rich Madurai meal pairing black chickpea gravy with aromatic wedding-style Pilchar rasam.',
       primaryKeys: ['kachchana-ambat', 'Kachana Ambat'],
-      secondaryKeys: ['kachamba bhudith', 'Limbu Pilchar', 'Lemon Rasam']
+      secondaryKeys: ['joman-pilchar', 'nellika-rubbin']
     },
     {
       comboId: 'ln-mithi-kolkar-paruppu-rasam',
-      mainDishTitle: 'Steamed Rice + Mithi Kolkar (Vendhaya Kuzhambu) or Udith Nalar Ounty (Black Urad Coconut Curry)',
-      pairedWithTitle: 'Paruppu Rasam + Jinnavara Ambat (Cluster Beans Gravy)',
-      pairingTraditionNote: 'Cooling fenugreek & black urad dal gravies that strengthen joints and digestion.',
-      primaryKeys: ['Mithi Kolkar', 'Udith Nalar Ounty'],
-      secondaryKeys: ['Jinnavara Ambat', 'Parupu Rasam']
+      mainDishTitle: 'Steamed Rice (Bhaath) + Mithi Kolkar (Vendhaya Kuzhambu)',
+      pairedWithTitle: 'Joman Pilchar (Tomato Rasam) + Polte Bhajji (Mashed Greens)',
+      pairingTraditionNote: 'Cooling fenugreek gravy paired with soothing tomato rasam and iron-rich mashed greens.',
+      primaryKeys: ['mithi-kolkar', 'Mithi Kolkar'],
+      secondaryKeys: ['joman-pilchar', 'polte-bhajji']
     },
     hasNonVeg
       ? {
@@ -645,26 +674,26 @@ function buildAuthenticSourashtraCombos(rawCatalog: Recipe[], includeNonVeg = fa
     {
       comboId: 'dn-chappathi-nalar-doodh-ounty',
       mainDishTitle: 'Soft Phulka / Chappathi',
-      pairedWithTitle: 'Nalar Doodh Ounty (Thengai Paal Kulambu — Creamy Coconut Milk Gravy)',
-      pairingTraditionNote: 'Mild, aromatic coconut-milk curry that pairs effortlessly with evening chappathi, appam, or idiyappam.',
+      pairedWithTitle: 'Sourashtra Cauliflower Kulambu (Spiced Coconut Gravy)',
+      pairingTraditionNote: 'Tender cauliflower florets simmered in roasted spice and coconut gravy, paired with soft wheat phulka.',
       primaryKeys: ['__PHULKA_IDIYAPPAM__'],
-      secondaryKeys: ['Nalar Doodh Ounty', 'Thengai Paal Kulambu']
+      secondaryKeys: ['cauliflower-kulambu', 'bela-ounty']
     },
     {
       comboId: 'dn-thakkali-pongal-raita',
       mainDishTitle: 'Sourashtra Thakkali Pongal (Cinnamon-Clove Spiced Tomato Pulao)',
-      pairedWithTitle: 'Bela Chutney (Roasted Chana Dal Chutney) & Onion-Curd Pachadi',
+      pairedWithTitle: 'Vangi Budith (Brinjal Chutney) & Alla Chutni',
       pairingTraditionNote: 'One-pot pressure-cooker Madurai tomato pongal fragrant with cinnamon, mint, and coconut.',
-      primaryKeys: ['Thakkali Pongal', 'Sourashtra Tomato Rice'],
-      secondaryKeys: ['Bela chutney', 'Puthina Chutni']
+      primaryKeys: ['thakkali-pongal', 'Thakkali Pongal'],
+      secondaryKeys: ['vangi-budith', 'alla-chutni']
     },
     {
       comboId: 'dn-kal-dosa-bela-ounty',
       mainDishTitle: 'Crispy Diido (Sourashtra Dosa)',
       pairedWithTitle: 'Sourashtra Bela Ounty (Paruppu Kulambu) & Alla Chutni (Ginger Chutney)',
-      pairingTraditionNote: 'Light, digestible evening tiffin pairing fluffy kal dosas with lentil-based Bela Ounty.',
-      primaryKeys: ['__PHALAR_DIIDO__'],
-      secondaryKeys: ['Bela Ounty', 'Paruppu Kulambu']
+      pairingTraditionNote: 'Light, digestible evening tiffin pairing crispy diido with lentil-based Bela Ounty.',
+      primaryKeys: ['__CRISPY_DIIDO__'],
+      secondaryKeys: ['bela-ounty', 'Bela Ounty']
     },
     {
       comboId: 'dn-chappathi-meal-maker-ambat',
