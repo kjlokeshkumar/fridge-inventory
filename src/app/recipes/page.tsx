@@ -307,7 +307,7 @@ const PHALAR_DIIDO_BASE_RECIPE: Recipe = {
     'Fenugreek Seeds / Methi (1 tsp)',
     'Thick Poha / Aval (1/4 cup — for pillow-soft Phalar)',
     'Gingelly / Sesame Oil (for roasting Diido)',
-    'Rock Salt (Lenu)'
+    'Rock Salt (Mhoda Meet)'
   ],
   bhurkoNote: 'Traditionally served hot with Thakkali Ounty (made with Ounty Bhurko), Alla Chutni, or Chenna Bhurko drizzled with sesame oil.',
   missingIngredients: [],
@@ -315,7 +315,7 @@ const PHALAR_DIIDO_BASE_RECIPE: Recipe = {
   steps: [
     'Wash and soak 4 cups idli parboiled rice (with 1/4 cup poha) and 1 cup whole urad dal (with 1 tsp fenugreek seeds) separately for 4–5 hours.',
     'Grind the urad dal first in a wet grinder adding ice-cold water gradually until fluffy and airy like butter, then grind the rice to a slightly silky-coarse texture.',
-    'Mix both batters together with rock salt (Lenu) using clean hands and ferment overnight (8–10 hours) in a warm spot.',
+    'Mix both batters together with rock salt (Mhoda Meet) using clean hands and ferment overnight (8–10 hours) in a warm spot.',
     'Spoon the risen batter without deflating into greased idli plates and steam for 10–12 minutes until pillowy soft Phalar is ready.'
   ],
   totalCalories: 310,
@@ -336,7 +336,7 @@ const PHULKA_IDIYAPPAM_BASE_RECIPE: Recipe = {
   pantryAdditives: [
     'Whole Wheat Flour (Atta) or Roasted Rice Flour (Pavit Flour - 2 cups)',
     'Gingelly Oil or Ghee (Thup - 2 tbsp)',
-    'Salt (Lenu) & Warm Water'
+    'Salt (Mhoda Meet) & Warm Water'
   ],
   bhurkoNote: 'Paired with Nalar Doodh Ounty (Thengai Paal Kulambu) or Meal Maker Ambat (made with Sourashtra Ounty Bhurko).',
   missingIngredients: [],

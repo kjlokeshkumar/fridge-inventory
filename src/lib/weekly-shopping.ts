@@ -379,7 +379,7 @@ export function extractCanonicalPantryItems(rawAdditive: string): string[] {
       results.push('Jaggery (Gullu)');
     } else if (lower.includes('sugar')) {
       results.push('Sugar');
-    } else if (lower.includes('salt') || lower.includes('lenu')) {
+    } else if (lower.includes('salt') || lower.includes('mhoda meet')) {
       results.push('Salt');
     } else if (token.length > 2 && !/^(also|serve|goes|best|with|for|and|or)\b/i.test(token)) {
       results.push(token);
@@ -664,7 +664,7 @@ export function getDefaultPantryBulkQuantity(itemName: string): string {
   }
 
   // 4. Everyday Kitchen Essentials & Sweeteners
-  if (lower.includes('salt') || lower.includes('lenu')) {
+  if (lower.includes('salt') || lower.includes('mhoda meet')) {
     return '1 kg';
   }
   if (

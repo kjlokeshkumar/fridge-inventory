@@ -364,7 +364,7 @@ export function getIngredientImage(name: string, categoryHint?: string): string 
   // 28. Salt
   if (
     lower.includes('salt') ||
-    lower.includes('lenu') ||
+    lower.includes('mhoda meet') ||
     lower.includes('உப்பு') ||
     lower.includes('namak')
   ) {
@@ -1007,10 +1007,10 @@ function getBaseRamekinStyle(name: string): Omit<RamekinStyle, 'image'> {
     };
   }
 
-  // Salt / Lenu
+  // Salt / Mhoda Meet
   if (
     lower.includes('salt') ||
-    lower.includes('lenu') ||
+    lower.includes('mhoda meet') ||
     lower.includes('உப்பு') ||
     lower.includes('namak')
   ) {
@@ -2147,7 +2147,7 @@ export function getProduceStyle(name: string): ProduceStyle {
   if (lower.includes('bean') || lower.includes('lentil') || lower.includes('dal') || lower.includes('bela') || lower.includes('toor') || lower.includes('chana') || lower.includes('urad') || lower.includes('பருப்பு')) return { icon: '🫘', bg: '#ffe0b2' };
   if (lower.includes('bread') || lower.includes('bun') || lower.includes('ரொட்டி')) return { icon: '🍞', bg: '#fef3c7' };
   if (!lower.includes('boil') && (/\boils?\b/i.test(lower) || lower.includes('எண்ணெய்'))) return { icon: '🫗', bg: '#fef9c3' };
-  if (lower.includes('salt') || lower.includes('lenu') || lower.includes('sugar') || lower.includes('உப்பு') || lower.includes('சர்க்கரை')) return { icon: '🧂', bg: '#f1f5f9' };
+  if (lower.includes('salt') || lower.includes('mhoda meet') || lower.includes('sugar') || lower.includes('உப்பு') || lower.includes('சர்க்கரை')) return { icon: '🧂', bg: '#f1f5f9' };
 
   return { icon: '🥗', bg: '#dcedc8' };
 }

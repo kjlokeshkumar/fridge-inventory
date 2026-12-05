@@ -611,7 +611,7 @@ export const PANTRY_ADDITIVES_CATALOG = {
     'Dry Red Chillies (Sukka Mirsang)',
     'Asafoetida (Hing)',
     'Turmeric Powder (Haldi)',
-    'Salt (Lenu)',
+    'Salt (Mhoda Meet)',
     'Ounty Bhurko',
     'Pilchar Bhurko',
     'Sambar Bhurko',
@@ -641,7 +641,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Gingelly / Sesame Oil (2 tbsp)",
       "Mustard Seeds (1/4 tsp) & Urad Dal (1/2 tsp)",
       "Asafoetida (Hing)",
-      "Salt (Lenu)"
+      "Salt (Mhoda Meet)"
     ],
     "bhurkoUsed": "Ounty Bhurko (contains roasted raw rice & urad dal that thicken the gravy naturally)",
     "processSteps": [
@@ -673,7 +673,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Mustard Seeds (1/2 tsp) & Fenugreek Seeds / Methi (1/4 tsp)",
       "Urad Dal (1 tsp)",
       "Palm Jaggery / Gullu (1/2 tsp, to balance tang)",
-      "Asafoetida (Hing) & Salt (Lenu)"
+      "Asafoetida (Hing) & Salt (Mhoda Meet)"
     ],
     "bhurkoUsed": "Ounty Bhurko",
     "processSteps": [
@@ -705,7 +705,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Mustard Seeds (1/2 tsp) & Fenugreek Seeds (1/4 tsp)",
       "Cumin Seeds (1/2 tsp)",
       "Gingelly Oil (2 tbsp)",
-      "Salt (Lenu)"
+      "Salt (Mhoda Meet)"
     ],
     "bhurkoUsed": "Ounty Bhurko",
     "processSteps": [
@@ -737,7 +737,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Asafoetida (Hing — 1/4 tsp)",
       "Mustard Seeds (1/2 tsp) & Urad Dal (1/2 tsp)",
       "Gingelly Oil (2 tsp)",
-      "Salt (Lenu)"
+      "Salt (Mhoda Meet)"
     ],
     "processSteps": [
       "Chop 3–4 medium brinjals (Vangi), 2–3 ripe tomatoes (Takkali), and 1 onion (Kando).",
@@ -764,7 +764,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Tamarind (small lemon-sized ball)",
       "Asafoetida (Hing — generous 1/4 tsp)",
       "Raw Gingelly / Sesame Oil (1 tbsp)",
-      "Rock Salt (Lenu)"
+      "Rock Salt (Mhoda Meet)"
     ],
     "processSteps": [
       "Clean and wash 1 bunch of fresh mint leaves (Pudina) and drain completely.",
@@ -790,7 +790,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Tamarind (small lemon-sized ball)",
       "Asafoetida (Hing — generous 1/4 tsp)",
       "Raw Gingelly / Sesame Oil (1 tbsp)",
-      "Rock Salt (Lenu)"
+      "Rock Salt (Mhoda Meet)"
     ],
     "processSteps": [
       "Clean and wash 1 bunch of fresh coriander leaves (Kothmir) with tender stems and drain completely.",
@@ -821,7 +821,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Cumin Seeds (1/2 tsp)",
       "Mustard Seeds & Urad Dal (for tempering)",
       "Asafoetida (Hing)",
-      "Cooking Oil & Salt (Lenu)"
+      "Cooking Oil & Salt (Mhoda Meet)"
     ],
     "processSteps": [
       "Place 1 bunch washed chopped greens (Spinach / Arai Keerai), 1 chopped onion, 1 chopped tomato, 4 crushed garlic cloves, a small piece of tamarind, 2–3 dry red chillies, and 1/2 tsp cumin seeds in a pressure cooker with a splash of water.",
@@ -878,7 +878,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Mustard Seeds (1 tsp) & Urad Dal (1/2 tsp)",
       "Turmeric & Red Chilli Powder (1/2 tsp)",
       "Asafoetida (Hing)",
-      "Cooking Oil & Salt (Lenu)"
+      "Cooking Oil & Salt (Mhoda Meet)"
     ],
     "bhurkoUsed": "Ounty Bhurko / Sambar Bhurko",
     "processSteps": [
@@ -911,7 +911,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Asafoetida / Hing (2–3 pinches)",
       "Mustard Seeds & Urad Dal",
       "Turmeric Powder & Red Chilli Powder (1/4 tsp)",
-      "Oil / Ghee & Salt (Lenu)"
+      "Oil / Ghee & Salt (Mhoda Meet)"
     ],
     "bhurkoUsed": "Ounty Bhurko",
     "processSteps": [
@@ -943,7 +943,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Toor Dal Water (1 cup diluted cooked dal stock)",
       "Jaggery / Gullu (small pinch, optional)",
       "Mustard Seeds, Cumin & Ghee (Thup)",
-      "Turmeric, Hing & Salt (Lenu)"
+      "Turmeric, Hing & Salt (Mhoda Meet)"
     ],
     "bhurkoUsed": "Pilchar Bhurko",
     "processSteps": [
@@ -975,7 +975,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Cumin Seeds (1.5 tsp) & Black Peppercorns (1 tsp)",
       "Poppy Seeds / Kas Kas (1 tsp)",
       "Mustard Seeds, Urad Dal & 1 Dry Red Chilli",
-      "Sesame Oil / Ghee, Turmeric & Salt (Lenu)"
+      "Sesame Oil / Ghee, Turmeric & Salt (Mhoda Meet)"
     ],
     "processSteps": [
       "Boil 1 bunch washed tender greens (Arai Keerai / Mullai Keerai / Spinach) uncovered in 2.5 cups rice-washed water with a pinch of turmeric and salt for 5 minutes until soft.",
@@ -1004,7 +1004,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Dry Red Chillies (8–10)",
       "Gingelly / Sesame Oil (4 tbsp)",
       "Mustard Seeds, Chana Dal & Urad Dal (1 tsp each)",
-      "Turmeric (1/2 tsp), Hing (1/2 tsp) & Salt (Lenu)"
+      "Turmeric (1/2 tsp), Hing (1/2 tsp) & Salt (Mhoda Meet)"
     ],
     "processSteps": [
       "Extract 1/2 cup of thick, concentrated tamarind pulp without excess water.",
@@ -1033,7 +1033,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Dry Red Chillies (8–10)",
       "Gingelly / Sesame Oil (4 tbsp)",
       "Mustard Seeds, Chana Dal & Urad Dal (1 tsp each)",
-      "Turmeric (1/2 tsp), Hing (1/2 tsp) & Salt (Lenu)"
+      "Turmeric (1/2 tsp), Hing (1/2 tsp) & Salt (Mhoda Meet)"
     ],
     "processSteps": [
       "Pressure-cook 2 cups raw rice with extra water until very soft and lightly mash while hot.",
@@ -1060,7 +1060,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Ghee / Thup (3–4 tbsp)",
       "Whole Black Peppercorns (1 tsp) & Cumin Seeds (1 tsp)",
       "Cashews (10–12)",
-      "Asafoetida (Hing) & Salt (Lenu)"
+      "Asafoetida (Hing) & Salt (Mhoda Meet)"
     ],
     "processSteps": [
       "Wash 1 cup raw rice and 1/3 cup moong dal; pressure cook with 3 cups water, 1/2 cup fresh Milk (the signature Sourashtra touch for creaminess), and salt for 4 whistles.",
@@ -1138,7 +1138,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Cooked Raw Rice (2 cups)",
       "Chana Dal, Urad Dal & Peanuts (1 tbsp each)",
       "Mustard Seeds / Mhuri (1 tsp)",
-      "Turmeric, Hing, Gingelly Oil & Salt (Lenu)"
+      "Turmeric, Hing, Gingelly Oil & Salt (Mhoda Meet)"
     ],
     "processSteps": [
       "Heat gingelly oil and splutter mustard seeds, chana dal, urad dal, and raw peanuts until golden.",
@@ -1161,7 +1161,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Cooked Raw Rice (2 cups)",
       "Pure Ghee / Thup (3 tbsp)",
       "Crushed Black Peppercorns (1.5 tsp) & Cumin Seeds (1 tsp)",
-      "Cashews (10) & Salt (Lenu)"
+      "Cashews (10) & Salt (Mhoda Meet)"
     ],
     "processSteps": [
       "Heat pure Ghee (Thup) in a pan and roast cashews until golden brown.",
@@ -1186,7 +1186,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Cooked Raw Rice (2 cups)",
       "Mustard Seeds / Mhuri (1 tbsp)",
       "Chana Dal & Urad Dal (1 tsp each)",
-      "Gingelly Oil, Hing & Salt (Lenu)"
+      "Gingelly Oil, Hing & Salt (Mhoda Meet)"
     ],
     "processSteps": [
       "Grind 1 tsp raw mustard seeds, 2 green chillies, and 1 tbsp fresh grated coconut into a coarse paste.",
@@ -1216,7 +1216,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Sambar Bhurko (2 tbsp)",
       "Tamarind (small lime size)",
       "Mustard Seeds, Cumin, Fenugreek & Hing",
-      "Oil / Ghee & Salt (Lenu)"
+      "Oil / Ghee & Salt (Mhoda Meet)"
     ],
     "bhurkoUsed": "Sambar Bhurko",
     "processSteps": [
@@ -1246,7 +1246,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Black Peppercorns (1.5 tsp) & Cumin Seeds (1 tsp)",
       "Rice Flour (1–2 tbsp, for binding)",
       "Chenna Bhurko (Roasted Gram Podi, for serving)",
-      "Oil (for frying) & Salt (Lenu)"
+      "Oil (for frying) & Salt (Mhoda Meet)"
     ],
     "bhurkoUsed": "Served hot with Chenna Bhurko (Pottukadalai Podi)",
     "processSteps": [
@@ -1273,7 +1273,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Urad Dal (1 tbsp, soaked with rice)",
       "Black Peppercorns (1.5 tsp) & Cumin Seeds (1 tsp)",
       "Rice Flour (1–2 tbsp, for binding)",
-      "Oil (for frying) & Salt (Lenu)"
+      "Oil (for frying) & Salt (Mhoda Meet)"
     ],
     "bhurkoUsed": "Served hot with Chenna Bhurko (Pottukadalai Podi)",
     "processSteps": [
@@ -1328,7 +1328,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Cumin Seeds / Jeera (1.5 tsp)",
       "Black Pepper Powder (1.25 tsp)",
       "Gingelly / Sesame Oil (1–2 tbsp, optional — cooks in mutton fat)",
-      "Salt (Lenu)"
+      "Salt (Mhoda Meet)"
     ],
     "processSteps": [
       "Cut 500g Mutton (Chaino / Mansa) into bite-sized pieces; slice 1/2 cup fresh coconut into thin bite-sized bits and slice 10 small shallots.",
@@ -1363,7 +1363,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Black Peppercorns (1 tsp)",
       "Cinnamon & Cloves",
       "Gingelly / Sesame Oil (3 tbsp)",
-      "Turmeric & Salt (Lenu)"
+      "Turmeric & Salt (Mhoda Meet)"
     ],
     "bhurkoUsed": "Ounty Bhurko",
     "processSteps": [
@@ -1396,7 +1396,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Pilchar Bhurko / Sourashtra Rasam Powder (2 tbsp)",
       "Gingelly / Sesame Oil (2 tbsp)",
       "Turmeric Powder (1/4 tsp)",
-      "Salt (Lenu)"
+      "Salt (Mhoda Meet)"
     ],
     "bhurkoUsed": "Pilchar Bhurko (used as the primary pepper-cumin-chilli marinade!)",
     "processSteps": [
@@ -1429,7 +1429,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Cloves (4)",
       "Mustard Seeds (1 tsp)",
       "Turmeric Powder & Cooking Oil",
-      "Salt (Lenu)"
+      "Salt (Mhoda Meet)"
     ],
     "processSteps": [
       "Grind 1 tbsp poppy seeds (khus khus), 1 tsp whole black pepper, 1 tsp cumin seeds, 4 cloves, and 5 garlic pods with a splash of water into a smooth white-peppery masala paste.",
@@ -1459,7 +1459,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Ounty Bhurko (3 tsp) & Coriander Powder (1 tsp)",
       "Gingelly / Sesame Oil (4 tbsp)",
       "Mustard Seeds (1/2 tsp), Cumin (1/2 tsp) & Fenugreek / Methi (1/4 tsp)",
-      "Turmeric Powder & Salt (Lenu)"
+      "Turmeric Powder & Salt (Mhoda Meet)"
     ],
     "bhurkoUsed": "Ounty Bhurko",
     "processSteps": [
@@ -1492,7 +1492,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Ounty Bhurko (3 tsp) & Coriander Powder (1 tsp)",
       "Gingelly / Sesame Oil (4 tbsp)",
       "Mustard Seeds (1/2 tsp), Cumin (1/2 tsp) & Fenugreek / Methi (1/4 tsp)",
-      "Turmeric Powder & Salt (Lenu)"
+      "Turmeric Powder & Salt (Mhoda Meet)"
     ],
     "bhurkoUsed": "Ounty Bhurko",
     "processSteps": [
@@ -1527,7 +1527,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Fennel Seeds / Sombu (1 tsp) & Cumin Seeds (1/2 tsp)",
       "Black Peppercorns (1/2 tsp)",
       "Mustard Seeds (1/2 tsp)",
-      "Turmeric Powder, Oil & Salt (Lenu)"
+      "Turmeric Powder, Oil & Salt (Mhoda Meet)"
     ],
     "bhurkoUsed": "Ounty Bhurko",
     "processSteps": [
@@ -1556,7 +1556,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Besan / Gram Flour (1 cup, steamed and spiced)",
       "Ounty Bhurko (2 tbsp)",
       "Fennel Seeds, Cumin & Black Pepper",
-      "Turmeric Powder, Oil & Salt (Lenu)"
+      "Turmeric Powder, Oil & Salt (Mhoda Meet)"
     ],
     "bhurkoUsed": "Ounty Bhurko",
     "processSteps": [
@@ -1584,7 +1584,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Grated Fresh Coconut (1/2 cup)",
       "Cumin Seeds (1 tsp) & Chana Dal (1 tbsp, soaked)",
       "Mustard Seeds & Fenugreek Seeds",
-      "Turmeric Powder, Coconut Oil / Ghee & Salt (Lenu)"
+      "Turmeric Powder, Coconut Oil / Ghee & Salt (Mhoda Meet)"
     ],
     "processSteps": [
       "Grind 1/2 cup grated coconut, 1 tbsp soaked chana dal, 2 green chillies, 1 inch ginger, and 1 tsp cumin seeds into a smooth paste.",
@@ -1612,7 +1612,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Ounty Bhurko (2 tbsp)",
       "Tamarind Extract (1/2 cup)",
       "Gingelly / Sesame Oil (3 tbsp)",
-      "Mustard Seeds, Hing & Salt (Lenu)"
+      "Mustard Seeds, Hing & Salt (Mhoda Meet)"
     ],
     "bhurkoUsed": "Ounty Bhurko",
     "processSteps": [
@@ -1641,7 +1641,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Ounty Bhurko or Sambar Bhurko (2 tbsp)",
       "Tamarind Extract (small gooseberry size)",
       "Mustard Seeds, Cumin & Ghee",
-      "Turmeric Powder & Salt (Lenu)"
+      "Turmeric Powder & Salt (Mhoda Meet)"
     ],
     "bhurkoUsed": "Ounty Bhurko or Sambar Bhurko",
     "processSteps": [
@@ -1668,7 +1668,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Jaggery / Palm Jaggery (1/4 cup, powdered)",
       "Urad Dal & Chana Dal (1 tbsp each)",
       "Dry Red Chillies (6–8)",
-      "Sesame Oil, Mustard Seeds & Salt (Lenu)"
+      "Sesame Oil, Mustard Seeds & Salt (Mhoda Meet)"
     ],
     "processSteps": [
       "Heat 1 tbsp sesame oil in a pan; roast urad dal, chana dal, dry red chillies, and chopped ginger on low flame until aromatic and golden.",
@@ -1691,7 +1691,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Shallots / Small Onions (1 cup, peeled)",
       "Dry Red Chillies (5–6)",
       "Tamarind (small piece)",
-      "Sesame Oil, Mustard Seeds & Salt (Lenu)"
+      "Sesame Oil, Mustard Seeds & Salt (Mhoda Meet)"
     ],
     "processSteps": [
       "Sauté shallots and dry red chillies in sesame oil until translucent.",
@@ -1715,7 +1715,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Raw Rice (1/4 cup)",
       "Coconut Milk (1 cup, freshly extracted)",
       "Fenugreek Seeds (1/2 tsp) & Garlic Cloves (6–8)",
-      "Salt (Lenu)"
+      "Salt (Mhoda Meet)"
     ],
     "processSteps": [
       "Wash whole urad dal and raw rice; pressure-cook with fenugreek seeds, garlic cloves, and 3.5 cups water for 5 whistles until soft and porridge-like.",
@@ -1742,7 +1742,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Cinnamon stick (1 inch), Cloves (3), Cardamom (2)",
       "Fennel seeds (1 tsp)",
       "Ghee & Cooking Oil (2 tbsp each)",
-      "Turmeric Powder & Salt (Lenu)"
+      "Turmeric Powder & Salt (Mhoda Meet)"
     ],
     "processSteps": [
       "Heat ghee and oil in a pressure cooker; sauté whole cinnamon, cloves, cardamom, and fennel seeds until fragrant.",
@@ -1771,7 +1771,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Soya Chunks / Meal Maker (1 cup, boiled & squeezed)",
       "Ounty Bhurko (2 tbsp)",
       "Grated Coconut Paste with Fennel (2 tbsp)",
-      "Mustard Seeds, Oil & Salt (Lenu)"
+      "Mustard Seeds, Oil & Salt (Mhoda Meet)"
     ],
     "bhurkoUsed": "Ounty Bhurko",
     "processSteps": [
@@ -1799,7 +1799,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
       "Fresh Cauliflower Florets (2 cups, blanched)",
       "Ounty Bhurko or Sambar Bhurko (2 tbsp)",
       "Coconut Paste with Cumin & Fennel (2 tbsp)",
-      "Mustard Seeds, Oil & Salt (Lenu)"
+      "Mustard Seeds, Oil & Salt (Mhoda Meet)"
     ],
     "bhurkoUsed": "Ounty Bhurko",
     "processSteps": [
