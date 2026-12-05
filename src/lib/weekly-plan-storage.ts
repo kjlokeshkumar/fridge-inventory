@@ -1,6 +1,6 @@
 import type { WeeklyShoppingDay } from '@/lib/weekly-shopping';
 
-export const CURRENT_WEEKLY_PLAN_KEY = 'currentSourashtraWeeklyCombosV3';
+export const CURRENT_WEEKLY_PLAN_KEY = 'currentSourashtraWeeklyCombosV4';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);

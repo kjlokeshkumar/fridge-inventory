@@ -398,8 +398,8 @@ function buildAuthenticSourashtraCombos(catalog: Recipe[]) {
   const breakfastBlueprints = [
     {
       comboId: 'bf-phalar-thakkali-ounty',
-      mainDishTitle: 'Soft Phalar (Steamed Idli) & Crispy Diido (Dosa)',
-      pairedWithTitle: 'Thakkali Ounty (Tangy Tomato Gravy) & Nalar Chutni (Coconut Chutney)',
+      mainDishTitle: 'Soft Phalar (Sourashtra Steamed Idli)',
+      pairedWithTitle: 'Thakkali Ounty',
       pairingTraditionNote: 'Classic Sourashtra morning tiffin—Ounty Bhurko thickened tomato gravy poured generously over hot Phalar (idli).',
       primaryKeys: ['__PHALAR_DIIDO__'],
       secondaryKeys: ['thakkali-ounty', 'Thakkali Ounty']
