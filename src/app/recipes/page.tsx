@@ -221,6 +221,7 @@ interface Recipe {
   id?: string;
   title: string;
   category?: string;
+  dietaryType?: string;
   sourceAttribution?: string;
   youtubeUrl?: string;
   webUrl?: string;
@@ -382,14 +383,27 @@ function findRecipeByKeywords(catalog: Recipe[], keywords: string[], fallbackInd
   return catalog[fallbackIndex % catalog.length];
 }
 
+function isNonVegRecipe(r?: Recipe): boolean {
+  if (!r) return false;
+  if (r.dietaryType?.toLowerCase() === 'non-veg') return true;
+  if (r.category?.toLowerCase().includes('non-veg')) return true;
+  return /\b(mutton|chicken|fish|prawn|egg|anda|kodhi|karuvadu|chaino|koli)\b/i.test(r.title || '');
+}
+
+function isNonVegCombo(c: MealCombo): boolean {
+  if (isNonVegRecipe(c.primaryRecipe) || isNonVegRecipe(c.secondaryRecipe)) return true;
+  return /\b(mutton|chicken|fish|prawn|egg|anda|kodhi|karuvadu|chaino|koli)\b/i.test(`${c.mainDishTitle} ${c.pairedWithTitle}`);
+}
+
 // Curated Authentic Sourashtra Breakfast, Lunch, Evening Snacks, and Dinner Combinations
 // primaryKeys -> Main Dish Recipe; secondaryKeys -> Paired Side / Accompaniment Recipe
-function buildAuthenticSourashtraCombos(catalog: Recipe[]) {
+function buildAuthenticSourashtraCombos(rawCatalog: Recipe[], includeNonVeg = false) {
+  const catalog = includeNonVeg ? rawCatalog : rawCatalog.filter((r) => !isNonVegRecipe(r));
   if (!catalog || catalog.length === 0) {
     return { breakfastCombos: [], lunchCombos: [], eveningSnackCombos: [], dinnerCombos: [] };
   }
 
-  const hasNonVeg = catalog.some(
+  const hasNonVeg = includeNonVeg && catalog.some(
     (r) =>
       r.category?.toLowerCase().includes('non-veg') ||
       r.title.toLowerCase().includes('mutton') ||
@@ -484,9 +498,9 @@ function buildAuthenticSourashtraCombos(catalog: Recipe[]) {
     },
     {
       comboId: 'ln-ambat-bhaath-losto-curd',
-      mainDishTitle: 'Sourashtra Ambat Bhaath (Roast Methi & Sesame Tamarind Rice) + Dhi Bhaath (Curd Rice)',
-      pairedWithTitle: 'Pudina / Kothmir Losto + Nellika Rubbin (Zero-Oil Gooseberry Pickle) & Potato Fry',
-      pairingTraditionNote: 'Festival & travel favorite—tangy Ambat Bhaath followed by cool curd rice and fiery green Losto.',
+      mainDishTitle: 'Sourashtra Ambat Bhaath (Roast Methi & Sesame Tamarind Rice)',
+      pairedWithTitle: 'Pudina / Kothmir Losto + Nellika Rubbin (Zero-Oil Gooseberry Pickle) & Vangi Budith',
+      pairingTraditionNote: 'Festival & travel favorite—tangy Ambat Bhaath paired with fiery green Losto and brinjal chutney.',
       primaryKeys: ['ambat-bhaath', 'Ambat Bhath', 'Ambad Bhaath'],
       secondaryKeys: ['nellika-rubbin', 'Lubbin', 'pudina-kothmir-losto']
     },
@@ -534,10 +548,10 @@ function buildAuthenticSourashtraCombos(catalog: Recipe[]) {
       : {
           comboId: 'ln-sunday-kajali-ambat-gullu-pongal',
           mainDishTitle: 'Sunday Feast: Steamed Rice + Kajali Ambat (Madurai Special Veg Eral / Saiva Liver Gravy)',
-          pairedWithTitle: 'Gullu Pongal (Sweet Jaggery Pongal) + Joman Pilchar (Wedding Rasam)',
-          pairingTraditionNote: 'Famous Sourashtra vegetarian feast curry (Kajali Ambat) served with sweet Gullu Pongal and wedding-style Pilchar.',
+          pairedWithTitle: 'Joman Pilchar (Wedding Rasam) + Vangi Budith (Brinjal Chutney)',
+          pairingTraditionNote: 'Famous Sourashtra vegetarian feast curry (Kajali Ambat) served with wedding-style Pilchar and smoky brinjal chutney.',
           primaryKeys: ['Kajali Ambat', 'Veg Kajali Ambat'],
-          secondaryKeys: ['serki-bhaath-gullu-pongal', 'Gullu pongal']
+          secondaryKeys: ['joman-pilchar', 'vangi-budith']
         },
     hasNonVeg
       ? {
@@ -862,21 +876,24 @@ function buildAuthenticSourashtraCombos(catalog: Recipe[]) {
       }
     }
 
-    // 2. Dynamic Full Lunch Combinations (Steamed Rice + Ounty/Ambat/Kolkar/Curry + Pilchar/Polte)
+    // 2. Dynamic Full Lunch Combinations (Steamed Rice + Ounty/Ambat/Kolkar/Curry + Pilchar/Polte, or Variety Rice + Gravy/Chutney)
     if (
-      catLow.includes('ounty') ||
-      catLow.includes('ambat') ||
-      catLow.includes('non-veg') ||
-      titleLow.includes('ounty') ||
-      titleLow.includes('ambat') ||
-      titleLow.includes('kolkar') ||
-      titleLow.includes('sambar') ||
-      titleLow.includes('kulambu') ||
-      titleLow.includes('pitla') ||
-      titleLow.includes('bhaath') ||
-      titleLow.includes('bhath') ||
-      titleLow.includes('biryani') ||
-      titleLow.includes('pulav')
+      !isEveningSnackOnly &&
+      !titleLow.includes('mudha pongal') &&
+      !titleLow.includes('kenni paes') &&
+      (catLow.includes('ounty') ||
+        catLow.includes('ambat') ||
+        catLow.includes('non-veg') ||
+        titleLow.includes('ounty') ||
+        titleLow.includes('ambat') ||
+        titleLow.includes('kolkar') ||
+        titleLow.includes('sambar') ||
+        titleLow.includes('kulambu') ||
+        titleLow.includes('pitla') ||
+        titleLow.includes('bhaath') ||
+        titleLow.includes('bhath') ||
+        titleLow.includes('biryani') ||
+        titleLow.includes('pulav'))
     ) {
       const cid = `ln-dyn-${r.id || idx}`;
       if (!seenComboIds.has(cid)) {
@@ -889,15 +906,15 @@ function buildAuthenticSourashtraCombos(catalog: Recipe[]) {
           titleLow.includes('rice');
         lunchCombos.push({
           comboId: cid,
-          mainDishTitle: isRiceDish ? `${cleanMain} + Dhi Bhaath (Curd Rice)` : `Steamed Rice (Bhaath) + ${cleanMain}`,
+          mainDishTitle: isRiceDish ? cleanMain : `Steamed Rice (Bhaath) + ${cleanMain}`,
           pairedWithTitle: isRiceDish
-            ? `${cleanDishTitle(side1.title)} & Crispy Appalam`
+            ? `${cleanDishTitle(gravy1.title)} + ${cleanDishTitle(side1.title)}`
             : `${cleanDishTitle(rasam1.title)} + ${cleanDishTitle(side1.title)}`,
           pairingTraditionNote: isRiceDish
-            ? 'Traditional Sourashtra variety rice meal balanced with a tangy/spicy side dish and cool curd rice.'
+            ? 'Traditional Sourashtra variety rice meal balanced with a complementary gravy and chutney/losto (never double rice).'
             : 'Complete Sourashtra afternoon meal pairing a signature gravy over hot rice with soothing rasam and stir-fry/budith.',
           primaryRecipe: r,
-          secondaryRecipe: isRiceDish ? side1 : rasam1
+          secondaryRecipe: isRiceDish ? gravy1 : rasam1
         });
       }
     }
@@ -947,6 +964,39 @@ function buildAuthenticSourashtraCombos(catalog: Recipe[]) {
       }
     }
   });
+
+  // Breakfast tiffins & lighter Lunch gravies can also be eaten occasionally for Dinner
+  const breakfastForDinnerIds = new Set([
+    'bf-soft-phalar-idli',
+    'bf-crispy-diido-alla',
+    'bf-mudha-pongal-vangi-budith',
+    'bf-mhuri-pongal-bela'
+  ]);
+  for (const b of breakfastCombos) {
+    if (breakfastForDinnerIds.has(b.comboId)) {
+      dinnerCombos.push({
+        ...b,
+        comboId: `dn-from-${b.comboId}`,
+        pairingTraditionNote: `${b.pairingTraditionNote} (Light tiffin option for dinner too.)`
+      });
+    }
+  }
+
+  const lunchForDinnerIds = new Set([
+    'ln-sengu-vangi-batata-sambar',
+    'ln-bela-ounty-cauliflower',
+    'ln-beans-batata-ambat-more-kulambu',
+    'ln-ambat-bhaath-losto-curd',
+    'ln-koli-ounty-pilchar-chicken'
+  ]);
+  for (const l of lunchCombos) {
+    if (lunchForDinnerIds.has(l.comboId)) {
+      dinnerCombos.push({
+        ...l,
+        comboId: `dn-from-${l.comboId}`
+      });
+    }
+  }
 
   return {
     breakfastCombos,
@@ -1032,6 +1082,7 @@ export default function RecipesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [language, setLanguage] = useState('English');
+  const [dietPreference, setDietPreference] = useState<'veg' | 'all'>('veg');
   const [showWalkthrough, setShowWalkthrough] = useState(false);
   const [inspectingIngredient, setInspectingIngredient] = useState<string | null>(null);
   const [calendarTargetDay, setCalendarTargetDay] = useState<DayMealPlan | null>(null);
@@ -1100,6 +1151,9 @@ export default function RecipesPage() {
   useEffect(() => {
     const stored = localStorage.getItem('appLanguage') || 'English';
     setLanguage(stored);
+
+    const storedDiet = localStorage.getItem('sourashtraDietPreference') === 'all' ? 'all' : 'veg';
+    setDietPreference(storedDiet);
 
     const walkthroughDismissed = localStorage.getItem('fridge_chef_walkthrough_dismissed_v1');
     if (!walkthroughDismissed) {
@@ -1347,10 +1401,11 @@ export default function RecipesPage() {
     seedVal: number,
     existingPlan: DayMealPlan[] = [],
     preserveWholeWeekPin = isWeekPinned,
-    persistPinnedPlan = isWeekPinned
+    persistPinnedPlan = isWeekPinned,
+    includeNonVeg = dietPreference === 'all'
   ) => {
     if (!catalog || catalog.length === 0) return;
-    const { breakfastCombos, lunchCombos, eveningSnackCombos, dinnerCombos } = buildAuthenticSourashtraCombos(catalog);
+    const { breakfastCombos, lunchCombos, eveningSnackCombos, dinnerCombos } = buildAuthenticSourashtraCombos(catalog, includeNonVeg);
     if (breakfastCombos.length === 0) return;
 
     const upcomingDays = getUpcoming7Days();
@@ -1383,11 +1438,17 @@ export default function RecipesPage() {
       }
     }
 
+    const vegLunchCombos = lunchCombos.filter((c) => !isNonVegCombo(c));
+    const nonVegLunchCombos = lunchCombos.filter((c) => isNonVegCombo(c));
+    const vegDinnerCombos = dinnerCombos.filter((c) => !isNonVegCombo(c));
+
     // Keep curated signature order on initial load (seedVal === 0), and shuffle on Regenerate / Resample (seedVal > 0)
     const shuffledBreakfast = seedVal === 0 ? breakfastCombos : seededShufflePool(breakfastCombos, seedVal * 13 + 1);
-    const shuffledLunch = seedVal === 0 ? lunchCombos : seededShufflePool(lunchCombos, seedVal * 29 + 7);
+    const shuffledVegLunch = seedVal === 0 ? vegLunchCombos : seededShufflePool(vegLunchCombos, seedVal * 29 + 7);
+    const shuffledNonVegLunch = seedVal === 0 ? nonVegLunchCombos : seededShufflePool(nonVegLunchCombos, seedVal * 31 + 3);
     const shuffledEveningSnacks = seedVal === 0 ? eveningSnackCombos : seededShufflePool(eveningSnackCombos, seedVal * 37 + 11);
-    const shuffledDinner = seedVal === 0 ? dinnerCombos : seededShufflePool(dinnerCombos, seedVal * 47 + 19);
+    const shuffledVegDinner = seedVal === 0 ? vegDinnerCombos : seededShufflePool(vegDinnerCombos, seedVal * 47 + 19);
+    const shuffledAllDinner = seedVal === 0 ? dinnerCombos : seededShufflePool(dinnerCombos, seedVal * 53 + 23);
 
     const pickUniqueCombo = (pool: MealCombo[], fallbackIdx: number): MealCombo => {
       // First pass: pick a combo not used this week AND not in the previous unpinned week
@@ -1411,26 +1472,29 @@ export default function RecipesPage() {
 
     const newPlan: DayMealPlan[] = upcomingDays.map((dayMeta, idx) => {
       const prevDay = existingPlan[idx];
+      const isMonOrWed = dayMeta.dayName.startsWith('Monday') || dayMeta.dayName.startsWith('Wednesday');
 
       const bf =
         (preserveWholeWeekPin || prevDay?.pinnedSlots?.breakfast) && prevDay?.breakfast?.mainDishTitle
           ? prevDay.breakfast
           : pickUniqueCombo(shuffledBreakfast, idx);
 
+      const lunchPool = includeNonVeg && isMonOrWed && shuffledNonVegLunch.length > 0 ? shuffledNonVegLunch : shuffledVegLunch;
       const ln =
         (preserveWholeWeekPin || prevDay?.pinnedSlots?.lunch) && prevDay?.lunch?.mainDishTitle
           ? prevDay.lunch
-          : pickUniqueCombo(shuffledLunch, idx);
+          : pickUniqueCombo(lunchPool, idx);
 
       const sn =
         (preserveWholeWeekPin || prevDay?.pinnedSlots?.eveningSnack) && prevDay?.eveningSnack?.mainDishTitle
           ? prevDay.eveningSnack
           : pickUniqueCombo(shuffledEveningSnacks, idx);
 
+      const dinnerPool = includeNonVeg && isMonOrWed ? shuffledAllDinner : shuffledVegDinner;
       const dn =
         (preserveWholeWeekPin || prevDay?.pinnedSlots?.dinner) && prevDay?.dinner?.mainDishTitle
           ? prevDay.dinner
-          : pickUniqueCombo(shuffledDinner, idx);
+          : pickUniqueCombo(dinnerPool, idx);
 
       return {
         dayIndex: idx,
@@ -1499,7 +1563,8 @@ export default function RecipesPage() {
           activeSeed,
           weeklyPlan,
           preserveWholeWeekPin,
-          preserveWholeWeekPin
+          preserveWholeWeekPin,
+          (localStorage.getItem('sourashtraDietPreference') === 'all')
         );
       }
     } catch (e: unknown) {
@@ -1559,10 +1624,25 @@ export default function RecipesPage() {
     }
   };
 
+  const toggleDietPreference = () => {
+    const next: 'veg' | 'all' = dietPreference === 'veg' ? 'all' : 'veg';
+    setDietPreference(next);
+    localStorage.setItem('sourashtraDietPreference', next);
+    if (next === 'veg' && selectedCategory.toLowerCase().includes('non-veg')) {
+      setSelectedCategory('All');
+    }
+    if (recipes.length > 0) {
+      generateOrUpdateWeeklyPlan(recipes, plannerSeed, [], false, false, next === 'all');
+    }
+  };
+
   const swapSingleSlot = (dayIdx: number, slot: 'breakfast' | 'lunch' | 'eveningSnack' | 'dinner') => {
     if (recipes.length === 0) return;
-    const { breakfastCombos, lunchCombos, eveningSnackCombos, dinnerCombos } = buildAuthenticSourashtraCombos(recipes);
-    const pool =
+    const includeNonVeg = dietPreference === 'all';
+    const { breakfastCombos, lunchCombos, eveningSnackCombos, dinnerCombos } = buildAuthenticSourashtraCombos(recipes, includeNonVeg);
+    const targetDayName = weeklyPlan[dayIdx]?.dayName || '';
+    const isMonOrWed = targetDayName.startsWith('Monday') || targetDayName.startsWith('Wednesday');
+    let pool =
       slot === 'breakfast'
         ? breakfastCombos
         : slot === 'lunch'
@@ -1570,6 +1650,10 @@ export default function RecipesPage() {
         : slot === 'eveningSnack'
         ? eveningSnackCombos
         : dinnerCombos;
+    if (!includeNonVeg || !isMonOrWed) {
+      const vegPool = pool.filter((c) => !isNonVegCombo(c));
+      if (vegPool.length > 0) pool = vegPool;
+    }
 
     const currentlyUsedIds = new Set(weeklyPlan.map((d) => d[slot]?.comboId));
     const available = pool.filter((c) => !currentlyUsedIds.has(c.comboId));
@@ -2121,13 +2205,18 @@ ${groceryList}
     });
   };
 
+  const dietVisibleRecipes = useMemo(
+    () => (dietPreference === 'all' ? recipes : recipes.filter((r) => !isNonVegRecipe(r))),
+    [recipes, dietPreference]
+  );
+
   const categoryList = useMemo(() => {
     const rawQ = searchQuery.trim().toLowerCase();
     const queryWords = rawQ ? rawQ.split(/[\s,+/–-]+/).map((w) => w.trim()).filter((w) => w.length > 0) : [];
 
     const baseList = queryWords.length > 0
-      ? recipes.filter((r) => isRecipeMatch(getRecipeSearchHaystack(r), queryWords))
-      : recipes;
+      ? dietVisibleRecipes.filter((r) => isRecipeMatch(getRecipeSearchHaystack(r), queryWords))
+      : dietVisibleRecipes;
 
     const counts: Record<string, number> = { All: baseList.length };
     for (const r of baseList) {
@@ -2135,26 +2224,26 @@ ${groceryList}
       counts[cat] = (counts[cat] || 0) + 1;
     }
     return Object.entries(counts);
-  }, [recipes, searchQuery, SOURASHTRA_SEARCH_SYNONYMS]);
+  }, [dietVisibleRecipes, searchQuery, SOURASHTRA_SEARCH_SYNONYMS]);
 
   const filteredRecipes = useMemo(() => {
     const rawQ = searchQuery.trim().toLowerCase();
     const queryWords = rawQ ? rawQ.split(/[\s,+/–-]+/).map((w) => w.trim()).filter((w) => w.length > 0) : [];
 
     if (queryWords.length === 0) {
-      if (selectedCategory === 'All') return recipes;
-      return recipes.filter((r) => r.category === selectedCategory);
+      if (selectedCategory === 'All') return dietVisibleRecipes;
+      return dietVisibleRecipes.filter((r) => r.category === selectedCategory);
     }
 
     const matchesQuery = (r: Recipe) => isRecipeMatch(getRecipeSearchHaystack(r), queryWords);
 
     if (selectedCategory !== 'All') {
-      const inCat = recipes.filter((r) => r.category === selectedCategory && matchesQuery(r));
+      const inCat = dietVisibleRecipes.filter((r) => r.category === selectedCategory && matchesQuery(r));
       return inCat;
     }
 
-    return recipes.filter(matchesQuery);
-  }, [recipes, selectedCategory, searchQuery, SOURASHTRA_SEARCH_SYNONYMS]);
+    return dietVisibleRecipes.filter(matchesQuery);
+  }, [dietVisibleRecipes, selectedCategory, searchQuery, SOURASHTRA_SEARCH_SYNONYMS]);
 
   const displayedRecipes = useMemo(
     () => filteredRecipes.slice(0, visibleCount),
@@ -2751,6 +2840,16 @@ ${groceryList}
               </p>
             </div>
             <div className="planner-actions">
+              <button
+                type="button"
+                className={`btn-pin-plan ${dietPreference === 'veg' ? 'pinned' : ''}`}
+                onClick={toggleDietPreference}
+                title="Toggle Vegetarian Only vs Veg & Non-Veg (Mondays & Wednesdays)"
+              >
+                {dietPreference === 'veg'
+                  ? (language === 'Tamil' ? '🥬 சைவம் மட்டும்' : '🥬 Veg Only')
+                  : (language === 'Tamil' ? '🍗 சைவம் + அசைவம் (திங்/புதன்)' : '🍗 Veg + Non-Veg (Mon/Wed)')}
+              </button>
               <button
                 type="button"
                 className={`btn-pin-plan ${isWeekPinned ? 'pinned' : ''}`}
