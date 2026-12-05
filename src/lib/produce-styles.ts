@@ -418,6 +418,19 @@ export function getIngredientImage(name: string, categoryHint?: string): string 
     return '/images/ingredients/lemon.jpg';
   }
 
+  // 32b. Prepared Sandwiches, Wraps, Burgers & Salads (must precede raw meat/egg checks)
+  if (
+    lower.includes('sandwich') ||
+    lower.includes('burger') ||
+    lower.includes('wrap') ||
+    lower.includes('panini')
+  ) {
+    return 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=400&q=80';
+  }
+  if (lower.includes('salad')) {
+    return 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&q=80';
+  }
+
   // 33. Egg
   if (
     lower.includes('egg') ||

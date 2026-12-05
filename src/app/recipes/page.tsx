@@ -2031,10 +2031,8 @@ ${groceryList}
     const author = (r.sourceAttribution || '').toLowerCase();
     const frIngredients = (r.fridgeIngredientsUsed || []).join(' ').toLowerCase();
     const paIngredients = (r.pantryAdditives || []).join(' ').toLowerCase();
-    const bhurko = (r.bhurkoNote || '').toLowerCase();
     const missing = (r.missingIngredients || []).join(' ').toLowerCase();
-    const difficulty = (r.difficulty || '').toLowerCase();
-    return `${enTitle} ${taTitle} ${enCategory} ${taCategory} ${author} ${frIngredients} ${paIngredients} ${bhurko} ${missing} ${difficulty}`;
+    return `${enTitle} ${taTitle} ${enCategory} ${taCategory} ${author} ${frIngredients} ${paIngredients} ${missing}`;
   };
 
   const isRecipeMatch = (haystack: string, queryWords: string[]): boolean => {

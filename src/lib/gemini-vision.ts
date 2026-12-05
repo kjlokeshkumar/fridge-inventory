@@ -108,6 +108,9 @@ export function buildFridgeVisionPrompt(todayIsoDate: string): string {
          - Set "alternatives": ["Fresh Coriander Leaves (Kothmir)", "Fresh Mint Leaves (Pudina)", "Fresh Curry Leaves", "Fenugreek Leaves (Methi)", "Spinach / Greens (Keerai)", "Lettuce"]
          - Default "name" to the most likely South Indian culinary herb: "Fresh Coriander Leaves (Kothmir)" and "sourashtraName": "Kothmir".
 
+    7. PREPARED SALADS, SANDWICHES & READY-TO-EAT MEALS:
+       If the image shows a prepared salad (e.g. mixed greens, garden salad, Caesar salad, chicken salad, fruit salad in a bowl or plate) or a prepared sandwich/wrap/burger/toast, ALWAYS identify the edible food dish itself (e.g. "Mixed Green Salad", "Chicken Sandwich", "Garden Salad") with "rejected": false, and NEVER reject it as a bowl/plate or Western lettuce.
+
     Respond STRICTLY with a valid JSON object matching the schema.
   `;
 }

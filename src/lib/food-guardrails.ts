@@ -36,6 +36,19 @@ const FOOD_ALLOWLIST_PHRASES = [
   'butterhead',
   'ice cream',
   'iceberg lettuce',
+  'salad',
+  'salad bowl',
+  'garden salad',
+  'green salad',
+  'fruit salad',
+  'caesar salad',
+  'chicken salad',
+  'greek salad',
+  'mixed greens',
+  'sandwich',
+  'chicken sandwich',
+  'rice bowl',
+  'soup bowl',
 ];
 
 // Regex matching non-food objects, utensils, kitchenware, furniture, human/pet, toiletries, etc.
