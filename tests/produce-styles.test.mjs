@@ -42,10 +42,13 @@ test('thick poha and aval map to poha image and grain category', () => {
   assert.equal(ramekin.image, '/images/ingredients/poha.jpg');
 });
 
-test('unmatched items fall back to authentic culinary food imagery', () => {
+test('unmatched items fall back to authentic local culinary food imagery and prepared dishes', () => {
   const fallbackProduce = getIngredientImage('Unusual Exotic Herb', 'Produce');
-  assert.ok(fallbackProduce.startsWith('https://images.unsplash.com/'));
+  assert.ok(fallbackProduce.startsWith('/images/ingredients/'));
 
   const fallbackGeneral = getIngredientImage('Unknown Pantry Specimen');
-  assert.ok(fallbackGeneral.startsWith('https://images.unsplash.com/'));
+  assert.ok(fallbackGeneral.startsWith('/images/ingredients/'));
+
+  assert.equal(getIngredientImage('Chicken Sandwich'), '/images/ingredients/sandwich.jpg');
+  assert.equal(getIngredientImage('Mixed Salad Bowl'), '/images/ingredients/salad.jpg');
 });

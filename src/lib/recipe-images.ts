@@ -81,7 +81,20 @@ const RECIPE_IMAGE_MAP: Record<string, string> = {
 
   // 9. Curated Studio Photography Mapped to Canonical YouTube IDs (Zero Collisions)
   'yt-cH4TboeFnKM': '/images/recipes/kovil-puliyodharai.jpg',
+  'yt-Qws68YEaSQY': '/images/recipes/kovil-puliyodharai.jpg',
+  'yt-qUkotyTWm88': '/images/recipes/kovil-puliyodharai.jpg',
   'yt-i6qHdvVFX4s': '/images/recipes/variety-rice-platter.jpg',
+  'yt-A18f4sDssD0': '/images/recipes/lemon-rice.jpg',
+  'yt-YhcTc1a_c70': '/images/recipes/lemon-rice.jpg',
+  'yt-zkCG2SIBKP8': '/images/recipes/curd-rice.jpg',
+  'yt-2HYBuy5bsQo': '/images/recipes/curd-rice.jpg',
+  'yt-xgpHbiqXRAw': '/images/recipes/mutton-chukka.jpg',
+  'yt-P0Vmioxij28': '/images/recipes/mutton-chukka.jpg',
+  'yt-7bFlEdUxcIQ': '/images/recipes/prawn-masala.jpg',
+  'yt-g2m819dsd-Q': '/images/recipes/paneer-butter-masala.jpg',
+  'yt-SsYN4xw2tAs': '/images/recipes/paneer-butter-masala.jpg',
+  'yt-0FmgyWIlXr4': '/images/recipes/parota.jpg',
+  'yt-DZ__jkd1Nfw': '/images/recipes/parota.jpg',
   'yt-tLjjax6kRLU': '/images/recipes/anda-curry-gravy.jpg',
   'yt-X3RBvxeoQfY': '/images/recipes/egg-masala-roast.jpg',
   'yt-gRlscOfkXk8': '/images/recipes/neelambela-sambar.jpg',
@@ -100,34 +113,6 @@ const RECIPE_IMAGE_MAP: Record<string, string> = {
   'yt-YTP87QaV6XM': '/images/recipes/poori-masala.jpg'
 };
 
-const MAXRES_YT_IDS = new Set([
-  'Qws68YEaSQY', '2fzJPe6X-iQ', 'OrN9BzhwLOI', 'YhcTc1a_c70', '2sKPRvMeLug',
-  'ii69smoPjq4', '4yRD9MKNrFY', 'DZ__jkd1Nfw', '1LoLxkZzLKg', 'UStniXUNxao',
-  'khghUDTs8Uw', 'IwZz_IiWDgQ', 'vz3ZD4nTsOc', '2LHcxbI6SCA', 'M4BiUHxuXwQ',
-  '-2FbSZ3m7AU', 'yS8c4mbx8sw', 'i6qHdvVFX4s', 'oT5wRszalTc', 'G8F-Zs00noY',
-  '7an3SSvAJuE', 'P0Vmioxij28', '_9L-bMSXTAs', 't-x8MTyLowU', 'akz_wjC36VI',
-  'cLNoytvhPF4', 'qvkjSYe-jlk', 'a4U48kb4960', 'DYjcxI6df1U', 'Pzt2swZ8MVs',
-  'DYSedowYZdc', 'SsYN4xw2tAs', 'dMeRx7PYAu8', 'UuFTCfDSUIY', 'pRApBdMtFGc',
-  'IbbEoQKs8-M', 'CZCtuxr-Hz4', 'g2m819dsd-Q', '8oms_BoeOPc', 'gk7G93-kDB8',
-  'ys_JG9_ptT8', '7TnwoU5YBHk', '48AYr8gNoBU', '1Gni8_Yxh9E', '--CiSlTNVpc',
-  'xUKP3PmIcH0', 'baHd3mfOowQ', 'irgNMP1VXO8', 'G7JaJvUPbhM', '_WKIjM7-knw',
-  'IkOO_lwHM4k', 'qnhVaYnznx8', 'A0uKTXq9WMQ', '4zlyuYeVzws', 'M9eOJyvpTB4',
-  'jIROGiZxmF0', 'gbExWbozBjQ', 'XpWH_UdCNic', 'Imv9Tq0yN58', 'rsaR4sBXpMo',
-  '8RYye1-rDTo', 'L1WEy5YE2fA', 'vx5h8eDoySI', 'psCu0ILsBaY'
-]);
-
-const SD_YT_IDS = new Set([
-  'pdrVOZQkEcc', 'Y1l-cqfJw7Y', '2HYBuy5bsQo', 'qUkotyTWm88', 'NV7-51C-MDU',
-  'QfILOySdFOc', 'cn5vEAeZoaY', 'EGb09UDoayU', 'ehl6uZiREgg', 'MYvlktELnP4',
-  'tHFOIwkbSS8', '2em_H_kE3kk', 'tMi2WMmEMH0', 'mxBERUlUnqA', '2Uw_B2Favq0',
-  'mWhOxhdqDd8', '6IITw_lJY2Y', 'sB7A-pIdTVk', 'pBmzddzLm50', 'KnSlYCcaSso',
-  'k-H-m7pqC3Q', 'RgulA5xVTjU', 'zkCG2SIBKP8', '6dKww-XPZZQ', 'g27sxWL8bfs',
-  'DUntILCScAc', 'aCMymcE5i8c', 'pZKEsCFDvfQ', 'JgEL-lVfyL0', '81cORF7vmBQ',
-  'GeGWN69IGQQ', 'xX9nusIaqjA', 'JO7DDS04R-Q', '-KCK4m9lYqk', 'Hji_U9xSBv0',
-  'ny7c4oF_nSo', 'QOjHbBac6Ks', '0FmgyWIlXr4', 'A9Ci0DTmpHU', 'toNfiquYj7w',
-  'P83PTFA_V4U', 'M7P2GJt5C7k', '6Sq9T8DW0ks', 'CafJQB1FyrI'
-]);
-
 export function getRecipeImageUrl(recipe?: {
   title?: string;
   name?: string;
@@ -144,20 +129,6 @@ export function getRecipeImageUrl(recipe?: {
   // 1. Direct match by recipe ID in curated photography registry
   if (recipe.id && RECIPE_IMAGE_MAP[recipe.id]) {
     return RECIPE_IMAGE_MAP[recipe.id];
-  }
-
-  // 2. Direct match by original YouTube recipe source: 100% authentic, unique image from the dish's actual video
-  let vid: string | null = null;
-  if (recipe.youtubeUrl) {
-    const match = recipe.youtubeUrl.match(/(?:v=|\/embed\/|\/watch\?v=|\/v\/|youtu\.be\/|\/shorts\/)([a-zA-Z0-9_-]{11})/);
-    if (match) vid = match[1];
-  }
-  if (!vid && recipe.id && recipe.id.startsWith('yt-')) {
-    vid = recipe.id.replace('yt-', '');
-  }
-  if (vid) {
-    const tier = MAXRES_YT_IDS.has(vid) ? 'maxresdefault' : SD_YT_IDS.has(vid) ? 'sddefault' : 'hqdefault';
-    return `https://img.youtube.com/vi/${vid}/${tier}.jpg`;
   }
 
   const title = (recipe.title || recipe.name || '').toLowerCase();
@@ -246,6 +217,9 @@ export function getRecipeImageUrl(recipe?: {
     if (/\b(dosa|dosai|diido|uttapam|thosai|appe)\b/i.test(title) || /\badai\b/i.test(title)) {
       return RECIPE_IMAGE_MAP['dosa-diido'];
     }
+    if (/\b(parota|parotta|chapatti|chapati|roti|phulka)\b/i.test(title)) {
+      return '/images/recipes/parota.jpg';
+    }
     if (/\b(poori|puri)\b/i.test(title)) {
       return RECIPE_IMAGE_MAP['poori-masala'];
     }
@@ -267,11 +241,16 @@ export function getRecipeImageUrl(recipe?: {
       return RECIPE_IMAGE_MAP['anda-ounty'];
     }
     if (
+      fullText.includes('prawn') ||
+      fullText.includes('shrimp') ||
+      fullText.includes('jhinga')
+    ) {
+      return '/images/recipes/prawn-masala.jpg';
+    }
+    if (
       fullText.includes('meen') ||
       fullText.includes('fish') ||
       fullText.includes('karuvadu') ||
-      fullText.includes('prawn') ||
-      fullText.includes('shrimp') ||
       fullText.includes('thirukkai')
     ) {
       return RECIPE_IMAGE_MAP['meen-karuvadu-kodhi'];
@@ -283,6 +262,9 @@ export function getRecipeImageUrl(recipe?: {
       return RECIPE_IMAGE_MAP['jaleela-koli-ounty'];
     }
     if (fullText.includes('chaino') || fullText.includes('mutton') || fullText.includes('kari') || fullText.includes('boti')) {
+      if (fullText.includes('chukka') || fullText.includes('sukka') || fullText.includes('varuval') || fullText.includes('fry') || fullText.includes('roast') || fullText.includes('poldayo')) {
+        return '/images/recipes/mutton-chukka.jpg';
+      }
       if (fullText.includes('kolkar') || fullText.includes('curry') || fullText.includes('gravy') || fullText.includes('kulambu') || fullText.includes('ounty')) {
         return RECIPE_IMAGE_MAP['chaino-kolkar'];
       }
@@ -305,8 +287,14 @@ export function getRecipeImageUrl(recipe?: {
     if (title.includes('thakkali') || title.includes('tomato')) {
       return RECIPE_IMAGE_MAP['thakkali-pongal'];
     }
+    if (title.includes('curd') || title.includes('dhi') || title.includes('dhein')) {
+      return '/images/recipes/curd-rice.jpg';
+    }
     if (title.includes('limbu') || title.includes('lemon') || title.includes('thoop')) {
-      return RECIPE_IMAGE_MAP['limbu-thoop-mhuri-pongal'];
+      return '/images/recipes/lemon-rice.jpg';
+    }
+    if (title.includes('puliyodharai') || title.includes('puliogare')) {
+      return '/images/recipes/kovil-puliyodharai.jpg';
     }
     return RECIPE_IMAGE_MAP['ambat-bhaath'];
   }
@@ -350,6 +338,9 @@ export function getRecipeImageUrl(recipe?: {
     }
     if (fullText.includes('mithi') || fullText.includes('fenugreek') || fullText.includes('vendhaya')) {
       return RECIPE_IMAGE_MAP['mithi-kolkar'];
+    }
+    if (fullText.includes('paneer')) {
+      return '/images/recipes/paneer-butter-masala.jpg';
     }
     if (fullText.includes('bela') || fullText.includes('paruppu')) {
       return RECIPE_IMAGE_MAP['bela-ounty'];
