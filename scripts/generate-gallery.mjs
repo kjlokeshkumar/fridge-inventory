@@ -13,11 +13,12 @@ const rows = deduped.map((r, idx) => {
   const imgUrl = getRecipeImageUrl(r);
   const isLocal = imgUrl.startsWith('/');
   const htmlImgSrc = isLocal ? `./public${imgUrl}` : imgUrl;
-  const taTitle = formatDishTitle(r.title, 'Tamil') || r.title || '';
+  const title = r.name || r.title || r.id || '';
+  const taTitle = formatDishTitle(title, 'Tamil') || title;
   return {
     idx: idx + 1,
     id: r.id,
-    title: r.title,
+    title,
     taTitle,
     category: r.category || 'Other',
     imgUrl,

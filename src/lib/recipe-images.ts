@@ -80,6 +80,8 @@ const RECIPE_IMAGE_MAP: Record<string, string> = {
   'egg-masala-roast': '/images/recipes/egg-masala-roast.jpg',
 
   // 9. Curated Studio Photography Mapped to Canonical YouTube IDs (Zero Collisions)
+  'yt-cH4TboeFnKM': '/images/recipes/kovil-puliyodharai.jpg',
+  'yt-i6qHdvVFX4s': '/images/recipes/variety-rice-platter.jpg',
   'yt-tLjjax6kRLU': '/images/recipes/anda-curry-gravy.jpg',
   'yt-X3RBvxeoQfY': '/images/recipes/egg-masala-roast.jpg',
   'yt-gRlscOfkXk8': '/images/recipes/neelambela-sambar.jpg',
