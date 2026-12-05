@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
     const { GoogleGenAI } = await import('@google/genai');
     const ai = new GoogleGenAI({ apiKey });
     const MODEL_CANDIDATES = Array.from(
-      new Set([process.env.GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-2.0-flash'].filter(Boolean) as string[])
+      new Set([process.env.GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-2.5-flash-lite'].filter(Boolean) as string[])
     );
 
     const prompt = `

@@ -104,18 +104,30 @@ test('AI Fridge & Dish Photo Analyzer - recognizes real food accurately with zer
 
   const imageAsset = await fetchTestFoodImagePart();
   const ai = new GoogleGenAI({ apiKey });
-  const modelName = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 
   const prompt = buildFridgeVisionPrompt(new Date().toISOString().split('T')[0]);
 
-  const result = await ai.models.generateContent({
-    model: modelName,
-    contents: [prompt, { inlineData: imageAsset.inlineData }],
-    config: {
-      responseMimeType: 'application/json',
-      responseSchema: FRIDGE_VISION_RESPONSE_SCHEMA,
-    },
-  });
+  const modelCandidates = Array.from(
+    new Set([process.env.GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-2.5-flash-lite'].filter(Boolean))
+  );
+  let result;
+  let lastErr;
+  for (const candidate of modelCandidates) {
+    try {
+      result = await ai.models.generateContent({
+        model: candidate,
+        contents: [prompt, { inlineData: imageAsset.inlineData }],
+        config: {
+          responseMimeType: 'application/json',
+          responseSchema: FRIDGE_VISION_RESPONSE_SCHEMA,
+        },
+      });
+      break;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  if (!result) throw lastErr;
   const parsed = parseFridgeVisionResponse(result.text || '');
 
   assert.equal(parsed.wasRejected, false, `Real food photo from ${imageAsset.source} must NOT be rejected`);

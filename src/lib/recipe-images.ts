@@ -20,6 +20,7 @@ const RECIPE_IMAGE_MAP: Record<string, string> = {
   // 2. Budith, Losto & Chutneys
   'vangi-budith': '/images/recipes/vangi-budith.jpg',
   'pudina-kothmir-losto': '/images/recipes/pudina_kothmir_losto.jpg',
+  'kothmir-losto': '/images/recipes/kothmir-losto.jpg',
   'sourashtra-losto': '/images/recipes/sourashtra-losto.jpg',
   'polte-bhajji': '/images/recipes/polte_bhajji.jpg',
   'nellika-rubbin': '/images/recipes/nellika-rubbin.jpg',
@@ -36,6 +37,7 @@ const RECIPE_IMAGE_MAP: Record<string, string> = {
   'mula-ambat': '/images/recipes/mula-ambat.jpg',
   'nalar-doodh-ounty': '/images/recipes/nalar-doodh-ounty.jpg',
   'pavakkai-vangi-pitla': '/images/recipes/pavakkai-vangi-pitla.jpg',
+  'vangi-pitla': '/images/recipes/vangi_budith.jpg',
   'kajali-ambat': '/images/recipes/kajali-ambat.jpg',
   'meal-maker-ambat': '/images/recipes/meal-maker-ambat.jpg',
   'cauliflower-kulambu': '/images/recipes/cauliflower-kulambu.jpg',
@@ -46,20 +48,27 @@ const RECIPE_IMAGE_MAP: Record<string, string> = {
 
   // 5. Bhaath & Pongal (Rice Specialties)
   'ambat-bhaath': '/images/recipes/ambat_bhaath.jpg',
+  'mudha-ambat-bhaath': '/images/recipes/ambat-bhaath.jpg',
   'mudha-pongal': '/images/recipes/mudha-pongal.jpg',
-  'serki-bhaath-gullu-pongal': '/images/recipes/serki_bhaath_gullu_pongal.jpg',
-  'limbu-thoop-mhuri-pongal': '/images/recipes/limbu-thoop-mhuri-pongal.jpg',
+  'serki-bhaath-gullu-pongal': '/images/recipes/serki-bhaath.jpg',
+  'gullu-pongal': '/images/recipes/serki-bhaath-gullu-pongal.jpg',
+  'limbu-thoop-mhuri-pongal': '/images/recipes/limbu-pongal.jpg',
+  'thoop-pongal': '/images/recipes/mudha_pongal.jpg',
+  'mhuri-pongal': '/images/recipes/mhuri-pongal.jpg',
+  'serki-bhaath': '/images/recipes/serki-bhaath.jpg',
+  'limbu-pongal': '/images/recipes/limbu-pongal.jpg',
   'thakkali-pongal': '/images/recipes/thakkali-pongal.jpg',
   'madurai-biryani': '/images/recipes/madurai-biryani.jpg',
 
   // 6. Sambar (Lentil Stews)
-  'sengu-vangi-batata-sambar': '/images/recipes/sengu-vangi-batata-sambar.jpg',
+  'sengu-vangi-batata-sambar': '/images/recipes/sengu_vangi_batata_sambar.jpg',
   'neelambela-sambar': '/images/recipes/neelambela-sambar.jpg',
 
   // 7. Bhairi, Appam, Tiffin & Traditional Sweets
   'dosa-diido': '/images/recipes/dosa-diido.jpg',
   'poori-masala': '/images/recipes/poori-masala.jpg',
   'pangarapaan-nalar-bhairi': '/images/recipes/pangarapaan_nalar_bhairi.jpg',
+  'nalar-bhairi': '/images/recipes/pangarapaan-nalar-bhairi.jpg',
   'loni-karupatti-appam': '/images/recipes/loni-karupatti-appam.jpg',
   'kenni-paes': '/images/recipes/kenni-paes.jpg',
   'thengai-pooranam-dhowlo': '/images/recipes/thengai-pooranam-dhowlo.jpg',
@@ -75,6 +84,7 @@ const RECIPE_IMAGE_MAP: Record<string, string> = {
   'sugi-pilchar-bhurko-chicken-varuval': '/images/recipes/sugi-pilchar-bhurko-chicken-varuval.jpg',
   'jaleela-koli-ounty': '/images/recipes/jaleela-koli-ounty.jpg',
   'meen-karuvadu-kodhi': '/images/recipes/meen-karuvadu-kodhi.jpg',
+  'karuvadu-kodhi': '/images/recipes/meen-karuvadu-kodhi.jpg',
   'anda-ounty': '/images/recipes/anda-ounty.jpg',
   'anda-curry-gravy': '/images/recipes/anda-curry-gravy.jpg',
   'egg-masala-roast': '/images/recipes/egg-masala-roast.jpg',
@@ -144,20 +154,6 @@ export function getRecipeImageUrl(recipe?: {
   // 1. Direct match by recipe ID in curated photography registry
   if (recipe.id && RECIPE_IMAGE_MAP[recipe.id]) {
     return RECIPE_IMAGE_MAP[recipe.id];
-  }
-
-  // 2. Direct match by original YouTube recipe source: 100% authentic, unique image from the dish's actual video
-  let vid: string | null = null;
-  if (recipe.youtubeUrl) {
-    const match = recipe.youtubeUrl.match(/(?:v=|\/embed\/|\/watch\?v=|\/v\/|youtu\.be\/|\/shorts\/)([a-zA-Z0-9_-]{11})/);
-    if (match) vid = match[1];
-  }
-  if (!vid && recipe.id && recipe.id.startsWith('yt-')) {
-    vid = recipe.id.replace('yt-', '');
-  }
-  if (vid) {
-    const tier = MAXRES_YT_IDS.has(vid) ? 'maxresdefault' : SD_YT_IDS.has(vid) ? 'sddefault' : 'hqdefault';
-    return `https://img.youtube.com/vi/${vid}/${tier}.jpg`;
   }
 
   const title = (recipe.title || recipe.name || '').toLowerCase();

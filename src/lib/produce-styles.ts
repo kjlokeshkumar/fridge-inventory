@@ -425,10 +425,10 @@ export function getIngredientImage(name: string, categoryHint?: string): string 
     lower.includes('wrap') ||
     lower.includes('panini')
   ) {
-    return 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=400&q=80';
+    return '/images/ingredients/sandwich.jpg';
   }
   if (lower.includes('salad')) {
-    return 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&q=80';
+    return '/images/ingredients/salad.jpg';
   }
 
   // 33. Egg
@@ -782,10 +782,10 @@ export function getIngredientImage(name: string, categoryHint?: string): string 
     lower.includes('romaine') ||
     lower.includes('salad green')
   ) {
-    return 'https://images.unsplash.com/photo-1556801712-76c8eb07bbc9?auto=format&fit=crop&w=400&q=80';
+    return '/images/ingredients/salad.jpg';
   }
 
-  // Standard Food Image Fallbacks (Always returns authentic culinary food imagery, never a blank SVG!)
+  // Standard Food Image Fallbacks (100% local culinary food imagery, zero remote URLs!)
   if (
     categoryHint?.toLowerCase().includes('produce') ||
     categoryHint?.toLowerCase().includes('herb') ||
@@ -796,7 +796,7 @@ export function getIngredientImage(name: string, categoryHint?: string): string 
     lower.includes('greens') ||
     lower.includes('herb')
   ) {
-    return 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=400&q=80';
+    return '/images/ingredients/coriander.jpg';
   }
 
   if (
@@ -807,7 +807,7 @@ export function getIngredientImage(name: string, categoryHint?: string): string 
     lower.includes('mango') ||
     lower.includes('apple')
   ) {
-    return 'https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=400&q=80';
+    return '/images/ingredients/gooseberry.jpg';
   }
 
   if (
@@ -820,7 +820,7 @@ export function getIngredientImage(name: string, categoryHint?: string): string 
     lower.includes('dairy') ||
     lower.includes('dheim')
   ) {
-    return 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=80';
+    return '/images/ingredients/curd.jpg';
   }
 
   if (
@@ -834,7 +834,7 @@ export function getIngredientImage(name: string, categoryHint?: string): string 
     lower.includes('koli') ||
     lower.includes('meen')
   ) {
-    return 'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=400&q=80';
+    return '/images/ingredients/chicken.jpg';
   }
 
   if (
@@ -847,10 +847,10 @@ export function getIngredientImage(name: string, categoryHint?: string): string 
     lower.includes('batter') ||
     lower.includes('maavu')
   ) {
-    return 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80';
+    return '/images/ingredients/rice.jpg';
   }
 
-  return 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=400&q=80';
+  return '/images/ingredients/tomato.jpg';
 }
 
 export function getRamekinStyle(name: string): RamekinStyle {
