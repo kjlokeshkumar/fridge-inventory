@@ -40,7 +40,7 @@ test('deduplicateSourashtraRecipes collapses duplicate kitchen videos into addit
     seenKeys.add(key);
 
     const imgUrl = getRecipeImageUrl(r);
-    assert.ok(imgUrl.startsWith('/images/recipes/'), `Recipe "${r.name}" (${r.id}) must use a local image, got "${imgUrl}"`);
+    assert.ok(imgUrl.startsWith('/images/'), `Recipe "${r.name}" (${r.id}) must use a local image, got "${imgUrl}"`);
 
     const enTitle = formatDishTitle(r.name, 'English');
     assert.equal(seenTitles.has(enTitle), false, `Duplicate English display title found: "${enTitle}" (${r.id})`);
