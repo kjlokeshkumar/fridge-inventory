@@ -203,8 +203,8 @@ sequenceDiagram
     CapCam-->>UploadUI: Image data URL (heic2any if HEIC)
     UploadUI->>AnalyzeAPI: POST { images: [...] } + fridge_session cookie
     AnalyzeAPI->>AnalyzeAPI: getAuthenticatedUser() -> 401 if invalid
-    AnalyzeAPI->>Gemini: Prompt + inlineData images (fallback 2.0-flash)
-    Gemini-->>AnalyzeAPI: JSON { rejected, items, suggestions }
+    AnalyzeAPI->>Gemini: Prompt + inlineData images + responseSchema (fallback 2.0-flash)
+    Gemini-->>AnalyzeAPI: Schema-enforced JSON { rejected, items, suggestions }
     AnalyzeAPI->>Guardrails: sanitizeAndFilterFoodItems(items)
     Guardrails-->>AnalyzeAPI: Clean food items + Sourashtra names + thumbnails
     AnalyzeAPI-->>UploadUI: 200 OK { items, suggestions }
@@ -308,6 +308,7 @@ sequenceDiagram
 | `/api/profiles` | `GET`, `POST`, `PATCH`, `DELETE` | Session | Household dietary & allergy profile management |
 | `/api/analyze-image` | `POST` | Session | Gemini Vision food recognition + guardrail sanitization |
 | `/api/recipes` | `GET`, `POST` | Session | Recipe matching, calorie breakdown, 7-day meal formulation |
+| `/api/recipes/substitute` | `POST` | Session | Structured Gemini AI ingredient swap suggestions for missing pantry items |
 | `/api/recipes/offline-html` | `GET` | Session | Generates downloadable standalone offline recipe HTML |
 | `/api/shopping-list` | `GET`, `POST` | Session | Computes missing ingredients for planned recipes |
 | `/api/calendar/ics` | `GET`, `POST` | Session | Generates sanitized `.ics` calendar export |

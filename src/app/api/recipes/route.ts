@@ -319,7 +319,6 @@ export async function GET(req: NextRequest) {
     let profileData: { name: string; dietaryPreference: string; allergies: string } | null = null;
     try {
       if (user && database && profileIdParam) {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const selectedProfileId = Number(profileIdParam);
         if (Number.isSafeInteger(selectedProfileId) && selectedProfileId > 0) {
           const res = await database.default`
@@ -330,7 +329,6 @@ export async function GET(req: NextRequest) {
         }
       }
       if (user && database && !profileData) {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const defaultRes = await database.default`
           SELECT name, "dietaryPreference", allergies FROM profiles
           WHERE "userId" = ${user.id} ORDER BY id ASC LIMIT 1

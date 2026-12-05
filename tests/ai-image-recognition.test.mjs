@@ -5,6 +5,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GoogleGenAI } from '@google/genai';
 import { isCulinaryFoodItem, sanitizeAndFilterFoodItems } from '../src/lib/food-guardrails.ts';
+import {
+  buildFridgeVisionPrompt,
+  FRIDGE_VISION_RESPONSE_SCHEMA,
+  parseFridgeVisionResponse,
+} from '../src/lib/gemini-vision.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -101,29 +106,20 @@ test('AI Fridge & Dish Photo Analyzer - recognizes real food accurately with zer
   const ai = new GoogleGenAI({ apiKey });
   const modelName = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 
-  const prompt = `
-    You are an expert domestic AI culinary and fridge inventory manager.
-    1. NEVER classify kitchenware, utensils, bowls, plates, pots, ladles, banana leaves, or containers as food!
-    2. Identify all clearly visible edible produce, dairy, proteins, grains, or prepared culinary dishes.
-    3. Return clean culinary English names ("name"), authentic Sourashtra transliteration ("sourashtraName"), "quantity" (number), and "category" ("Produce", "Dairy", "Meat", "Pantry", or "Other").
-    Respond STRICTLY with valid JSON:
-    {
-      "rejected": false,
-      "items": [{ "name": "Tomato", "sourashtraName": "Takkali", "quantity": 1, "category": "Produce" }],
-      "suggestions": []
-    }
-  `;
+  const prompt = buildFridgeVisionPrompt(new Date().toISOString().split('T')[0]);
 
   const result = await ai.models.generateContent({
     model: modelName,
     contents: [prompt, { inlineData: imageAsset.inlineData }],
+    config: {
+      responseMimeType: 'application/json',
+      responseSchema: FRIDGE_VISION_RESPONSE_SCHEMA,
+    },
   });
-  const rawText = result.text || '';
-  const cleanJson = rawText.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
-  const parsed = JSON.parse(cleanJson);
+  const parsed = parseFridgeVisionResponse(result.text || '');
 
-  assert.equal(parsed.rejected, false, `Real food photo from ${imageAsset.source} must NOT be rejected`);
-  const combinedRaw = [...(parsed.items || []), ...(parsed.suggestions || [])];
+  assert.equal(parsed.wasRejected, false, `Real food photo from ${imageAsset.source} must NOT be rejected`);
+  const combinedRaw = [...parsed.rawItems, ...parsed.rawSuggestions];
   assert.ok(combinedRaw.length >= 1, `Expected AI to recognize food items from ${imageAsset.source}`);
 
   const sanitized = sanitizeAndFilterFoodItems(combinedRaw);

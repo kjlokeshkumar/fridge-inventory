@@ -2,6 +2,11 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getAuthenticatedUser, isAuthConfigurationError } from '@/lib/session';
 import { getIngredientImage } from '@/lib/produce-styles';
 import { sanitizeAndFilterFoodItems } from '@/lib/food-guardrails';
+import {
+  buildFridgeVisionPrompt,
+  FRIDGE_VISION_RESPONSE_SCHEMA,
+  parseFridgeVisionResponse,
+} from '@/lib/gemini-vision';
 
 export const runtime = 'nodejs';
 
@@ -76,72 +81,7 @@ export async function POST(req: NextRequest) {
       new Set([process.env.GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-2.0-flash'].filter(Boolean) as string[])
     );
 
-    const prompt = `
-    You are an expert domestic AI culinary and fridge inventory manager.
-    
-    CRITICAL POLICY RULES:
-    1. STRICT SAFETY & NON-FOOD REJECTION:
-       Analyze the following images. If an image contains inappropriate, offensive, abusive, NSFW, or non-food subjects (e.g. selfies, human faces, pets, animals, clothes, shoes, electronics, furniture, room interiors, garbage), REJECT IT IMMEDIATELY.
-       Set "rejected": true and return empty arrays for "items" and "suggestions".
-    
-    2. STRICT PROHIBITION ON UTENSILS & COOKWARE:
-       NEVER classify kitchenware, utensils, or containers as food!
-       Under NO circumstances should you output: "Bowl", "Steel Bowl", "Plate", "Vessel", "Pot", "Pan", "Cooker", "Tupperware", "Box", "Container", "Plastic Box", "Cup", "Mug", "Glass", "Bottle", "Spoon", "Fork", "Knife", "Ladle", "Spatula", "Tray", "Shelf", "Rack", "Lid", "Cover", "Foil", or "Packaging".
-
-    3. FOOD STORED IN VESSELS OR CONTAINERS:
-       If a container or vessel visibly holds food (e.g. white batter in a vessel, cooked rice in a box, curd in a bowl, sambar in a pot), detect ONLY the edible food contents inside! NEVER report the container/vessel itself.
-       If an opaque container is closed or empty, IGNORE IT COMPLETELY.
-
-    4. IDENTIFY CONFIRMED FOOD ITEMS ("items"):
-       For all clearly identifiable edible produce, dairy, meats, packaged groceries, drinks, or grocery receipt items:
-       - "name": Clean culinary English name (e.g. "Tomato", "Milk", "Curd", "Brinjal", "Egg")
-       - "sourashtraName": Authentic Sourashtra Latin transliteration (e.g. Tomato -> "Takkali", Milk -> "Taani", Rice -> "Saadu", Brinjal -> "Vangi")
-       - "quantity": Estimated count or pack quantity (number, default 1)
-       - "category": One of "Produce", "Dairy", "Meat", "Pantry", "Other"
-       - "expirationDate": Estimated YYYY-MM-DD from today (${new Date().toISOString().split('T')[0]})
-
-    5. SMART SUGGESTIONS FOR UNLABELED / HOMEMADE PREPS ("suggestions"):
-       In Indian/Sourashtra fridges, people frequently keep homemade preparations in plain steel vessels or plastic dabbas with no label:
-       - White batter in a vessel or container -> Suggest "Idli / Dosa Batter" (category: "Pantry", hint: "White batter in vessel", sourashtraName: "Maavu")
-       - Cooked rice in a box/pot -> Suggest "Cooked Rice (Saadu)" (category: "Pantry", hint: "Cooked rice in container", sourashtraName: "Saadu")
-       - Thick white curd/yogurt -> Suggest "Curd / Yogurt (Dheim)" (category: "Dairy", hint: "Curd/yogurt in bowl", sourashtraName: "Dheim")
-       - Cooked dal or sambar in a pot -> Suggest "Vegetable Sambar / Ounty" (category: "Produce", hint: "Cooked gravy/sambar in vessel")
-       - Green paste in a small jar -> Suggest "Mint / Coriander Chutney" (category: "Produce", hint: "Green chutney paste")
-       - Ginger-garlic paste -> Suggest "Ginger Garlic Paste" (category: "Pantry")
-       - Boiled potatoes in container -> Suggest "Boiled Potatoes (Batata)" (category: "Produce")
-       - Boiled eggs -> Suggest "Boiled Eggs (Anda)" (category: "Meat")
-       Provide these candidates under "suggestions" so the user can easily tap to add them with 1 click!
-
-    6. STRICT RULE ON GREEN LEAFY HERBS / NEVER MAKE UNSUPPORTED WESTERN ASSUMPTIONS:
-       This is a South Indian / Sourashtra household kitchen.
-       - Bunches of green leafy herbs with thin stems or stalks are almost ALWAYS Fresh Coriander Leaves (Kothmir / கொத்தமல்லி), Fresh Curry Leaves (Kariveppilai), Fresh Mint Leaves (Pudina / புதினா), Fenugreek Leaves (Methi), or Spinach / Green Amaranth (Keerai / Bhajji).
-       - NEVER assume or classify loose leafy bunches as Western salad greens like "Lettuce" or "Iceberg Lettuce" unless it is undeniably a whole spherical head of iceberg or romaine lettuce.
-       - If there is ANY visual uncertainty between green herbs (e.g. looks like coriander, mint, or methi), DO NOT MAKE A LOOSE BLIND GUESS:
-         - Set "needsReview": true
-         - Set "confidence": "medium" (or "low")
-         - Set "alternatives": ["Fresh Coriander Leaves (Kothmir)", "Fresh Mint Leaves (Pudina)", "Fresh Curry Leaves", "Fenugreek Leaves (Methi)", "Spinach / Greens (Keerai)", "Lettuce"]
-         - Default "name" to the most likely South Indian culinary herb: "Fresh Coriander Leaves (Kothmir)" and "sourashtraName": "Kothmir".
-
-    Respond STRICTLY with a valid JSON object. Do not include markdown formatting like \`\`\`json. Just the JSON object:
-    {
-      "rejected": false,
-      "items": [
-        { 
-          "name": "Fresh Coriander Leaves (Kothmir)", 
-          "sourashtraName": "Kothmir", 
-          "quantity": 1, 
-          "category": "Produce", 
-          "confidence": "medium",
-          "needsReview": true,
-          "alternatives": ["Fresh Coriander Leaves (Kothmir)", "Fresh Mint Leaves (Pudina)", "Fresh Curry Leaves", "Fenugreek Leaves (Methi)", "Spinach / Greens (Keerai)", "Lettuce"],
-          "expirationDate": "2026-11-12" 
-        }
-      ],
-      "suggestions": [
-        { "name": "Idli / Dosa Batter", "sourashtraName": "Maavu", "quantity": 1, "category": "Pantry", "hint": "White batter in vessel" }
-      ]
-    }
-    `;
+    const prompt = buildFridgeVisionPrompt(new Date().toISOString().split('T')[0]);
 
     // Helper to request content with exponential backoff retries for transient 503/429 errors across fallback models
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -155,6 +95,10 @@ export async function POST(req: NextRequest) {
             return await ai.models.generateContent({
               model: modelName,
               contents: contentParts,
+              config: {
+                responseMimeType: 'application/json',
+                responseSchema: FRIDGE_VISION_RESPONSE_SCHEMA,
+              },
             });
           } catch (err: unknown) {
             lastError = err;
@@ -192,17 +136,10 @@ export async function POST(req: NextRequest) {
     let wasRejected = false;
 
     try {
-      const cleanJson = responseText.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
-      const parsed = JSON.parse(cleanJson);
-      if (Array.isArray(parsed)) {
-        rawItems = parsed;
-      } else if (parsed && typeof parsed === 'object') {
-        if (parsed.rejected === true) {
-          wasRejected = true;
-        }
-        if (Array.isArray(parsed.items)) rawItems = parsed.items;
-        if (Array.isArray(parsed.suggestions)) rawSuggestions = parsed.suggestions;
-      }
+      const parsedVision = parseFridgeVisionResponse(responseText);
+      wasRejected = parsedVision.wasRejected;
+      rawItems = parsedVision.rawItems;
+      rawSuggestions = parsedVision.rawSuggestions;
     } catch {
       console.error('Failed to parse Gemini response:', responseText);
       return NextResponse.json({ error: 'Failed to parse inventory data from AI' }, { status: 400 });
