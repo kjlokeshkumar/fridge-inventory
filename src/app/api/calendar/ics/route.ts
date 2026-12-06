@@ -140,7 +140,7 @@ export async function GET(request: Request) {
             pairedWithTitle: 'Joman Pilchar + Kachana Bela Kutkiri'
           },
           dinner: {
-            mainDishTitle: 'Soft Phulka / Chapathi & Sengu Poriyal',
+            mainDishTitle: 'Soft Phulka / Chapathi & Sevvakailo Poriyal',
             pairedWithTitle: 'Tomato Thokku & Thanni Chutney'
           }
         };

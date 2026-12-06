@@ -866,6 +866,7 @@ const DISH_TITLE_TRANSLATION_MAP: Record<string, string> = {
   // Lunch Combos
   'Steamed Rice (Bhaath) + Losan Kolkar (Whole Garlic & Sesame Oil Tamarind Gravy)': 'சாதம் + லோசன் கொல்கார் (பூண்டு குழம்பு)',
   'Joman Pilchar (Wedding-Style Tomato Rasam) + Kachana Bela Kutkiri (Chana Dal Masiyal)': 'ஜோமன் பில்ச்சார் (கல்யாண ரசம்) + கச்சனா பேலா குத்கிரி (பருப்பு மசியல்)',
+  'Steamed Rice (Bhaath) + Sevvakailo-Vangi-Batata Sambar (Drumstick, Brinjal & Potato Sambar)': 'சாதம் + முருங்கைக்காய்-வாங்கி-கிழங்கு சாம்பார் (முருங்கைக்காய், கத்திரி, உருளைக்கிழங்கு சாம்பார்)',
   'Steamed Rice + Sengu-Vangi-Batata Sambar (Drumstick, Brinjal & Potato Sambar)': 'சாதம் + முருங்கைக்காய்-வாங்கி-கிழங்கு சாம்பார் (முருங்கைக்காய், கத்திரி, உருளைக்கிழங்கு சாம்பார்)',
   'Thakkali Charu (Sourashtra Tomato Broth) + Polte Bhajji (Mashed Greens / Keerai Kadayal)': 'தக்காளி சாறு (ரசம்) + போல்டே பஜ்ஜி (கீரை கடையல்)',
   'Sourashtra Ambat Bhaath (Roast Methi & Sesame Tamarind Rice) + Dhi Bhaath (Curd Rice)': 'அம்பாட் பாத் (புளி சாதம்) + தி பாத் (தயிர் சாதம்)',
@@ -1000,6 +1001,7 @@ const DISH_TITLE_TRANSLATION_MAP: Record<string, string> = {
   'Lemon Rasam': 'லிம்பு பில்ச்சார் (எலுமிச்சை ரசம்)',
   'Healthy murungai keerai saaru': 'முருங்கைக் கீரை சாறு (ரசம்)',
   'Instant Raw Rasam': 'பச்ச பில்ச்சார் (பச்சை ரசம்)',
+  'Sevvakailo-Vangi-Batata Sambar': 'முருங்கைக்காய்-கத்திரிக்காய்-உருளைக்கிழங்கு சாம்பார்',
   'Sengu-Vangi-Batata Sambar': 'முருங்கைக்காய்-கத்திரிக்காய்-உருளைக்கிழங்கு சாம்பார்',
   'Sengu Vangi Sambar (Brinjal Drumstick Kuzhambu)': 'முருங்கைக்காய் கத்திரிக்காய் சாம்பார்',
   'Paasiparuppu Sambhar': 'நீலம்பேலா சாம்பார் (பாசிப்பருப்பு சாம்பார்)',

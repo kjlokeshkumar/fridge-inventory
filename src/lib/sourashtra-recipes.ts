@@ -526,7 +526,7 @@ export const MADURAI_SOURASHTRA_BHURKOS: SourashtraBhurko[] = [
     name: 'Sambar Bhurko (Sourashtra Sambar Powder)',
     sourashtraName: 'Sambar Bhurko',
     youtubeUrl: 'https://www.youtube.com/watch?v=n79vRnUDSfE',
-    usedFor: 'Sengu-Vangi-Batata Sambar, Nilam Bela Sambar, Vegetable Kootu',
+    usedFor: 'Sevvakailo-Vangi-Batata Sambar, Nilam Bela Sambar, Vegetable Kootu',
     ingredients: [
       'Coriander seeds (1 cup)',
       'Dry red chillies (15–20)',
@@ -1197,7 +1197,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
   {
     "id": "sengu-vangi-batata-sambar",
     "youtubeUrl": "https://www.youtube.com/watch?v=i1Q3DzBMum4",
-    "name": "Sengu-Vangi-Batata Sambar",
+    "name": "Sevvakailo-Vangi-Batata Sambar",
     "englishSubtitle": "Sourashtra Drumstick, Brinjal & Potato Sambar",
     "sourceAttribution": "Sourashtra Home Kitchens",
     "category": "Sambar (Lentil Stews)",
@@ -1221,7 +1221,7 @@ export const MADURAI_SOURASHTRA_RECIPES: SourashtraRecipeReference[] = [
     "bhurkoUsed": "Sambar Bhurko",
     "processSteps": [
       "Pressure cook Toor Dal with turmeric and a drop of oil until soft and mash well.",
-      "Boil drumstick pieces (Sengu), quartered brinjals (Vangi), cubed potatoes (Batata), chinna vengayam, and tomatoes in water with turmeric and salt.",
+      "Boil drumstick pieces (Sevvakailo), quartered brinjals (Vangi), cubed potatoes (Batata), chinna vengayam, and tomatoes in water with turmeric and salt.",
       "Add tamarind extract and 2 tbsp Sourashtra Sambar Bhurko; boil for 6–8 minutes.",
       "Stir in mashed Toor Dal, simmer 5 minutes, and finish with a mustard, cumin, fenugreek, hing, and curry leaf tempering in ghee/oil."
     ]

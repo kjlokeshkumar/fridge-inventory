@@ -111,6 +111,7 @@ export function getIngredientImage(name: string, categoryHint?: string): string 
   // 7. Drumstick / Moringa
   if (
     lower.includes('drumstick') ||
+    lower.includes('sevvakai') ||
     lower.includes('sengu') ||
     lower.includes('முருங்கை') ||
     lower.includes('moringa')
@@ -1690,9 +1691,10 @@ function getBaseRamekinStyle(name: string): Omit<RamekinStyle, 'image'> {
     };
   }
 
-  // Drumstick / Sengu
+  // Drumstick / Sevvakailo
   if (
     lower.includes('drumstick') ||
+    lower.includes('sevvakai') ||
     lower.includes('sengu') ||
     lower.includes('முருங்கைக்காய்') ||
     lower.includes('moringa')
@@ -2097,7 +2099,7 @@ export function getProduceStyle(name: string): ProduceStyle {
   if (lower.includes('potato') || lower.includes('batata') || lower.includes('உருளைக்கிழங்கு')) return { icon: '🥔', bg: '#f5ebe0' };
   if (lower.includes('brinjal') || lower.includes('eggplant') || lower.includes('aubergine') || lower.includes('vangi') || lower.includes('கத்திரிக்காய்')) return { icon: '🍆', bg: '#ede9fe' };
   if (lower.includes('carrot') || lower.includes('கேரட்')) return { icon: '🥕', bg: '#ffedd5' };
-  if (lower.includes('drumstick') || lower.includes('sengu') || lower.includes('முருங்கைக்காய்')) return { icon: '🥢', bg: '#dcfce7' };
+  if (lower.includes('drumstick') || lower.includes('sevvakai') || lower.includes('sengu') || lower.includes('முருங்கைக்காய்')) return { icon: '🥢', bg: '#dcfce7' };
   if (lower.includes('spinach') || lower.includes('greens') || lower.includes('keerai') || lower.includes('bhajji') || lower.includes('கீரை')) return { icon: '🥬', bg: '#c7e9c0' };
   if (lower.includes('curry leaves') || lower.includes('curry leaf') || lower.includes('கறிவேப்பிலை') || lower.includes('கருவேப்பிலை')) return { icon: '🌿', bg: '#c8e6c9' };
   if (lower.includes('coriander') || lower.includes('kothmir') || lower.includes('mint') || lower.includes('pudina') || lower.includes('கொத்தமல்லி') || lower.includes('புதினா')) return { icon: '🌿', bg: '#dcfce7' };

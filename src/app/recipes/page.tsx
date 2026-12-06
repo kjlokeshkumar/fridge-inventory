@@ -279,7 +279,7 @@ const FRIDGE_QUICK_ITEMS = [
   'Brinjal (Vangi)',
   'Potato (Batata)',
   'Onion (Kando)',
-  'Drumstick (Sengu)',
+  'Drumstick (Sevvakailo)',
   'Beans / Butter Beans',
   'Garlic (Losan)',
   'Ginger & Green Chilli',
@@ -499,7 +499,7 @@ function buildAuthenticSourashtraCombos(rawCatalog: Recipe[], includeNonVeg = fa
     {
       comboId: 'bf-phalar-pongal-sambar',
       mainDishTitle: 'Soft Phalar (Sourashtra Steamed Idli)',
-      pairedWithTitle: 'Sengu-Vangi-Batata Sambar',
+      pairedWithTitle: 'Sevvakailo-Vangi-Batata Sambar',
       pairingTraditionNote: 'Classic Madurai tiffin—fluffy Phalar dunked in aromatic Sourashtra Sambar.',
       primaryKeys: ['__PHALAR_DIIDO__'],
       secondaryKeys: ['sengu-vangi-batata-sambar']
@@ -518,7 +518,7 @@ function buildAuthenticSourashtraCombos(rawCatalog: Recipe[], includeNonVeg = fa
     },
     {
       comboId: 'ln-sambar-thakkali-charu-polte-bhajji',
-      mainDishTitle: 'Steamed Rice + Sengu-Vangi-Batata Sambar (Drumstick, Brinjal & Potato Sambar)',
+      mainDishTitle: 'Steamed Rice (Bhaath) + Sevvakailo-Vangi-Batata Sambar (Drumstick, Brinjal & Potato Sambar)',
       pairedWithTitle: 'Thakkali Charu (Sourashtra Tomato Broth) + Polte Bhajji (Mashed Greens / Keerai Kadayal)',
       pairingTraditionNote: 'Everyday Sourashtra family lunch thali with freshly ground Sambar Bhurko and iron-rich mashed greens.',
       primaryKeys: ['sengu-vangi-batata-sambar', 'Sambhar'],
@@ -2166,8 +2166,9 @@ ${groceryList}
     alla: ['ginger', 'alla', 'inji', 'இஞ்சி'],
     inji: ['ginger', 'inji', 'இஞ்சி'],
     இஞ்சி: ['ginger', 'inji', 'இஞ்சி'],
-    drumstick: ['drumstick', 'sengu', 'murungakkai', 'முருங்கைக்காய்', 'செங்கு'],
-    sengu: ['drumstick', 'sengu', 'murungakkai', 'செங்கு'],
+    drumstick: ['drumstick', 'sevvakailo', 'sevvakai', 'sengu', 'murungakkai', 'முருங்கைக்காய்', 'செங்கு'],
+    sevvakailo: ['drumstick', 'sevvakailo', 'sevvakai', 'sengu', 'murungakkai', 'முருங்கைக்காய்'],
+    sengu: ['drumstick', 'sevvakailo', 'sengu', 'murungakkai', 'செங்கு'],
     curd: ['curd', 'dheim', 'dhi', 'yogurt', 'buttermilk', 'taak', 'more', 'மோர்', 'தயிர்'],
     dheim: ['curd', 'dheim', 'buttermilk', 'மோர்', 'தயிர்'],
     மோர்: ['curd', 'dheim', 'buttermilk', 'மோர்', 'தயிர்'],

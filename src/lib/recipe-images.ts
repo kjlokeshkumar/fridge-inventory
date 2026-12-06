@@ -333,7 +333,7 @@ export function getRecipeImageUrl(recipe?: {
 
   // 9. Ounty & Kolkar (Tangy Gravies)
   if (category.includes('ounty') || category.includes('kolkar')) {
-    if ((fullText.includes('drumstick') || fullText.includes('drum stick') || fullText.includes('sengu')) && (fullText.includes('brinjal') || fullText.includes('vangi') || fullText.includes('batata'))) {
+    if ((fullText.includes('drumstick') || fullText.includes('drum stick') || fullText.includes('sevvakai') || fullText.includes('sengu')) && (fullText.includes('brinjal') || fullText.includes('vangi') || fullText.includes('batata'))) {
       return RECIPE_IMAGE_MAP['sengu-vangi-batata-sambar'];
     }
     if (fullText.includes('dheim') || fullText.includes('curd') || fullText.includes('buttermilk') || fullText.includes('mor')) {

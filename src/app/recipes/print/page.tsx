@@ -46,7 +46,7 @@ export default function RecipesPrintPage() {
         breakfast: { mainDishTitle: 'Phalar / Idli & Medhu Vadai', pairedWithTitle: 'Sourashtra Tiffin Sambar & Chenna Bhurko' },
         lunch: { mainDishTitle: 'Steamed Rice + Losan Kolkar', pairedWithTitle: 'Joman Pilchar + Kachana Bela Kutkiri' },
         eveningSnack: { mainDishTitle: 'Pangarapaan Bhairi', pairedWithTitle: 'Kandha Chutney & Alla Chutni' },
-        dinner: { mainDishTitle: 'Soft Phulka / Chapathi & Sengu Poriyal', pairedWithTitle: 'Tomato Thokku & Thanni Chutney' }
+        dinner: { mainDishTitle: 'Soft Phulka / Chapathi & Sevvakailo Poriyal', pairedWithTitle: 'Tomato Thokku & Thanni Chutney' }
       }));
     }
     setWeeklyPlan(plan);
