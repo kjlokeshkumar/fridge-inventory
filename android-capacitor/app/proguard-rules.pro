@@ -1,30 +1,24 @@
-# Capacitor Plugin rules
+# Capacitor Plugin & Annotation rules (targeted so R8 can shrink/optimize unused code)
 -keep public class * extends com.getcapacitor.Plugin {
     public *;
 }
--keep public class * extends com.getcapacitor.PluginMethod {
+-keep @com.getcapacitor.annotation.CapacitorPlugin public class * {
     public *;
 }
 -keepclassmembers class * {
     @com.getcapacitor.PluginMethod public *;
 }
--keep class com.getcapacitor.** { *; }
 
 # Bridge & Webview Javascript interface
 -keepclassmembers class * {
     @android.webkit.JavascriptInterface <methods>;
 }
 
-# Capacitor Plugins
--keep class com.capawesome.capacitor.googlesignin.** { *; }
--keep class com.capacitorjs.plugins.camera.** { *; }
--keep class com.capacitorjs.plugins.share.** { *; }
+# App entry point
+-keep public class com.fridge.ai.MainActivity
 
-# Google Play Services & Auth
--keep class com.google.android.gms.** { *; }
+# Google Play Services & Coroutines warnings (libraries ship their own consumer ProGuard rules)
 -dontwarn com.google.android.gms.**
-
-# Coroutines & AndroidX
 -dontwarn kotlinx.coroutines.**
 
 # Preserve source file and line numbers for Google Play stack traces and deobfuscation
