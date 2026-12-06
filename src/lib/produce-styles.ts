@@ -360,14 +360,14 @@ export function getIngredientImage(name: string, categoryHint?: string): string 
     return '/images/ingredients/poha.jpg';
   }
 
-  // 28. Salt
+  // 28. Cardamom Pods (Yelakkai / Elachi) — match before Ghee/Sugar
   if (
-    lower.includes('salt') ||
-    lower.includes('mhoda meet') ||
-    lower.includes('உப்பு') ||
-    lower.includes('namak')
+    lower.includes('cardamom') ||
+    lower.includes('elakkai') ||
+    lower.includes('elaichi') ||
+    lower.includes('ஏலக்காய்')
   ) {
-    return '/images/ingredients/salt.jpg';
+    return '/images/ingredients/cardamom.jpg';
   }
 
   // 29. Jaggery / Sugar
@@ -581,6 +581,16 @@ export function getIngredientImage(name: string, categoryHint?: string): string 
   // 48. Gooseberry / Amla (Nellika)
   if (lower.includes('gooseberry') || lower.includes('amla') || lower.includes('nellika') || lower.includes('நெல்லிக்காய்')) {
     return '/images/ingredients/gooseberry.jpg';
+  }
+
+  // 48b. Salt (checked after Oil/Ghee/Turmeric/Butter so combined pantry lines match their primary ingredient)
+  if (
+    lower.includes('salt') ||
+    lower.includes('mhoda meet') ||
+    lower.includes('உப்பு') ||
+    lower.includes('namak')
+  ) {
+    return '/images/ingredients/salt.jpg';
   }
 
   // 49. Fresh Leafy Greens / Keerai / Spinach / Palak / Methi / Mint / Pudina
@@ -837,11 +847,19 @@ export function getIngredientImage(name: string, categoryHint?: string): string 
   }
 
   if (
+    lower.includes('fennel') ||
+    lower.includes('sombu') ||
+    lower.includes('saunf') ||
+    lower.includes('சோம்பு')
+  ) {
+    return '/images/ingredients/mustard_cumin.jpg';
+  }
+
+  if (
     lower.includes('dal') ||
     lower.includes('rice') ||
     lower.includes('flour') ||
     lower.includes('grain') ||
-    lower.includes('seed') ||
     lower.includes('pantry') ||
     lower.includes('batter') ||
     lower.includes('maavu')
@@ -849,7 +867,9 @@ export function getIngredientImage(name: string, categoryHint?: string): string 
     return '/images/ingredients/rice.jpg';
   }
 
-  return '/images/ingredients/tomato.jpg';
+  return categoryHint === 'Produce'
+    ? '/images/ingredients/standard-produce.svg'
+    : '/images/ingredients/standard-ingredient.svg';
 }
 
 export function getRamekinStyle(name: string): RamekinStyle {
