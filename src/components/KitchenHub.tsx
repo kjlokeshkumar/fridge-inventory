@@ -1060,8 +1060,10 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
 
               <div className="pantry-categories-grid">
                 {pantryCategories.map((group) => {
+                  const visibleItems = group.items.filter((item) => !isPantryAddedToShopping(item));
+                  if (visibleItems.length === 0) return null;
                   const groupTitle = language === 'Tamil' ? group.titleTa : group.titleEn;
-                  const groupStocked = group.items.filter((item) => checkedPantrySet.has(item.toLowerCase())).length;
+                  const groupStocked = visibleItems.filter((item) => checkedPantrySet.has(item.toLowerCase())).length;
 
                   return (
                     <div key={group.id} className="pantry-category-card">
@@ -1070,11 +1072,11 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
                           <span className="pantry-category-icon" aria-hidden="true">{group.icon}</span>
                           <h4 className="pantry-category-name">{groupTitle}</h4>
                         </div>
-                        <span className="pantry-category-badge">{groupStocked}/{group.items.length}</span>
+                        <span className="pantry-category-badge">{groupStocked}/{visibleItems.length}</span>
                       </div>
 
                       <ul className="pantry-category-items">
-                        {group.items.map((item) => {
+                        {visibleItems.map((item) => {
                           const key = item.toLowerCase();
                           const isChecked = checkedPantrySet.has(key);
                           const imageSrc = getIngredientImage(item);
