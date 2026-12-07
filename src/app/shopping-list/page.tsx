@@ -138,6 +138,8 @@ export default function ShoppingListPage() {
   const [inspectingIngredient, setInspectingIngredient] = useState<string | null>(null);
   const [showClearShoppingModal, setShowClearShoppingModal] = useState(false);
   const [showClearPantryModal, setShowClearPantryModal] = useState(false);
+  const [activeShoppingTab, setActiveShoppingTab] = useState<'cart' | 'pantry' | 'alerts'>('cart');
+  const [showPantrySuggestionsDrawer, setShowPantrySuggestionsDrawer] = useState(false);
 
   const [userShoppingItems, setUserShoppingItems] = useState<UserShoppingItem[]>(() => {
     if (typeof window !== 'undefined') {
@@ -555,18 +557,101 @@ export default function ShoppingListPage() {
 
   return (
     <div className="shopping-container">
-      <header className="dashboard-header">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
-          <div>
+      <header className="dashboard-header shopping-compact-header">
+        <div className="shopping-top-row">
+          <div className="shopping-title-wrap">
             <h1 className="page-title">{t.shoppingTitle}</h1>
-            <p className="page-subtitle">{t.shoppingSub}</p>
+            {loading && (
+              <span className="spinner" style={{ width: '16px', height: '16px', borderWidth: '2px' }} aria-label={t.loadingShopping} />
+            )}
           </div>
-          {loading && (
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-              <span className="spinner" style={{ width: '18px', height: '18px', borderWidth: '2px' }} />
-              <span>{t.loadingShopping}</span>
-            </div>
-          )}
+
+          <div className="shopping-icon-toolbar">
+            {plan.length > 0 && analysis.pantryChecklist.length > 0 && (
+              <button
+                type="button"
+                className={`shopping-icon-btn ${showPantrySuggestionsDrawer ? 'active' : ''}`}
+                onClick={() => setShowPantrySuggestionsDrawer((v) => !v)}
+                title={t.pantrySuggestionsTitle}
+                aria-label={t.pantrySuggestionsTitle}
+              >
+                💡
+              </button>
+            )}
+            {(displayShoppingItems.length > 0 || plan.length > 0) && (
+              <>
+                <button
+                  type="button"
+                  className="shopping-icon-btn primary"
+                  onClick={() => void handleShare()}
+                  title={t.shareShoppingList}
+                  aria-label={t.shareShoppingList}
+                >
+                  📤
+                </button>
+                <button
+                  type="button"
+                  className="shopping-icon-btn"
+                  onClick={() => void handleCopy()}
+                  title={t.copyShoppingList}
+                  aria-label={t.copyShoppingList}
+                >
+                  📋
+                </button>
+                {checkedItems.length > 0 && (
+                  <button
+                    type="button"
+                    className="shopping-icon-btn"
+                    onClick={handleResetCheckedShopping}
+                    title={`${t.resetCheckedShopping || 'Reset Checked'} (${checkedItems.length})`}
+                    aria-label={t.resetCheckedShopping || 'Reset Checked Items'}
+                  >
+                    🧹
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="shopping-icon-btn danger"
+                  onClick={() => setShowClearShoppingModal(true)}
+                  title={t.clearShoppingList || 'Clear Shopping List'}
+                  aria-label={t.clearShoppingList || 'Clear Shopping List'}
+                >
+                  🗑️
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+
+        {/* Top Navigation Tabs: To Buy | Pantry | Alerts */}
+        <div className="shopping-tabs-bar" role="tablist" aria-label="Shopping sections">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeShoppingTab === 'cart'}
+            className={`shopping-tab-btn ${activeShoppingTab === 'cart' ? 'active' : ''}`}
+            onClick={() => setActiveShoppingTab('cart')}
+          >
+            🛒 {language === 'Tamil' ? 'வாங்க' : 'To Buy'} ({displayShoppingItems.length})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeShoppingTab === 'pantry'}
+            className={`shopping-tab-btn ${activeShoppingTab === 'pantry' ? 'active' : ''}`}
+            onClick={() => setActiveShoppingTab('pantry')}
+          >
+            🧂 {language === 'Tamil' ? 'மளிகை' : 'Pantry'} ({inStockPantryCount}/{totalPantryCount})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeShoppingTab === 'alerts'}
+            className={`shopping-tab-btn ${activeShoppingTab === 'alerts' ? 'active' : ''}`}
+            onClick={() => setActiveShoppingTab('alerts')}
+          >
+            ⚠️ {language === 'Tamil' ? 'எச்சரிக்கை' : 'Alerts'} ({alerts.length})
+          </button>
         </div>
       </header>
 
@@ -580,53 +665,44 @@ export default function ShoppingListPage() {
       )}
       {notice && <p className="shopping-notice" role="status">{notice}</p>}
 
+      {activeShoppingTab === 'cart' && (
       <section className="shopping-section">
-        <div className="shopping-section-heading">
-          <div>
-            <h2>{t.plannedItemsToBuy}</h2>
-            <p className="selector-sub">{t.planShoppingDescription}</p>
-          </div>
-          {(displayShoppingItems.length > 0 || plan.length > 0) && (
-            <div className="shopping-share-actions" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
-              {checkedItems.length > 0 && (
-                <button
-                  type="button"
-                  className="btn-secondary"
-                  onClick={handleResetCheckedShopping}
-                  title={t.resetCheckedShopping || 'Reset Checked Items'}
-                  style={{ minHeight: '38px', fontSize: '0.85rem' }}
-                >
-                  🧹 {t.resetCheckedShopping || (language === 'Tamil' ? 'தேர்வை நீக்கு' : 'Reset Checked')} ({checkedItems.length})
-                </button>
-              )}
-              <button
-                type="button"
-                className="btn-secondary"
-                onClick={() => setShowClearShoppingModal(true)}
-                title={t.clearShoppingList || 'Clear Shopping List'}
-                style={{
-                  minHeight: '38px',
-                  fontSize: '0.85rem',
-                  color: '#b91c1c',
-                  borderColor: 'rgba(185, 28, 28, 0.4)',
-                  background: 'rgba(254, 242, 242, 0.85)',
-                  fontWeight: 600,
-                }}
-              >
-                🗑️ {t.clearShoppingList || (language === 'Tamil' ? 'பட்டியலை அழிக்க' : 'Clear List')}
-              </button>
-              <button type="button" className="btn-primary" onClick={() => void handleShare()}>
-                {t.shareShoppingList}
-              </button>
-              <button type="button" className="btn-secondary" onClick={() => void handleCopy()}>
-                {t.copyShoppingList}
-              </button>
-            </div>
-          )}
+        {/* Always-available Quick Add Custom Item Form at top */}
+        <div className="add-custom-item-bar glass-pane" style={{ marginTop: 0, marginBottom: '12px' }}>
+          <input
+            type="text"
+            placeholder={t.itemNamePlaceholder}
+            value={newCustomItemName}
+            onChange={(e) => setNewCustomItemName(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') handleAddCustomItem(e);
+            }}
+            className="custom-item-name-input"
+          />
+          <input
+            type="text"
+            placeholder={t.itemQtyPlaceholder}
+            value={newCustomItemQty}
+            onChange={(e) => setNewCustomItemQty(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') handleAddCustomItem(e);
+            }}
+            className="custom-item-qty-input"
+          />
+          <button
+            type="button"
+            className="btn-primary custom-add-btn"
+            onClick={handleAddCustomItem}
+            disabled={!newCustomItemName.trim()}
+            title={t.addCustomItem || 'Add item'}
+            aria-label={t.addCustomItem || 'Add item'}
+          >
+            ➕
+          </button>
         </div>
 
-        {/* Pantry Staples Suggestions / Reminders Box */}
-        {plan.length > 0 && analysis.pantryChecklist.length > 0 && (
+        {/* Collapsible Pantry Staples Suggestions Pullout */}
+        {showPantrySuggestionsDrawer && plan.length > 0 && analysis.pantryChecklist.length > 0 && (
           <div className="pantry-suggestions-box glass-pane">
             <div className="pantry-suggestions-header">
               <div className="pantry-suggestions-title-wrap">
@@ -833,43 +909,19 @@ export default function ShoppingListPage() {
                 );
               })}
             </ul>
-
-            {/* Quick Add Custom Item Form */}
-            <div className="add-custom-item-bar glass-pane">
-              <input
-                type="text"
-                placeholder={t.itemNamePlaceholder}
-                value={newCustomItemName}
-                onChange={(e) => setNewCustomItemName(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') handleAddCustomItem(e);
-                }}
-                className="custom-item-name-input"
-              />
-              <input
-                type="text"
-                placeholder={t.itemQtyPlaceholder}
-                value={newCustomItemQty}
-                onChange={(e) => setNewCustomItemQty(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') handleAddCustomItem(e);
-                }}
-                className="custom-item-qty-input"
-              />
-              <button
-                type="button"
-                className="btn-primary custom-add-btn"
-                onClick={handleAddCustomItem}
-                disabled={!newCustomItemName.trim()}
-              >
-                {t.addCustomItem || '+ Add'}
-              </button>
-            </div>
           </>
         )}
+      </section>
+      )}
 
-        {plan.length > 0 && analysis.pantryChecklist.length > 0 && (
-          <div className="pantry-check-panel glass-pane">
+      {activeShoppingTab === 'pantry' && (
+      <section className="shopping-section">
+        {plan.length === 0 || analysis.pantryChecklist.length === 0 ? (
+          <div className="shopping-empty glass-pane">
+            <p>{t.noPlannedItems}</p>
+          </div>
+        ) : (
+          <div className="pantry-check-panel glass-pane" style={{ marginTop: 0 }}>
             <div className="pantry-panel-header">
               <div>
                 <h3 className="pantry-panel-title">{t.checkPantryTitle}</h3>
@@ -976,8 +1028,9 @@ export default function ShoppingListPage() {
                                   e.stopPropagation();
                                   togglePantryChecked(item, e);
                                 }}
+                                title={isChecked ? t.inPantry : t.checkStock}
                               >
-                                {isChecked ? `✓ ${t.inPantry}` : t.checkStock}
+                                {isChecked ? '✓' : '○'}
                               </span>
                               <button
                                 type="button"
@@ -987,8 +1040,9 @@ export default function ShoppingListPage() {
                                   togglePantryInShoppingList(item, e);
                                 }}
                                 title={isPantryAddedToShopping(item) ? t.addedToShoppingList : t.addToShoppingList}
+                                aria-label={isPantryAddedToShopping(item) ? t.addedToShoppingList : t.addToShoppingList}
                               >
-                                {isPantryAddedToShopping(item) ? t.addedToShoppingList : t.addToShoppingList}
+                                {isPantryAddedToShopping(item) ? '✓🛒' : '+🛒'}
                               </button>
                             </div>
                           </li>
@@ -1002,7 +1056,9 @@ export default function ShoppingListPage() {
           </div>
         )}
       </section>
+      )}
 
+      {activeShoppingTab === 'alerts' && (
       <section className="shopping-section inventory-alerts-section">
         <div className="shopping-section-heading">
           <div>
@@ -1040,6 +1096,7 @@ export default function ShoppingListPage() {
           </div>
         )}
       </section>
+      )}
 
       {/* Clear Shopping List Confirmation Modal */}
       {showClearShoppingModal && (

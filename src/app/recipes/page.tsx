@@ -1110,7 +1110,7 @@ export default function RecipesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [language, setLanguage] = useState('English');
-  const [dietPreference, setDietPreference] = useState<'veg' | 'all'>('veg');
+  const [dietPreference, setDietPreference] = useState<'veg' | 'nonveg' | 'both'>('veg');
   const [showWalkthrough, setShowWalkthrough] = useState(false);
   const [inspectingIngredient, setInspectingIngredient] = useState<string | null>(null);
   const [calendarTargetDay, setCalendarTargetDay] = useState<DayMealPlan | null>(null);
@@ -1180,7 +1180,9 @@ export default function RecipesPage() {
     const stored = localStorage.getItem('appLanguage') || 'English';
     setLanguage(stored);
 
-    const storedDiet = localStorage.getItem('sourashtraDietPreference') === 'all' ? 'all' : 'veg';
+    const rawDiet = localStorage.getItem('sourashtraDietPreference');
+    const storedDiet: 'veg' | 'nonveg' | 'both' =
+      rawDiet === 'nonveg' ? 'nonveg' : rawDiet === 'both' || rawDiet === 'all' ? 'both' : 'veg';
     setDietPreference(storedDiet);
 
     const walkthroughDismissed = localStorage.getItem('fridge_chef_walkthrough_dismissed_v1');
@@ -1430,9 +1432,10 @@ export default function RecipesPage() {
     existingPlan: DayMealPlan[] = [],
     preserveWholeWeekPin = isWeekPinned,
     persistPinnedPlan = isWeekPinned,
-    includeNonVeg = dietPreference === 'all'
+    dietMode: 'veg' | 'nonveg' | 'both' = dietPreference
   ) => {
     if (!catalog || catalog.length === 0) return;
+    const includeNonVeg = dietMode !== 'veg';
     const { breakfastCombos, lunchCombos, eveningSnackCombos, dinnerCombos } = buildAuthenticSourashtraCombos(catalog, includeNonVeg);
     if (breakfastCombos.length === 0) return;
 
@@ -1474,6 +1477,7 @@ export default function RecipesPage() {
     const shuffledBreakfast = seedVal === 0 ? breakfastCombos : seededShufflePool(breakfastCombos, seedVal * 13 + 1);
     const shuffledVegLunch = seedVal === 0 ? vegLunchCombos : seededShufflePool(vegLunchCombos, seedVal * 29 + 7);
     const shuffledNonVegLunch = seedVal === 0 ? nonVegLunchCombos : seededShufflePool(nonVegLunchCombos, seedVal * 31 + 3);
+    const shuffledAllLunch = seedVal === 0 ? lunchCombos : seededShufflePool(lunchCombos, seedVal * 29 + 7);
     const shuffledEveningSnacks = seedVal === 0 ? eveningSnackCombos : seededShufflePool(eveningSnackCombos, seedVal * 37 + 11);
     const shuffledVegDinner = seedVal === 0 ? vegDinnerCombos : seededShufflePool(vegDinnerCombos, seedVal * 47 + 19);
     const shuffledAllDinner = seedVal === 0 ? dinnerCombos : seededShufflePool(dinnerCombos, seedVal * 53 + 23);
@@ -1500,14 +1504,18 @@ export default function RecipesPage() {
 
     const newPlan: DayMealPlan[] = upcomingDays.map((dayMeta, idx) => {
       const prevDay = existingPlan[idx];
-      const isMonOrWed = dayMeta.dayName.startsWith('Monday') || dayMeta.dayName.startsWith('Wednesday');
 
       const bf =
         (preserveWholeWeekPin || prevDay?.pinnedSlots?.breakfast) && prevDay?.breakfast?.mainDishTitle
           ? prevDay.breakfast
           : pickUniqueCombo(shuffledBreakfast, idx);
 
-      const lunchPool = includeNonVeg && isMonOrWed && shuffledNonVegLunch.length > 0 ? shuffledNonVegLunch : shuffledVegLunch;
+      const lunchPool =
+        dietMode === 'nonveg' && shuffledNonVegLunch.length > 0
+          ? shuffledNonVegLunch
+          : dietMode === 'both'
+          ? shuffledAllLunch
+          : shuffledVegLunch;
       const ln =
         (preserveWholeWeekPin || prevDay?.pinnedSlots?.lunch) && prevDay?.lunch?.mainDishTitle
           ? prevDay.lunch
@@ -1518,7 +1526,7 @@ export default function RecipesPage() {
           ? prevDay.eveningSnack
           : pickUniqueCombo(shuffledEveningSnacks, idx);
 
-      const dinnerPool = includeNonVeg && isMonOrWed ? shuffledAllDinner : shuffledVegDinner;
+      const dinnerPool = dietMode === 'veg' ? shuffledVegDinner : shuffledAllDinner;
       const dn =
         (preserveWholeWeekPin || prevDay?.pinnedSlots?.dinner) && prevDay?.dinner?.mainDishTitle
           ? prevDay.dinner
@@ -1592,7 +1600,10 @@ export default function RecipesPage() {
           weeklyPlan,
           preserveWholeWeekPin,
           preserveWholeWeekPin,
-          (localStorage.getItem('sourashtraDietPreference') === 'all')
+          (() => {
+            const raw = localStorage.getItem('sourashtraDietPreference');
+            return raw === 'nonveg' ? 'nonveg' : raw === 'both' || raw === 'all' ? 'both' : 'veg';
+          })()
         );
       }
     } catch (e: unknown) {
@@ -1652,24 +1663,21 @@ export default function RecipesPage() {
     }
   };
 
-  const toggleDietPreference = () => {
-    const next: 'veg' | 'all' = dietPreference === 'veg' ? 'all' : 'veg';
+  const selectDietPreference = (next: 'veg' | 'nonveg' | 'both') => {
     setDietPreference(next);
     localStorage.setItem('sourashtraDietPreference', next);
     if (next === 'veg' && selectedCategory.toLowerCase().includes('non-veg')) {
       setSelectedCategory('All');
     }
     if (recipes.length > 0) {
-      generateOrUpdateWeeklyPlan(recipes, plannerSeed, [], false, false, next === 'all');
+      generateOrUpdateWeeklyPlan(recipes, plannerSeed, [], false, false, next);
     }
   };
 
   const swapSingleSlot = (dayIdx: number, slot: 'breakfast' | 'lunch' | 'eveningSnack' | 'dinner') => {
     if (recipes.length === 0) return;
-    const includeNonVeg = dietPreference === 'all';
+    const includeNonVeg = dietPreference !== 'veg';
     const { breakfastCombos, lunchCombos, eveningSnackCombos, dinnerCombos } = buildAuthenticSourashtraCombos(recipes, includeNonVeg);
-    const targetDayName = weeklyPlan[dayIdx]?.dayName || '';
-    const isMonOrWed = targetDayName.startsWith('Monday') || targetDayName.startsWith('Wednesday');
     let pool =
       slot === 'breakfast'
         ? breakfastCombos
@@ -1678,9 +1686,12 @@ export default function RecipesPage() {
         : slot === 'eveningSnack'
         ? eveningSnackCombos
         : dinnerCombos;
-    if (!includeNonVeg || !isMonOrWed) {
+    if (dietPreference === 'veg') {
       const vegPool = pool.filter((c) => !isNonVegCombo(c));
       if (vegPool.length > 0) pool = vegPool;
+    } else if (dietPreference === 'nonveg' && slot === 'lunch') {
+      const nvPool = pool.filter((c) => isNonVegCombo(c));
+      if (nvPool.length > 0) pool = nvPool;
     }
 
     const currentlyUsedIds = new Set(weeklyPlan.map((d) => d[slot]?.comboId));
@@ -2235,7 +2246,7 @@ ${groceryList}
   };
 
   const dietVisibleRecipes = useMemo(
-    () => (dietPreference === 'all' ? recipes : recipes.filter((r) => !isNonVegRecipe(r))),
+    () => (dietPreference === 'veg' ? recipes.filter((r) => !isNonVegRecipe(r)) : recipes),
     [recipes, dietPreference]
   );
 
@@ -2869,16 +2880,34 @@ ${groceryList}
               </p>
             </div>
             <div className="planner-actions">
-              <button
-                type="button"
-                className={`btn-pin-plan ${dietPreference === 'veg' ? 'pinned' : ''}`}
-                onClick={toggleDietPreference}
-                title="Toggle Vegetarian Only vs Veg & Non-Veg (Mondays & Wednesdays)"
+              <div
+                role="group"
+                aria-label="Dietary preference for 7-day plan"
+                style={{ display: 'inline-flex', borderRadius: '8px', border: '1.5px solid rgba(45, 110, 119, 0.28)', overflow: 'hidden', background: '#fff' }}
               >
-                {dietPreference === 'veg'
-                  ? (language === 'Tamil' ? '🥬 சைவம் மட்டும்' : '🥬 Veg Only')
-                  : (language === 'Tamil' ? '🍗 சைவம் + அசைவம் (திங்/புதன்)' : '🍗 Veg + Non-Veg (Mon/Wed)')}
-              </button>
+                {([
+                  { key: 'veg', label: language === 'Tamil' ? '🥬 சைவம்' : '🥬 Veg' },
+                  { key: 'nonveg', label: language === 'Tamil' ? '🍗 அசைவம்' : '🍗 Non-Veg' },
+                  { key: 'both', label: language === 'Tamil' ? '🍽️ இரண்டும்' : '🍽️ Both' }
+                ] as const).map((opt) => (
+                  <button
+                    key={opt.key}
+                    type="button"
+                    onClick={() => selectDietPreference(opt.key)}
+                    style={{
+                      padding: '6px 10px',
+                      fontSize: '0.78rem',
+                      fontWeight: 600,
+                      border: 'none',
+                      cursor: 'pointer',
+                      background: dietPreference === opt.key ? '#245961' : 'transparent',
+                      color: dietPreference === opt.key ? '#ffffff' : '#1f1a17'
+                    }}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
               <button
                 type="button"
                 className={`btn-pin-plan ${isWeekPinned ? 'pinned' : ''}`}
