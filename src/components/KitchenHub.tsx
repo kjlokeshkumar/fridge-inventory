@@ -322,10 +322,16 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
     if (existingIndex >= 0) {
       const updated = userShoppingItems.filter((_, idx) => idx !== existingIndex);
       saveUserShoppingItems(updated);
-      setNotice(language === 'Tamil' ? `${formatItem(stapleName)} பட்டியலிலிருந்து நீக்கப்பட்டது` : `Removed ${stapleName} from shopping list`);
+      setNotice(language === 'Tamil' ? `${formatItem(stapleName)} பட்டியலிலிருந்து நீக்கப்பட்டது` : `Removed ${stapleName} from To Buy`);
     } else {
       if (e?.currentTarget) {
         triggerSparklesAtElement(e.currentTarget as HTMLElement, 'celebrate');
+      }
+      // Uncheck "in pantry" since user marked it as needing to be bought
+      if (checkedPantrySet.has(norm)) {
+        const updatedPantry = checkedPantryItems.filter((p) => p !== norm);
+        setCheckedPantryItems(updatedPantry);
+        localStorage.setItem('checkedPantryItemsV1', JSON.stringify(updatedPantry));
       }
       const bulkQty = getDefaultPantryBulkQuantity(stapleName);
       const updated: UserShoppingItem[] = [
@@ -339,7 +345,7 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
         },
       ];
       saveUserShoppingItems(updated);
-      setNotice(language === 'Tamil' ? `${formatItem(stapleName)} (${bulkQty}) பட்டியலில் சேர்க்கப்பட்டது` : `Added ${stapleName} (${bulkQty}) to shopping list`);
+      setNotice(language === 'Tamil' ? `${formatItem(stapleName)} (${bulkQty}) வாங்க வேண்டிய பட்டியலில் சேர்க்கப்பட்டது` : `Added ${stapleName} (${bulkQty}) to To Buy`);
     }
   };
 
@@ -559,6 +565,9 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
     const updated = willCheck ? [...checkedPantryItems, key] : checkedPantryItems.filter((item) => item !== key);
     setCheckedPantryItems(updated);
     localStorage.setItem('checkedPantryItemsV1', JSON.stringify(updated));
+    if (willCheck && userShoppingItems.some((u) => u.item.toLowerCase() === key && u.isPantry)) {
+      saveUserShoppingItems(userShoppingItems.filter((u) => !(u.item.toLowerCase() === key && u.isPantry)));
+    }
   };
 
   const handleConfirmClearShoppingList = () => {
@@ -1100,16 +1109,6 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
                               </div>
 
                               <div className="pantry-item-actions">
-                                <span
-                                  className={`pantry-stock-pill ${isChecked ? 'pill-in-pantry' : 'pill-check'}`}
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    togglePantryChecked(item, e);
-                                  }}
-                                  title={isChecked ? t.inPantry : t.checkStock}
-                                >
-                                  {isChecked ? '✓' : '○'}
-                                </span>
                                 <button
                                   type="button"
                                   className={`pantry-add-shopping-btn ${isPantryAddedToShopping(item) ? 'is-added' : ''}`}
