@@ -896,9 +896,17 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
             <div className="shopping-empty glass-pane">
               <p>{t.noPlannedItems}</p>
             </div>
+          ) : uncheckedItems.length === 0 ? (
+            <div className="shopping-empty glass-pane">
+              <h3>🎉 {language === 'Tamil' ? 'அனைத்து பொருட்களும் வாங்கப்பட்டன!' : 'All items bought!'}</h3>
+              <p>{displayShoppingItems.length} / {displayShoppingItems.length}</p>
+              <button type="button" className="btn-secondary btn-sm" onClick={handleResetCheckedShopping}>
+                🧹 {t.resetCheckedShopping || 'Reset Checked'}
+              </button>
+            </div>
           ) : (
             <ul className="plan-shopping-list">
-              {displayShoppingItems.map((item) => {
+              {uncheckedItems.map((item) => {
                 const itemKey = item.item.toLowerCase();
                 const checked = checkedSet.has(itemKey);
                 const imageSrc = getIngredientImage(item.item);
