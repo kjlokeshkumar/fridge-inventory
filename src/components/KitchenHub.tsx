@@ -709,7 +709,8 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
             className={`shopping-tab-btn ${activeTab === 'fridge' ? 'active' : ''}`}
             onClick={() => setActiveTab('fridge')}
           >
-            🧊 {language === 'Tamil' ? 'ஃபிரிட்ஜ்' : 'Fridge'} ({inventory.length})
+            <span className="ktab-top">🧊 {inventory.length}</span>
+            <span className="ktab-label">{language === 'Tamil' ? 'ஃபிரிட்ஜ்' : 'Fridge'}</span>
           </button>
           <button
             type="button"
@@ -718,7 +719,8 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
             className={`shopping-tab-btn ${activeTab === 'cart' ? 'active' : ''}`}
             onClick={() => setActiveTab('cart')}
           >
-            🛒 {language === 'Tamil' ? 'வாங்க' : 'To Buy'} ({displayShoppingItems.length})
+            <span className="ktab-top">🛒 {displayShoppingItems.length}</span>
+            <span className="ktab-label">{language === 'Tamil' ? 'வாங்க' : 'To Buy'}</span>
           </button>
           <button
             type="button"
@@ -727,7 +729,8 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
             className={`shopping-tab-btn ${activeTab === 'pantry' ? 'active' : ''}`}
             onClick={() => setActiveTab('pantry')}
           >
-            🧂 {language === 'Tamil' ? 'மளிகை' : 'Pantry'} ({inStockPantryCount}/{totalPantryCount})
+            <span className="ktab-top">🧂 {inStockPantryCount}/{totalPantryCount}</span>
+            <span className="ktab-label">{language === 'Tamil' ? 'மளிகை' : 'Pantry'}</span>
           </button>
           <button
             type="button"
@@ -736,7 +739,8 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
             className={`shopping-tab-btn ${activeTab === 'alerts' ? 'active' : ''}`}
             onClick={() => setActiveTab('alerts')}
           >
-            ⚠️ {language === 'Tamil' ? 'எச்சரிக்கை' : 'Alerts'} ({alerts.length})
+            <span className="ktab-top">⚠️ {alerts.length}</span>
+            <span className="ktab-label">{language === 'Tamil' ? 'எச்சரிக்கை' : 'Alerts'}</span>
           </button>
         </div>
       </header>
