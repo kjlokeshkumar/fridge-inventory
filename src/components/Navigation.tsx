@@ -98,14 +98,6 @@ export default function Navigation() {
       const target = e.target as Element | null;
       if (window.innerWidth <= 768 && isTextInput(target)) {
         document.body.classList.add('keyboard-open');
-        setTimeout(() => {
-          if (!target || document.activeElement !== target) return;
-          const vvHeight = window.visualViewport?.height || window.innerHeight;
-          const rect = (target as HTMLElement).getBoundingClientRect();
-          if (rect.bottom > vvHeight - 20) {
-            (target as HTMLElement).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          }
-        }, 220);
       }
     };
 

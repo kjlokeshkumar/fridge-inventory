@@ -3325,7 +3325,7 @@ ${groceryList}
             <div className="recipe-search-box-wrap">
               <span className="recipe-search-icon" aria-hidden="true">🔍</span>
               <input
-                type="search"
+                type="text"
                 inputMode="search"
                 enterKeyHint="search"
                 className="recipe-search-input"

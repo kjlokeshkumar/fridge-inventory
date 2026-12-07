@@ -41,6 +41,10 @@
   padding: 0;
 }
 
+html {
+  background: var(--bg-main);
+}
+
 body {
   background: var(--bg-main);
   color: var(--text-color);
@@ -172,7 +176,6 @@ body::before {
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   box-sizing: border-box;
-  animation: fadeIn 0.5s ease-out;
 }
 
 .site-footer {
@@ -430,14 +433,12 @@ body::before {
   display: none;
 }
 
-/* Hide Bottom Nav when software keyboard is open without collapsing page height/footer */
-body.keyboard-open .bottom-nav,
-body:has(input:focus:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]):not([readonly]), textarea:focus:not([readonly])) .bottom-nav {
+/* Hide Bottom Nav when software keyboard is open without heavy :has() relayout */
+body.keyboard-open .bottom-nav {
   display: none !important;
 }
 
-body.keyboard-open .page-wrapper,
-body:has(input:focus:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]):not([readonly]), textarea:focus:not([readonly])) .page-wrapper {
+body.keyboard-open .page-wrapper {
   padding-bottom: 16px !important;
 }
 

@@ -106,7 +106,7 @@ export default function FridgeInventoryPanel({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement)?.tagName)) {
         e.preventDefault();
-        const searchInput = document.querySelector<HTMLInputElement>('input[type="search"]');
+        const searchInput = document.querySelector<HTMLInputElement>('input[inputmode="search"]');
         if (searchInput) {
           searchInput.focus();
           searchInput.select();
@@ -397,7 +397,9 @@ export default function FridgeInventoryPanel({
       <label className={styles.searchBox}>
         <span className={styles.searchIcon} aria-hidden="true">🔍</span>
         <input
-          type="search"
+          type="text"
+          inputMode="search"
+          enterKeyHint="search"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           aria-label="Search inventory"
