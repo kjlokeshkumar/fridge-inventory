@@ -709,7 +709,14 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
                   <button
                     type="button"
                     className={`shopping-icon-btn ${showPantrySuggestionsDrawer ? 'active' : ''}`}
-                    onClick={() => setShowPantrySuggestionsDrawer((v) => !v)}
+                    onClick={() => {
+                      if (activeTab !== 'cart') {
+                        setActiveTab('cart');
+                        setShowPantrySuggestionsDrawer(true);
+                      } else {
+                        setShowPantrySuggestionsDrawer((v) => !v);
+                      }
+                    }}
                     title={t.pantrySuggestionsTitle}
                     aria-label={t.pantrySuggestionsTitle}
                   >
@@ -898,6 +905,65 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
 
       {activeTab === 'cart' && (
         <section className="shopping-section">
+          {showPantrySuggestionsDrawer && plan.length > 0 && analysis.pantryChecklist.length > 0 && (
+            <div className="pantry-suggestions-box glass-pane" style={{ marginBottom: '12px' }}>
+              <div className="pantry-suggestions-header">
+                <div className="pantry-suggestions-title-wrap">
+                  <span className="pantry-suggestions-icon" aria-hidden="true">💡</span>
+                  <div>
+                    <h3 className="pantry-suggestions-title">{t.pantrySuggestionsTitle}</h3>
+                    <p className="pantry-suggestions-desc">{t.pantrySuggestionsSubtitle}</p>
+                  </div>
+                </div>
+                {analysis.pantryChecklist.some((s) => !isPantryAddedToShopping(s)) && (
+                  <button
+                    type="button"
+                    className="btn-secondary btn-sm"
+                    onClick={handleAddAllPantrySuggestions}
+                    title={t.addAllPantrySuggestions}
+                    style={{ minHeight: '34px', fontSize: '0.80rem' }}
+                  >
+                    ➕ {t.addAllPantrySuggestions}
+                  </button>
+                )}
+              </div>
+              <div className="pantry-suggestions-chips">
+                {analysis.pantryChecklist.map((staple) => {
+                  const isAdded = isPantryAddedToShopping(staple);
+                  const imageSrc = getIngredientImage(staple);
+                  const defaultQty = getDefaultPantryBulkQuantity(staple);
+                  return (
+                    <div key={staple} className={`pantry-suggestion-chip ${isAdded ? 'chip-added' : ''}`}>
+                      <img
+                        src={imageSrc || '/images/ingredients/standard-ingredient.svg'}
+                        alt={staple}
+                        className="chip-thumb"
+                        loading="lazy"
+                        onError={(e) => {
+                          const target = e.currentTarget as HTMLImageElement;
+                          target.onerror = null;
+                          target.src = '/images/ingredients/standard-ingredient.svg';
+                        }}
+                      />
+                      <span className="chip-name" title={formatItem(staple)}>
+                        {formatItem(staple)}
+                      </span>
+                      <span className="chip-bulk-qty">{defaultQty}</span>
+                      <button
+                        type="button"
+                        className={`chip-add-btn ${isAdded ? 'btn-added' : ''}`}
+                        onClick={(e) => togglePantryInShoppingList(staple, e)}
+                        aria-label={`Add ${formatItem(staple)} to shopping list`}
+                      >
+                        {isAdded ? t.addedToShoppingList : t.addToShoppingList}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           <div className="add-custom-item-bar glass-pane" style={{ marginTop: 0, marginBottom: '12px' }}>
             <input
               type="text"
@@ -972,65 +1038,6 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
                   {sub.label}
                 </button>
               ))}
-            </div>
-          )}
-
-          {showPantrySuggestionsDrawer && plan.length > 0 && analysis.pantryChecklist.length > 0 && (
-            <div className="pantry-suggestions-box glass-pane">
-              <div className="pantry-suggestions-header">
-                <div className="pantry-suggestions-title-wrap">
-                  <span className="pantry-suggestions-icon" aria-hidden="true">💡</span>
-                  <div>
-                    <h3 className="pantry-suggestions-title">{t.pantrySuggestionsTitle}</h3>
-                    <p className="pantry-suggestions-desc">{t.pantrySuggestionsSubtitle}</p>
-                  </div>
-                </div>
-                {analysis.pantryChecklist.some((s) => !isPantryAddedToShopping(s)) && (
-                  <button
-                    type="button"
-                    className="btn-secondary btn-sm"
-                    onClick={handleAddAllPantrySuggestions}
-                    title={t.addAllPantrySuggestions}
-                    style={{ minHeight: '34px', fontSize: '0.80rem' }}
-                  >
-                    ➕ {t.addAllPantrySuggestions}
-                  </button>
-                )}
-              </div>
-              <div className="pantry-suggestions-chips">
-                {analysis.pantryChecklist.map((staple) => {
-                  const isAdded = isPantryAddedToShopping(staple);
-                  const imageSrc = getIngredientImage(staple);
-                  const defaultQty = getDefaultPantryBulkQuantity(staple);
-                  return (
-                    <div key={staple} className={`pantry-suggestion-chip ${isAdded ? 'chip-added' : ''}`}>
-                      <img
-                        src={imageSrc || '/images/ingredients/standard-ingredient.svg'}
-                        alt={staple}
-                        className="chip-thumb"
-                        loading="lazy"
-                        onError={(e) => {
-                          const target = e.currentTarget as HTMLImageElement;
-                          target.onerror = null;
-                          target.src = '/images/ingredients/standard-ingredient.svg';
-                        }}
-                      />
-                      <span className="chip-name" title={formatItem(staple)}>
-                        {formatItem(staple)}
-                      </span>
-                      <span className="chip-bulk-qty">{defaultQty}</span>
-                      <button
-                        type="button"
-                        className={`chip-add-btn ${isAdded ? 'btn-added' : ''}`}
-                        onClick={(e) => togglePantryInShoppingList(staple, e)}
-                        aria-label={`Add ${formatItem(staple)} to shopping list`}
-                      >
-                        {isAdded ? t.addedToShoppingList : t.addToShoppingList}
-                      </button>
-                    </div>
-                  );
-                })}
-              </div>
             </div>
           )}
 

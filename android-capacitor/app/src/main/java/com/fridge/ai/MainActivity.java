@@ -39,10 +39,12 @@ public class MainActivity extends BridgeActivity {
         if (contentView != null) {
             ViewCompat.setOnApplyWindowInsetsListener(contentView, (view, windowInsets) -> {
                 Insets bars = windowInsets.getInsets(
-                        WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime()
+                        WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()
                 );
-                view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
-                return WindowInsetsCompat.CONSUMED;
+                boolean imeVisible = windowInsets.isVisible(WindowInsetsCompat.Type.ime());
+                int bottomPadding = imeVisible ? 0 : bars.bottom;
+                view.setPadding(bars.left, bars.top, bars.right, bottomPadding);
+                return windowInsets;
             });
         }
 

@@ -78,7 +78,7 @@ export async function POST(req: NextRequest) {
 
     const ai = new GoogleGenAI({ apiKey });
     const MODEL_CANDIDATES = Array.from(
-      new Set([process.env.GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-2.5-flash-lite'].filter(Boolean) as string[])
+      new Set([process.env.GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-3.5-flash-lite'].filter(Boolean) as string[])
     );
 
     const prompt = buildFridgeVisionPrompt(new Date().toISOString().split('T')[0]);

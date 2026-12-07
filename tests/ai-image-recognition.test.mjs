@@ -108,7 +108,7 @@ test('AI Fridge & Dish Photo Analyzer - recognizes real food accurately with zer
   const prompt = buildFridgeVisionPrompt(new Date().toISOString().split('T')[0]);
 
   const modelCandidates = Array.from(
-    new Set([process.env.GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-2.5-flash-lite'].filter(Boolean))
+    new Set([process.env.GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-3.5-flash-lite'].filter(Boolean))
   );
   let result;
   let lastErr;
