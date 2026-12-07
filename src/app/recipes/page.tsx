@@ -2875,15 +2875,12 @@ ${groceryList}
                 </span>
               </h2>
               <p className="selector-sub">{t.chooseRecipePrompt}</p>
-              <p className="selector-sub planner-sync-sub" style={{ marginTop: '4px', fontSize: '0.82rem', color: '#5c4d42' }}>
-                💡 {t.plannerInventorySyncNotice}
-              </p>
             </div>
             <div className="planner-actions">
               <div
                 role="group"
                 aria-label="Dietary preference for 7-day plan"
-                style={{ display: 'inline-flex', borderRadius: '8px', border: '1.5px solid rgba(45, 110, 119, 0.28)', overflow: 'hidden', background: '#fff' }}
+                className="planner-diet-toggle"
               >
                 {([
                   { key: 'veg', label: language === 'Tamil' ? '🥬 சைவம்' : '🥬 Veg' },
@@ -2894,88 +2891,95 @@ ${groceryList}
                     key={opt.key}
                     type="button"
                     onClick={() => selectDietPreference(opt.key)}
-                    style={{
-                      padding: '6px 10px',
-                      fontSize: '0.78rem',
-                      fontWeight: 600,
-                      border: 'none',
-                      cursor: 'pointer',
-                      background: dietPreference === opt.key ? '#245961' : 'transparent',
-                      color: dietPreference === opt.key ? '#ffffff' : '#1f1a17'
-                    }}
+                    className={dietPreference === opt.key ? 'active' : ''}
                   >
                     {opt.label}
                   </button>
                 ))}
               </div>
-              <button
-                type="button"
-                className={`btn-pin-plan ${isWeekPinned ? 'pinned' : ''}`}
-                onClick={(e) => {
-                  if (!isWeekPinned) triggerSparklesAtElement(e.currentTarget, 'celebrate');
-                  togglePinEntireWeek();
-                }}
-              >
-                {isWeekPinned ? t.planPinned : t.pinAndSavePlan}
-              </button>
-              <button
-                type="button"
-                className="btn-resample-plan"
-                onClick={(e) => {
-                  triggerSparklesAtElement(e.currentTarget, 'add');
-                  handleResampleWeek();
-                }}
-                title="Shuffle and formulate fresh authentic Sourashtra combinations for unpinned days"
-              >
-                {t.resamplePlan}
-              </button>
-              <button
-                type="button"
-                className="btn-secondary btn-sm"
-                onClick={() => {
-                  triggerSparkles(window.innerWidth / 2, window.innerHeight / 3, 'open');
-                  setShowWalkthrough((v) => !v);
-                }}
-              >
-                ✨ {t.howItWorks || (language === 'Tamil' ? 'இது எப்படி வேலை செய்கிறது?' : 'How It Works')}
-              </button>
-              <button
-                type="button"
-                className="btn-secondary btn-sm"
-                onClick={handlePrintPlan}
-              >
-                {t.printPlan}
-              </button>
-              <button
-                type="button"
-                className="btn-secondary btn-sm"
-                onClick={handleDownloadIcsCalendar}
-              >
-                {t.exportCalendar}
-              </button>
-              <button
-                type="button"
-                className="btn-secondary btn-sm"
-                onClick={(e) => openBhurkoModal(e)}
-              >
-                🥣 {t.bhurkoSpiceGuide || 'Bhurko Spice Guide'}
-              </button>
-              <button
-                type="button"
-                className="planner-quick-search-btn"
-                onClick={() => {
-                  setActiveRecipesTab('recipes');
-                  setTimeout(() => {
-                    const searchInput = document.querySelector<HTMLInputElement>('input.recipe-search-input');
-                    if (searchInput) {
-                      searchInput.focus();
-                      searchInput.select();
-                    }
-                  }, 80);
-                }}
-              >
-                🔍 {language === 'Tamil' ? `${recipes.length || 329} குறிப்புகளைத் தேடு` : `Search All ${recipes.length || 329} Recipes`} →
-              </button>
+              <div className="planner-icon-bar">
+                <button
+                  type="button"
+                  className={`planner-icon-btn btn-pin-plan ${isWeekPinned ? 'pinned' : ''}`}
+                  onClick={(e) => {
+                    if (!isWeekPinned) triggerSparklesAtElement(e.currentTarget, 'celebrate');
+                    togglePinEntireWeek();
+                  }}
+                  title={isWeekPinned ? t.planPinned : t.pinAndSavePlan}
+                  aria-label={isWeekPinned ? t.planPinned : t.pinAndSavePlan}
+                >
+                  {isWeekPinned ? '📌✓' : '📌'}
+                </button>
+                <button
+                  type="button"
+                  className="planner-icon-btn btn-resample-plan"
+                  onClick={(e) => {
+                    triggerSparklesAtElement(e.currentTarget, 'add');
+                    handleResampleWeek();
+                  }}
+                  title={t.resamplePlan}
+                  aria-label={t.resamplePlan}
+                >
+                  🎲
+                </button>
+                <button
+                  type="button"
+                  className="planner-icon-btn btn-secondary"
+                  onClick={() => {
+                    triggerSparkles(window.innerWidth / 2, window.innerHeight / 3, 'open');
+                    setShowWalkthrough((v) => !v);
+                  }}
+                  title={t.howItWorks || (language === 'Tamil' ? 'இது எப்படி வேலை செய்கிறது?' : 'How It Works')}
+                  aria-label={t.howItWorks || 'How It Works'}
+                >
+                  ❓
+                </button>
+                <button
+                  type="button"
+                  className="planner-icon-btn btn-secondary"
+                  onClick={handlePrintPlan}
+                  title={t.printPlan}
+                  aria-label={t.printPlan}
+                >
+                  🖨️
+                </button>
+                <button
+                  type="button"
+                  className="planner-icon-btn btn-secondary"
+                  onClick={handleDownloadIcsCalendar}
+                  title={t.exportCalendar}
+                  aria-label={t.exportCalendar}
+                >
+                  📅
+                </button>
+                <button
+                  type="button"
+                  className="planner-icon-btn btn-secondary"
+                  onClick={(e) => openBhurkoModal(e)}
+                  title={t.bhurkoSpiceGuide || 'Bhurko Spice Guide'}
+                  aria-label={t.bhurkoSpiceGuide || 'Bhurko Spice Guide'}
+                >
+                  🌶️
+                </button>
+                <button
+                  type="button"
+                  className="planner-icon-btn planner-quick-search-btn"
+                  onClick={() => {
+                    setActiveRecipesTab('recipes');
+                    setTimeout(() => {
+                      const searchInput = document.querySelector<HTMLInputElement>('input.recipe-search-input');
+                      if (searchInput) {
+                        searchInput.focus();
+                        searchInput.select();
+                      }
+                    }, 80);
+                  }}
+                  title={language === 'Tamil' ? `${recipes.length || 329} குறிப்புகளைத் தேடு` : `Search All ${recipes.length || 329} Recipes`}
+                  aria-label={language === 'Tamil' ? `${recipes.length || 329} குறிப்புகளைத் தேடு` : `Search All ${recipes.length || 329} Recipes`}
+                >
+                  🔍
+                </button>
+              </div>
             </div>
           </div>
 
@@ -3011,8 +3015,9 @@ ${groceryList}
                     onClick={() => setCalendarTargetDay(day)}
                     className="gcal-day-link"
                     title={`${t.addToCalendar} (${day.dayName})`}
+                    aria-label={`${t.addToCalendar} (${day.dayName})`}
                   >
-                    📆 {t.addToCalendar}
+                    📆
                   </button>
                 </div>
 
@@ -3042,16 +3047,18 @@ ${groceryList}
                             className={`slot-mini-btn ${isSlotPinned ? 'active' : ''}`}
                             onClick={() => toggleSlotPin(dIdx, slotKey)}
                             title={isSlotPinned ? t.unpinMeal : t.pinMeal}
+                            aria-label={isSlotPinned ? t.unpinMeal : t.pinMeal}
                           >
-                            {isSlotPinned ? `📌 ${t.pinnedTag}` : `📌 ${t.pinTag}`}
+                            {isSlotPinned ? '📌✓' : '📌'}
                           </button>
                           <button
                             type="button"
                             className="slot-mini-btn"
                             onClick={() => swapSingleSlot(dIdx, slotKey)}
-                            title="Swap with another authentic Sourashtra combination"
+                            title={t.swapMeal || 'Swap meal'}
+                            aria-label={t.swapMeal || 'Swap meal'}
                           >
-                            🔄 {t.swapMeal}
+                            🔄
                           </button>
                         </div>
                       </div>
@@ -3079,7 +3086,7 @@ ${groceryList}
                           />
                           <span className="combo-dish-text">🍽️ {formatDishTitle(safeString(combo?.mainDishTitle), language)}</span>
                         </div>
-                        <span className="view-recipe-pill">📖 {t.recipeLink} →</span>
+                        <span className="view-recipe-pill" aria-hidden="true">📖 →</span>
                       </button>
 
                       {/* Clickable Paired Side Dish Hyperlink -> Opens Full Recipe Modal on 'paired' tab */}
@@ -3110,7 +3117,7 @@ ${groceryList}
                             {formatDishTitle(safeString(combo?.pairedWithTitle), language)}
                           </span>
                         </div>
-                        <span className="view-recipe-pill">📖 {t.recipeLink} →</span>
+                        <span className="view-recipe-pill" aria-hidden="true">📖 →</span>
                       </button>
 
                       {/* Traditional Pairing Note */}

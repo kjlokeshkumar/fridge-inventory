@@ -2237,6 +2237,51 @@
   flex-wrap: wrap;
 }
 
+.planner-diet-toggle {
+  display: inline-flex;
+  border-radius: 8px;
+  border: 1.5px solid rgba(45, 110, 119, 0.28);
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.planner-diet-toggle button {
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  color: #1f1a17;
+  white-space: nowrap;
+}
+
+.planner-diet-toggle button.active {
+  background: #245961;
+  color: #ffffff;
+}
+
+.planner-icon-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.planner-icon-btn {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  padding: 0 !important;
+  font-size: 0.96rem !important;
+  line-height: 1 !important;
+  border-radius: 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 2px 0 rgba(31, 26, 23, 0.12), 0 1px 3px rgba(31, 26, 23, 0.06);
+}
+
 .planner-actions > button,
 .planner-actions > a {
   height: 34px !important;
@@ -2989,32 +3034,32 @@
     white-space: nowrap !important;
   }
 
-  /* Planner Action Buttons: Compact flexible 2-column grid without bleeding */
+  /* Planner Action Buttons: Compact diet toggle + single-row icon bar */
   .planner-actions {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
     gap: 8px !important;
     width: 100% !important;
-    margin-top: 10px !important;
+    margin-top: 8px !important;
   }
 
-  .planner-actions > button,
-  .btn-resample-plan,
-  .btn-pin-plan {
-    min-width: 0 !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 42px !important;
-    padding: 6px 8px !important;
+  .planner-diet-toggle button {
+    padding: 5px 8px !important;
     font-size: 0.74rem !important;
-    white-space: normal !important;
-    line-height: 1.25 !important;
-    text-align: center !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    word-break: normal !important;
-    overflow-wrap: break-word !important;
+  }
+
+  .planner-icon-bar {
+    gap: 5px !important;
+  }
+
+  .planner-icon-btn {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    font-size: 0.9rem !important;
   }
 
   /* Justified text alignment for planner instructions */
