@@ -174,6 +174,16 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
   }, [initialTab]);
 
   useEffect(() => {
+    setNotice('');
+  }, [activeTab]);
+
+  useEffect(() => {
+    if (!notice) return;
+    const timer = setTimeout(() => setNotice(''), 4000);
+    return () => clearTimeout(timer);
+  }, [notice]);
+
+  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         if (showClearShoppingModal) setShowClearShoppingModal(false);
