@@ -181,7 +181,7 @@
 
 .tableHeaderRow {
   display: grid;
-  grid-template-columns: 32px minmax(140px, 1fr) 90px auto;
+  grid-template-columns: minmax(140px, 1fr) 90px auto;
   align-items: center;
   padding: 6px 12px;
   background: #fbf8f2;
@@ -219,7 +219,7 @@
 
 .inventoryRow {
   display: grid;
-  grid-template-columns: 32px minmax(140px, 1fr) 90px auto;
+  grid-template-columns: minmax(140px, 1fr) 90px auto;
   align-items: center;
   padding: 10px 12px;
   border-bottom: 1px solid rgba(45, 110, 119, 0.12);
@@ -414,13 +414,13 @@
 
 @media (max-width: 480px) {
   .tableHeaderRow {
-    grid-template-columns: 28px minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
   .thCategory {
     display: none;
   }
   .inventoryRow {
-    grid-template-columns: 28px minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     padding: 8px 8px;
   }
   .categoryCol {

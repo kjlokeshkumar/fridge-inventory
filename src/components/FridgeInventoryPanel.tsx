@@ -51,7 +51,6 @@ export default function FridgeInventoryPanel({
   onRefreshInventory,
   onAddToShopping,
 }: FridgeInventoryPanelProps) {
-  const [checkedItems, setCheckedItems] = useState<Set<number>>(new Set());
   const [search, setSearch] = useState('');
   const [inspectingIngredient, setInspectingIngredient] = useState<string | null>(null);
   const [pendingDeletedItem, setPendingDeletedItem] = useState<KitchenInventoryItem | null>(null);
@@ -104,20 +103,6 @@ export default function FridgeInventoryPanel({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [showAddModal, showClearModal, setShowAddModal, setShowClearModal]);
-
-  const toggleCheck = (id: number, e: React.MouseEvent) => {
-    e.stopPropagation();
-    const willCheck = !checkedItems.has(id);
-    if (willCheck) {
-      triggerSparklesAtElement(e.currentTarget as HTMLElement, 'celebrate');
-    }
-    setCheckedItems((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  };
 
   const finalizeDelete = async (id: number) => {
     try {
@@ -422,7 +407,6 @@ export default function FridgeInventoryPanel({
                 </div>
 
                 <div className={styles.tableHeaderRow} aria-hidden="true">
-                  <span className={styles.thCheck}>{t.thCheck || '✓'}</span>
                   <span className={styles.thItem}>{t.thItem || 'Item'}</span>
                   <span className={styles.thCategory}>{t.thCategory || 'Category'}</span>
                   <span className={styles.thStatus}>{t.thStatus || 'Qty / Status'}</span>
@@ -431,22 +415,10 @@ export default function FridgeInventoryPanel({
                 <div className={styles.groupTable} role="table" aria-label={`${formatCategory(category, language)} Inventory Table`}>
                   {groupItems.map((item) => {
                     const style = getProduceStyle(item.name);
-                    const isChecked = checkedItems.has(item.id);
                     const isExpired = isInventoryItemExpired(item.expirationDate);
                     const isSoon = !isExpired && isInventoryItemExpiringSoon(item.expirationDate);
                     return (
-                      <div key={item.id} className={`${styles.inventoryRow} ${isChecked ? styles.rowChecked : ''}`} role="row">
-                        <div
-                          className={styles.checkColumn}
-                          onClick={(e) => toggleCheck(item.id, e)}
-                          role="cell"
-                        >
-                          <span
-                            className={`${styles.checkBox} ${isChecked ? styles.checked : ''}`}
-                            aria-label={`Select ${item.name}`}
-                          />
-                        </div>
-
+                      <div key={item.id} className={styles.inventoryRow} role="row">
                         <button
                           type="button"
                           className={styles.itemInfoColBtn}
