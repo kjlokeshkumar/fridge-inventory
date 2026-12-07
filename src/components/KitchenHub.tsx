@@ -181,6 +181,7 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
   const [editingQuantityValue, setEditingQuantityValue] = useState<string>('');
   const [newCustomItemName, setNewCustomItemName] = useState('');
   const [newCustomItemQty, setNewCustomItemQty] = useState('');
+  const [cartSubTab, setCartSubTab] = useState<'all' | 'fridge' | 'pantry'>('all');
 
   useEffect(() => {
     setActiveTab(initialTab);
@@ -686,7 +687,7 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
                   title={t.quickAddItem || 'Add Item'}
                   aria-label={t.quickAddItem || 'Add Item'}
                 >
-                  <span className="sib-icon" aria-hidden="true">➕</span>
+                  <span className="sib-icon" aria-hidden="true" style={{ fontWeight: 800, fontSize: '1.25rem', lineHeight: 0.9, color: '#ffffff' }}>+</span>
                   <span className="sib-label">{language === 'Tamil' ? 'சேர்' : 'Add'}</span>
                 </button>
                 {activeTab === 'fridge' && fridgeInventory.length > 0 && (
@@ -875,10 +876,55 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
               disabled={!newCustomItemName.trim()}
               title={t.addCustomItem || 'Add item'}
               aria-label={t.addCustomItem || 'Add item'}
+              style={{ fontWeight: 800, fontSize: '1.3rem', color: '#ffffff' }}
             >
-              ➕
+              +
             </button>
           </div>
+
+          {uncheckedItems.length > 0 && (
+            <div
+              role="tablist"
+              aria-label="Filter To Buy by Fridge or Pantry"
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+                gap: '6px',
+                marginBottom: '12px',
+                background: '#f6eadb',
+                padding: '4px',
+                borderRadius: '9px',
+                border: '1px solid rgba(45, 110, 119, 0.16)',
+              }}
+            >
+              {([
+                { id: 'all', label: `${language === 'Tamil' ? 'அனைத்தும்' : 'All'} (${uncheckedItems.length})` },
+                { id: 'fridge', label: `🧊 ${language === 'Tamil' ? 'ஃபிரிட்ஜ்' : 'Fridge'} (${uncheckedItems.filter((i) => !i.isPantry).length})` },
+                { id: 'pantry', label: `🧂 ${language === 'Tamil' ? 'மளிகை' : 'Pantry'} (${uncheckedItems.filter((i) => Boolean(i.isPantry)).length})` },
+              ] as const).map((sub) => (
+                <button
+                  key={sub.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={cartSubTab === sub.id}
+                  onClick={() => setCartSubTab(sub.id)}
+                  style={{
+                    padding: '6px 4px',
+                    borderRadius: '7px',
+                    border: 'none',
+                    fontSize: '0.76rem',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    background: cartSubTab === sub.id ? '#245961' : 'transparent',
+                    color: cartSubTab === sub.id ? '#ffffff' : '#5c4d42',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {sub.label}
+                </button>
+              ))}
+            </div>
+          )}
 
           {showPantrySuggestionsDrawer && plan.length > 0 && analysis.pantryChecklist.length > 0 && (
             <div className="pantry-suggestions-box glass-pane">
@@ -959,7 +1005,11 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
             </div>
           ) : (
             <ul className="plan-shopping-list">
-              {uncheckedItems.map((item) => {
+              {uncheckedItems
+                .filter((item) =>
+                  cartSubTab === 'all' ? true : cartSubTab === 'pantry' ? Boolean(item.isPantry) : !item.isPantry
+                )
+                .map((item) => {
                 const itemKey = item.item.toLowerCase();
                 const checked = checkedSet.has(itemKey);
                 const imageSrc = getIngredientImage(item.item);
