@@ -575,7 +575,8 @@ export default function ShoppingListPage() {
                 title={t.pantrySuggestionsTitle}
                 aria-label={t.pantrySuggestionsTitle}
               >
-                💡
+                <span className="sib-icon" aria-hidden="true">💡</span>
+                <span className="sib-label">{language === 'Tamil' ? 'குறிப்பு' : 'Tips'}</span>
               </button>
             )}
             {(displayShoppingItems.length > 0 || plan.length > 0) && (
@@ -587,7 +588,8 @@ export default function ShoppingListPage() {
                   title={t.shareShoppingList}
                   aria-label={t.shareShoppingList}
                 >
-                  📤
+                  <span className="sib-icon" aria-hidden="true">📤</span>
+                  <span className="sib-label">{language === 'Tamil' ? 'பகிர்' : 'Share'}</span>
                 </button>
                 <button
                   type="button"
@@ -596,7 +598,8 @@ export default function ShoppingListPage() {
                   title={t.copyShoppingList}
                   aria-label={t.copyShoppingList}
                 >
-                  📋
+                  <span className="sib-icon" aria-hidden="true">📋</span>
+                  <span className="sib-label">{language === 'Tamil' ? 'நகல்' : 'Copy'}</span>
                 </button>
                 {checkedItems.length > 0 && (
                   <button
@@ -606,7 +609,8 @@ export default function ShoppingListPage() {
                     title={`${t.resetCheckedShopping || 'Reset Checked'} (${checkedItems.length})`}
                     aria-label={t.resetCheckedShopping || 'Reset Checked Items'}
                   >
-                    🧹
+                    <span className="sib-icon" aria-hidden="true">🧹</span>
+                    <span className="sib-label">{language === 'Tamil' ? 'நீக்கு' : 'Reset'}</span>
                   </button>
                 )}
                 <button
@@ -616,7 +620,8 @@ export default function ShoppingListPage() {
                   title={t.clearShoppingList || 'Clear Shopping List'}
                   aria-label={t.clearShoppingList || 'Clear Shopping List'}
                 >
-                  🗑️
+                  <span className="sib-icon" aria-hidden="true">🗑️</span>
+                  <span className="sib-label">{language === 'Tamil' ? 'அழி' : 'Clear'}</span>
                 </button>
               </>
             )}

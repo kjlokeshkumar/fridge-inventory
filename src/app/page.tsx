@@ -398,15 +398,6 @@ export default function Home() {
               <span className={styles.iconGlyph} aria-hidden="true">➕</span>
               <span className={styles.iconLabel}>{language === 'Tamil' ? 'சேர்' : 'Add'}</span>
             </button>
-            <Link
-              className={`${styles.iconActionBtn} ${styles.iconActionPrimary}`}
-              href="/upload"
-              title={t.homeScanTitle || 'Scan Receipt or Photo'}
-              aria-label={t.homeScanTitle || 'Scan Receipt or Photo'}
-            >
-              <span className={styles.iconGlyph} aria-hidden="true">📷</span>
-              <span className={styles.iconLabel}>{language === 'Tamil' ? 'ஸ்கேன்' : 'Scan'}</span>
-            </Link>
             {items.length > 0 && (
               <button
                 type="button"
@@ -519,7 +510,16 @@ export default function Home() {
                             >
                               {style.icon}
                             </div>
-                            <span className={styles.itemName}>{formatItemName(item.name, language)}</span>
+                            <div className={styles.itemTextStack}>
+                              <span className={styles.itemName}>{formatItemName(item.name, language)}</span>
+                              {item.expirationDate && (
+                                <span
+                                  className={`${styles.expirySub} ${isExpired ? styles.expiryExpired : isSoon ? styles.expirySoon : ''}`}
+                                >
+                                  {isExpired ? `⚠️ Expired (${item.expirationDate})` : `Exp: ${item.expirationDate}`}
+                                </span>
+                              )}
+                            </div>
                           </button>
 
                           <div className={styles.categoryCol} role="cell">
@@ -527,14 +527,6 @@ export default function Home() {
                           </div>
 
                           <div className={styles.itemActionArea} role="cell">
-                            {item.expirationDate && (
-                              <span
-                                className={`${styles.expiryPill} ${isExpired ? styles.expiryExpired : isSoon ? styles.expirySoon : ''}`}
-                                title={item.expirationDate}
-                              >
-                                {isExpired ? '⚠️ Exp' : item.expirationDate}
-                              </span>
-                            )}
                             <div className={styles.quantityBlock}>
                               <button
                                 type="button"

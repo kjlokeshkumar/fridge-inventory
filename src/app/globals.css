@@ -504,7 +504,7 @@ body:has(input:focus:not([type="checkbox"]):not([type="radio"]):not([type="file"
   }
 
   .bottom-nav-label {
-    font-size: clamp(0.55rem, 1.85vw, 0.64rem);
+    font-size: clamp(0.64rem, 2.2vw, 0.72rem);
     line-height: 1.1;
     white-space: nowrap;
     overflow: hidden;
@@ -512,40 +512,8 @@ body:has(input:focus:not([type="checkbox"]):not([type="radio"]):not([type="file"
     max-width: 100%;
     text-align: center;
     display: block;
-    letter-spacing: -0.02em;
-    padding: 0 1px;
-  }
-
-  /* Special Floating Scan Button in the middle */
-  .bottom-nav-item.scan-btn {
-    position: relative;
-    top: -12px;
-    overflow: visible;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    padding: 0;
-    margin: 0;
-    flex: 0 0 48px;
-    min-width: 48px;
-    max-width: 48px;
-  }
-
-  .scan-icon-container {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 14px var(--primary-glow);
-    border: 3px solid #fffdf8;
-    transition: all 0.25s ease;
-    padding: 0;
-    margin: 0 auto;
-    box-sizing: border-box;
+    letter-spacing: -0.01em;
+    padding: 0 2px;
   }
 
   .scan-camera-svg {

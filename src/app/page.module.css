@@ -180,16 +180,17 @@
 
 .tableHeaderRow {
   display: grid;
-  grid-template-columns: 34px minmax(130px, 1fr) 95px 105px;
+  grid-template-columns: 32px minmax(140px, 1fr) 90px auto;
   align-items: center;
   padding: 6px 12px;
   background: #fbf8f2;
   border-bottom: 1.5px solid rgba(45, 110, 119, 0.16);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: #5c4d42;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+  gap: 8px;
 }
 
 .thCheck {
@@ -217,12 +218,13 @@
 
 .inventoryRow {
   display: grid;
-  grid-template-columns: 34px minmax(130px, 1fr) 95px 105px;
+  grid-template-columns: 32px minmax(140px, 1fr) 90px auto;
   align-items: center;
-  padding: 8px 12px;
+  padding: 10px 12px;
   border-bottom: 1px solid rgba(45, 110, 119, 0.12);
   background: #ffffff;
   transition: background-color 0.12s ease;
+  gap: 8px;
 }
 
 .inventoryRow:nth-child(even) {
@@ -296,12 +298,32 @@
 
 .itemName {
   color: var(--text-main, #1f1a17);
-  font-size: 0.90rem;
+  font-size: 0.96rem;
   font-weight: 600;
   letter-spacing: -0.01em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.itemTextStack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  gap: 3px;
+}
+
+.expirySub {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6b5d54;
+  background: rgba(244, 238, 228, 0.85);
+  padding: 2px 7px;
+  border-radius: 5px;
+  line-height: 1.2;
 }
 
 .categoryCol {
@@ -328,6 +350,8 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .quantityBlock {
@@ -498,11 +522,11 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  min-width: 44px;
-  height: 38px;
-  padding: 3px 8px;
-  border-radius: 8px;
+  gap: 3px;
+  min-width: 50px;
+  height: 44px;
+  padding: 4px 10px;
+  border-radius: 9px;
   border: 1.5px solid rgba(45, 110, 119, 0.25);
   background: #ffffff;
   color: #1f1a17;
@@ -523,12 +547,12 @@
 }
 
 .iconGlyph {
-  font-size: 0.92rem;
+  font-size: 1rem;
   line-height: 1;
 }
 
 .iconLabel {
-  font-size: 0.58rem;
+  font-size: 0.68rem;
   font-weight: 700;
   line-height: 1;
 }
