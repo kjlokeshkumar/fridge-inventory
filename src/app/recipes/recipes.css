@@ -2321,10 +2321,10 @@
 }
 
 .btn-pin-plan.pinned {
-  background: var(--primary-teal) !important;
-  color: #ffffff !important;
-  border-color: var(--primary-teal) !important;
-  box-shadow: 0 2px 0 #183e44, 0 2px 4px rgba(36, 89, 97, 0.2) !important;
+  background: #e6f4f5 !important;
+  color: #183e44 !important;
+  border: 2px solid var(--primary-teal) !important;
+  box-shadow: 0 2px 0 #183e44, 0 2px 4px rgba(36, 89, 97, 0.16) !important;
 }
 
 .btn-gold {
@@ -2471,9 +2471,9 @@
 }
 
 .slot-mini-btn.active {
-  background: var(--primary-teal);
-  border-color: var(--primary-teal);
-  color: #ffffff;
+  background: #e6f4f5;
+  border: 2px solid var(--primary-teal);
+  color: #183e44;
   box-shadow: 0 1.5px 0 #183e44;
 }
 

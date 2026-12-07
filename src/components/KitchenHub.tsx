@@ -721,7 +721,8 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
                   <>
                     <button
                       type="button"
-                      className="shopping-icon-btn primary"
+                      className="shopping-icon-btn"
+                      style={{ background: '#e6f4f5', borderColor: '#245961', color: '#183e44' }}
                       onClick={() => void handleShare()}
                       title={t.shareShoppingList}
                       aria-label={t.shareShoppingList}
