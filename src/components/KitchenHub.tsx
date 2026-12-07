@@ -709,7 +709,7 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
             className={`shopping-tab-btn ${activeTab === 'fridge' ? 'active' : ''}`}
             onClick={() => setActiveTab('fridge')}
           >
-            <span className="ktab-top">🧊 {inventory.length}</span>
+            <span className="ktab-top">🧊 {inventory.filter((i) => i.quantity > 0).length}/{inventory.length}</span>
             <span className="ktab-label">{language === 'Tamil' ? 'ஃபிரிட்ஜ்' : 'Fridge'}</span>
           </button>
           <button
@@ -719,7 +719,7 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
             className={`shopping-tab-btn ${activeTab === 'cart' ? 'active' : ''}`}
             onClick={() => setActiveTab('cart')}
           >
-            <span className="ktab-top">🛒 {displayShoppingItems.length}</span>
+            <span className="ktab-top">🛒 {displayShoppingItems.length - uncheckedItems.length}/{displayShoppingItems.length}</span>
             <span className="ktab-label">{language === 'Tamil' ? 'வாங்க' : 'To Buy'}</span>
           </button>
           <button
