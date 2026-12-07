@@ -294,7 +294,7 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
       };
     });
 
-    return [...baseItems, ...userItemsMapped];
+    return [...userItemsMapped.slice().reverse(), ...baseItems];
   }, [analysis.toPurchase, userShoppingItems, quantityOverrides]);
 
   const uncheckedItems = displayShoppingItems.filter((item) => !checkedSet.has(item.item.toLowerCase()));
@@ -333,6 +333,8 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
       const updated = userShoppingItems.filter((_, idx) => idx !== existingIndex);
       saveUserShoppingItems(updated);
       setNotice(language === 'Tamil' ? `${formatItem(stapleName)} பட்டியலிலிருந்து நீக்கப்பட்டது` : `Removed ${stapleName} from To Buy`);
+    } else if (analysis.toPurchase.some((p) => p.item.toLowerCase() === norm)) {
+      setNotice(language === 'Tamil' ? `${formatItem(stapleName)} ஏற்கனவே பட்டியலில் உள்ளது` : `${stapleName} is already in To Buy`);
     } else {
       if (e?.currentTarget) {
         triggerSparklesAtElement(e.currentTarget as HTMLElement, 'celebrate');
