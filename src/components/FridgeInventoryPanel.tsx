@@ -36,6 +36,9 @@ interface FridgeInventoryPanelProps {
   setShowClearModal: React.Dispatch<React.SetStateAction<boolean>>;
   onRefreshInventory: () => void;
   onAddToShopping?: (name: string) => void;
+  defaultCategory?: string;
+  showMealPlannerCta?: boolean;
+  emptyText?: string;
 }
 
 export default function FridgeInventoryPanel({
@@ -50,6 +53,9 @@ export default function FridgeInventoryPanel({
   setShowClearModal,
   onRefreshInventory,
   onAddToShopping,
+  defaultCategory = 'Produce',
+  showMealPlannerCta = true,
+  emptyText,
 }: FridgeInventoryPanelProps) {
   const [search, setSearch] = useState('');
   const [inspectingIngredient, setInspectingIngredient] = useState<string | null>(null);
@@ -58,7 +64,7 @@ export default function FridgeInventoryPanel({
   const [undoCountdown, setUndoCountdown] = useState(5);
   const [isClearingAll, setIsClearingAll] = useState(false);
   const [newItemName, setNewItemName] = useState('');
-  const [newItemCategory, setNewItemCategory] = useState('Produce');
+  const [newItemCategory, setNewItemCategory] = useState(defaultCategory);
   const [newItemQty, setNewItemQty] = useState<string>('1');
   const [isSubmittingNew, setIsSubmittingNew] = useState(false);
   const [suggestions, setSuggestions] = useState<SmartSuggestion[]>([]);
@@ -66,6 +72,12 @@ export default function FridgeInventoryPanel({
   const deleteTimerRef = useRef<NodeJS.Timeout | null>(null);
   const countdownIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const pendingItemRef = useRef<KitchenInventoryItem | null>(null);
+
+  useEffect(() => {
+    if (showAddModal) {
+      setNewItemCategory(defaultCategory);
+    }
+  }, [showAddModal, defaultCategory]);
 
   useEffect(() => {
     try {
@@ -83,6 +95,12 @@ export default function FridgeInventoryPanel({
       if (countdownIntervalRef.current) clearInterval(countdownIntervalRef.current);
     };
   }, []);
+
+  useEffect(() => {
+    if (showAddModal) {
+      setNewItemCategory(defaultCategory);
+    }
+  }, [showAddModal, defaultCategory]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -393,7 +411,7 @@ export default function FridgeInventoryPanel({
         <p className={styles.statusMessage} role="alert">Unable to load your inventory. Please try again.</p>
       ) : visibleGroups.length === 0 ? (
         <div className={styles.emptyState}>
-          <p>{items.length === 0 ? t.emptyInventorySub : 'No items match your search.'}</p>
+          <p>{items.length === 0 ? (emptyText || t.emptyInventorySub) : 'No items match your search.'}</p>
           {items.length === 0 && <Link href="/upload">{t.scanItems}</Link>}
         </div>
       ) : (
@@ -504,15 +522,17 @@ export default function FridgeInventoryPanel({
         </div>
       )}
 
-      <div className={styles.floatingCtaContainer}>
-        <Link
-          href="/recipes"
-          className={styles.floatingRecipeButton}
-          title={t.viewMealPlanner || '7-Day Meal Plan & Recipes'}
-        >
-          📅 {t.viewMealPlanner || '7-Day Meal Plan & Recipes'}
-        </Link>
-      </div>
+      {showMealPlannerCta && (
+        <div className={styles.floatingCtaContainer}>
+          <Link
+            href="/recipes"
+            className={styles.floatingRecipeButton}
+            title={t.viewMealPlanner || '7-Day Meal Plan & Recipes'}
+          >
+            📅 {t.viewMealPlanner || '7-Day Meal Plan & Recipes'}
+          </Link>
+        </div>
+      )}
 
       {/* 5-Second Undo Toast Banners */}
       {pendingDeletedItem && (

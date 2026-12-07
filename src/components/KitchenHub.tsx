@@ -151,6 +151,19 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
     return [];
   });
 
+  const [dismissedShoppingItems, setDismissedShoppingItems] = useState<string[]>(() => {
+    if (typeof window !== 'undefined') {
+      const stored = localStorage.getItem('dismissedShoppingItemsV1');
+      if (stored) {
+        try {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed)) return parsed;
+        } catch {}
+      }
+    }
+    return [];
+  });
+
   const [quantityOverrides, setQuantityOverrides] = useState<Record<string, string>>(() => {
     if (typeof window !== 'undefined') {
       const stored = localStorage.getItem('shoppingQuantityOverridesV1');
@@ -257,11 +270,20 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
   }, [fetchKitchenData, language]);
 
   const t = UI_TRANSLATIONS[language] || UI_TRANSLATIONS.English;
+  const fridgeInventory = useMemo(
+    () => inventory.filter((item) => (item.category || '').toLowerCase() !== 'pantry'),
+    [inventory]
+  );
+  const pantryInventory = useMemo(
+    () => inventory.filter((item) => (item.category || '').toLowerCase() === 'pantry'),
+    [inventory]
+  );
   const analysis = useMemo(
     () => calculateWeeklyShopping(plan, inventory.filter((item) => item.quantity > 0).map((item) => item.name)),
     [plan, inventory]
   );
   const checkedSet = useMemo(() => new Set(checkedItems), [checkedItems]);
+  const dismissedSet = useMemo(() => new Set(dismissedShoppingItems), [dismissedShoppingItems]);
   const formatItem = (name: string) => (language === 'Tamil' ? toTamilItemName(name) : name);
 
   const saveUserShoppingItems = (items: UserShoppingItem[]) => {
@@ -275,27 +297,31 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
   };
 
   const displayShoppingItems = useMemo(() => {
-    const baseItems = analysis.toPurchase.map((item) => {
-      const key = item.item.toLowerCase();
-      return {
-        id: `plan:${key}`,
-        item: item.item,
-        quantity: quantityOverrides[key] !== undefined ? quantityOverrides[key] : item.quantity,
-        isPantry: false,
-        isCustom: false,
-      };
-    });
+    const baseItems = analysis.toPurchase
+      .filter((item) => !dismissedSet.has(item.item.toLowerCase()))
+      .map((item) => {
+        const key = item.item.toLowerCase();
+        return {
+          id: `plan:${key}`,
+          item: item.item,
+          quantity: quantityOverrides[key] !== undefined ? quantityOverrides[key] : item.quantity,
+          isPantry: false,
+          isCustom: false,
+        };
+      });
 
-    const userItemsMapped = userShoppingItems.map((item) => {
-      const key = item.item.toLowerCase();
-      return {
-        ...item,
-        quantity: quantityOverrides[key] !== undefined ? quantityOverrides[key] : item.quantity,
-      };
-    });
+    const userItemsMapped = userShoppingItems
+      .filter((item) => !dismissedSet.has(item.item.toLowerCase()))
+      .map((item) => {
+        const key = item.item.toLowerCase();
+        return {
+          ...item,
+          quantity: quantityOverrides[key] !== undefined ? quantityOverrides[key] : item.quantity,
+        };
+      });
 
     return [...userItemsMapped.slice().reverse(), ...baseItems];
-  }, [analysis.toPurchase, userShoppingItems, quantityOverrides]);
+  }, [analysis.toPurchase, userShoppingItems, quantityOverrides, dismissedSet]);
 
   const uncheckedItems = displayShoppingItems.filter((item) => !checkedSet.has(item.item.toLowerCase()));
 
@@ -390,15 +416,28 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
     );
   };
 
-  const handleRemoveUserItem = (id: string) => {
-    const updated = userShoppingItems.filter((u) => u.id !== id && u.item.toLowerCase() !== id.toLowerCase());
-    saveUserShoppingItems(updated);
+  const handleRemoveShoppingItem = (item: UserShoppingItem) => {
+    const norm = item.item.toLowerCase();
+    if (item.isPantry || item.isCustom) {
+      const updated = userShoppingItems.filter((u) => u.id !== item.id && u.item.toLowerCase() !== norm);
+      saveUserShoppingItems(updated);
+    } else {
+      const nextDismissed = Array.from(new Set([...dismissedShoppingItems, norm]));
+      setDismissedShoppingItems(nextDismissed);
+      localStorage.setItem('dismissedShoppingItemsV1', JSON.stringify(nextDismissed));
+    }
+    setNotice(language === 'Tamil' ? `${formatItem(item.item)} பட்டியலிலிருந்து நீக்கப்பட்டது` : `Removed ${item.item} from To Buy`);
   };
 
   const handleAddToShoppingByName = (itemName: string) => {
     const trimmed = itemName.trim();
     if (!trimmed) return;
     const norm = trimmed.toLowerCase();
+    if (dismissedSet.has(norm)) {
+      const nextDismissed = dismissedShoppingItems.filter((d) => d !== norm);
+      setDismissedShoppingItems(nextDismissed);
+      localStorage.setItem('dismissedShoppingItemsV1', JSON.stringify(nextDismissed));
+    }
     if (userShoppingItems.some((u) => u.item.toLowerCase() === norm) || analysis.toPurchase.some((p) => p.item.toLowerCase() === norm)) {
       setNotice(language === 'Tamil' ? `${formatItem(trimmed)} ஏற்கனவே பட்டியலில் உள்ளது` : `${trimmed} is already in To Buy`);
       return;
@@ -415,18 +454,19 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
     setNotice(language === 'Tamil' ? `${formatItem(trimmed)} வாங்க வேண்டிய பட்டியலில் சேர்க்கப்பட்டது` : `Added ${trimmed} to To Buy`);
   };
 
-  const handleMoveToFridge = async (item: UserShoppingItem, e?: React.MouseEvent) => {
+  const handleMoveToStorage = async (item: UserShoppingItem, target: 'fridge' | 'pantry', e?: React.MouseEvent) => {
     e?.stopPropagation();
     if (e?.currentTarget) {
       triggerSparklesAtElement(e.currentTarget as HTMLElement, 'celebrate');
     }
+    const targetCategory = target === 'pantry' ? 'Pantry' : 'Produce';
     try {
       const res = await fetch('/api/inventory', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: item.item,
-          category: item.isPantry ? 'Pantry' : 'Produce',
+          category: targetCategory,
           quantity: 1,
         }),
       });
@@ -434,12 +474,21 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
       if (res.ok && data.item) {
         setInventory((prev) => [data.item, ...prev.filter((i) => i.id !== data.item.id)]);
         if (item.isCustom || item.isPantry) {
-          handleRemoveUserItem(item.id || item.item);
+          saveUserShoppingItems(userShoppingItems.filter((u) => u.id !== item.id && u.item.toLowerCase() !== item.item.toLowerCase()));
+        } else {
+          const norm = item.item.toLowerCase();
+          const nextDismissed = Array.from(new Set([...dismissedShoppingItems, norm]));
+          setDismissedShoppingItems(nextDismissed);
+          localStorage.setItem('dismissedShoppingItemsV1', JSON.stringify(nextDismissed));
         }
-        setNotice(language === 'Tamil' ? `${formatItem(item.item)} குளிர்சாதனப் பெட்டியில் சேர்க்கப்பட்டது` : `Moved ${item.item} to Fridge`);
+        setNotice(
+          target === 'pantry'
+            ? (language === 'Tamil' ? `${formatItem(item.item)} மளிகையில் சேர்க்கப்பட்டது` : `Moved ${item.item} to Pantry`)
+            : (language === 'Tamil' ? `${formatItem(item.item)} ஃபிரிட்ஜில் சேர்க்கப்பட்டது` : `Moved ${item.item} to Fridge`)
+        );
       }
     } catch (err) {
-      console.error('Failed to move shopping item to fridge:', err);
+      console.error('Failed to move shopping item to inventory:', err);
     }
   };
 
@@ -588,8 +637,10 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
     setCheckedItems([]);
     saveUserShoppingItems([]);
     saveQuantityOverrides({});
+    setDismissedShoppingItems([]);
     localStorage.removeItem('userShoppingItemsV1');
     localStorage.removeItem('shoppingQuantityOverridesV1');
+    localStorage.removeItem('dismissedShoppingItemsV1');
     setShowClearShoppingModal(false);
     setNotice(t.clearShoppingListSuccess || (language === 'Tamil' ? 'ஷாப்பிங் பட்டியல் மற்றும் உணவு திட்டம் அழிக்கப்பட்டது' : 'Shopping list and weekly meal plan cleared'));
   };
@@ -623,7 +674,7 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
           </div>
 
           <div className="shopping-icon-toolbar">
-            {activeTab === 'fridge' ? (
+            {(activeTab === 'fridge' || activeTab === 'pantry') ? (
               <>
                 <button
                   type="button"
@@ -638,7 +689,7 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
                   <span className="sib-icon" aria-hidden="true">➕</span>
                   <span className="sib-label">{language === 'Tamil' ? 'சேர்' : 'Add'}</span>
                 </button>
-                {inventory.length > 0 && (
+                {activeTab === 'fridge' && fridgeInventory.length > 0 && (
                   <button
                     type="button"
                     className="shopping-icon-btn danger"
@@ -730,7 +781,7 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
             className={`shopping-tab-btn ${activeTab === 'fridge' ? 'active' : ''}`}
             onClick={() => setActiveTab('fridge')}
           >
-            <span className="ktab-top">🧊 {inventory.filter((i) => i.quantity > 0).length}/{inventory.length}</span>
+            <span className="ktab-top">🧊 {fridgeInventory.filter((i) => i.quantity > 0).length}/{fridgeInventory.length}</span>
             <span className="ktab-label">{language === 'Tamil' ? 'ஃபிரிட்ஜ்' : 'Fridge'}</span>
           </button>
           <button
@@ -750,7 +801,7 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
             className={`shopping-tab-btn ${activeTab === 'pantry' ? 'active' : ''}`}
             onClick={() => setActiveTab('pantry')}
           >
-            <span className="ktab-top">🧂 {inStockPantryCount}/{totalPantryCount}</span>
+            <span className="ktab-top">🧂 {pantryInventory.length} • {inStockPantryCount}/{totalPantryCount}</span>
             <span className="ktab-label">{language === 'Tamil' ? 'மளிகை' : 'Pantry'}</span>
           </button>
           <button
@@ -778,7 +829,7 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
 
       {activeTab === 'fridge' && (
         <FridgeInventoryPanel
-          items={inventory}
+          items={fridgeInventory}
           setItems={setInventory}
           loading={loading}
           loadError={loadError}
@@ -789,6 +840,8 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
           setShowClearModal={setShowClearFridgeModal}
           onRefreshInventory={() => void fetchKitchenData(language)}
           onAddToShopping={handleAddToShoppingByName}
+          defaultCategory="Produce"
+          showMealPlannerCta={true}
         />
       )}
 
@@ -994,27 +1047,32 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
                           </span>
                           <button
                             type="button"
-                            className="pantry-add-shopping-btn"
-                            onClick={(e) => void handleMoveToFridge(item, e)}
-                            title={language === 'Tamil' ? 'வாங்கியதை ஃபிரிட்ஜில் சேர்' : 'Bought → Move to Fridge'}
-                            aria-label={`Move ${formatItem(item.item)} to Fridge`}
+                            className="move-storage-btn"
+                            onClick={(e) => void handleMoveToStorage(item, 'fridge', e)}
+                            title={language === 'Tamil' ? 'வாங்கியதை ஃபிரிட்ஜில் சேர்' : 'Move bought item to Fridge'}
                           >
-                            +🧊
+                            {language === 'Tamil' ? '→ ஃபிரிட்ஜ்' : '→ Fridge'}
                           </button>
-                          {(item.isPantry || item.isCustom) && (
-                            <button
-                              type="button"
-                              className="btn-remove-shopping-item"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleRemoveUserItem(item.id || item.item);
-                              }}
-                              title={t.removeItem}
-                              aria-label={`Remove ${formatItem(item.item)}`}
-                            >
-                              ✕
-                            </button>
-                          )}
+                          <button
+                            type="button"
+                            className="move-storage-btn"
+                            onClick={(e) => void handleMoveToStorage(item, 'pantry', e)}
+                            title={language === 'Tamil' ? 'வாங்கியதை மளிகையில் சேர்' : 'Move bought item to Pantry'}
+                          >
+                            {language === 'Tamil' ? '→ மளிகை' : '→ Pantry'}
+                          </button>
+                          <button
+                            type="button"
+                            className="btn-remove-shopping-item"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleRemoveShoppingItem(item);
+                            }}
+                            title={t.removeItem || 'Not going to buy — remove'}
+                            aria-label={`Remove ${formatItem(item.item)}`}
+                          >
+                            ✕
+                          </button>
                         </div>
                       )}
                     </div>
@@ -1028,11 +1086,25 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
 
       {activeTab === 'pantry' && (
         <section className="shopping-section">
-          {plan.length === 0 || analysis.pantryChecklist.length === 0 ? (
-            <div className="shopping-empty glass-pane">
-              <p>{t.noPlannedItems}</p>
-            </div>
-          ) : (
+          <div style={{ marginBottom: '16px' }}>
+            <FridgeInventoryPanel
+              items={pantryInventory}
+              setItems={setInventory}
+              loading={loading}
+              loadError={loadError}
+              language={language}
+              showAddModal={showAddFridgeModal}
+              setShowAddModal={setShowAddFridgeModal}
+              showClearModal={showClearFridgeModal}
+              setShowClearModal={setShowClearFridgeModal}
+              onRefreshInventory={() => void fetchKitchenData(language)}
+              onAddToShopping={handleAddToShoppingByName}
+              defaultCategory="Pantry"
+              showMealPlannerCta={false}
+              emptyText={language === 'Tamil' ? 'உங்கள் மளிகைப் பொருட்கள் காலியாக உள்ளன. + சேர் அல்லது ஸ்கேன் பயன்படுத்தவும்.' : 'No Pantry items stocked yet. Tap + Add or Scan Pantry.'}
+            />
+          </div>
+          {plan.length === 0 || analysis.pantryChecklist.length === 0 ? null : (
             <div className="pantry-check-panel glass-pane" style={{ marginTop: 0 }}>
               <div className="pantry-panel-header">
                 <div>

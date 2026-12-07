@@ -1098,3 +1098,22 @@
   color: #ffffff;
   box-shadow: 0 2px 4px rgba(36, 89, 97, 0.22);
 }
+
+
+.move-storage-btn {
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(45, 110, 119, 0.35);
+  background: rgba(45, 110, 119, 0.08);
+  color: #245961;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.move-storage-btn:hover {
+  background: #245961;
+  color: #ffffff;
+}

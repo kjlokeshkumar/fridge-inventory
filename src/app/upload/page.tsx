@@ -32,6 +32,7 @@ export default function UploadPage() {
   const [reviewItems, setReviewItems] = useState<ScannedReviewItem[]>([]);
   const [deletedItemIds, setDeletedItemIds] = useState<number[]>([]);
   const [isSavingReview, setIsSavingReview] = useState(false);
+  const [scanTarget, setScanTarget] = useState<'auto' | 'fridge' | 'pantry'>('auto');
   const fileInputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
 
@@ -257,6 +258,12 @@ export default function UploadPage() {
         setReviewItems(
           allScannedItems.map((item) => ({
             ...item,
+            category:
+              scanTarget === 'pantry'
+                ? 'Pantry'
+                : scanTarget === 'fridge' && (item.category || '').toLowerCase() === 'pantry'
+                  ? 'Produce'
+                  : item.category || 'Produce',
             imageUrl: item.imageUrl || getIngredientImage(item.name || ''),
             customTypedName: ''
           }))
@@ -264,7 +271,7 @@ export default function UploadPage() {
       } else {
         setProgressMsg(t.completeRedirecting);
         await new Promise((r) => setTimeout(r, 800));
-        router.push('/inventory');
+        router.push('/');
       }
     } catch (err) {
       console.error(err);
@@ -341,9 +348,9 @@ export default function UploadPage() {
           }).catch(() => {});
         }
       }
-      router.push('/inventory');
+      router.push('/');
     } catch {
-      router.push('/inventory');
+      router.push('/');
     } finally {
       setIsSavingReview(false);
     }
@@ -354,8 +361,43 @@ export default function UploadPage() {
   return (
     <div className="upload-container">
       <header className="dashboard-header">
-        <h1 className="page-title">{reviewItems.length > 0 ? (t.verifyScannedTitle || '✨ Verify Scanned Ingredients') : t.scanTitle}</h1>
-        <p className="page-subtitle">{reviewItems.length > 0 ? (t.verifyScannedSub || 'Review the items identified by AI. If anything was misidentified, pick an option or type your own:') : t.scanSub}</p>
+        <h1 className="page-title">
+          {reviewItems.length > 0
+            ? (t.verifyScannedTitle || '✨ Verify Scanned Ingredients')
+            : (language === 'Tamil' ? 'ஃபிரிட்ஜ் & மளிகை ஸ்கேன்' : 'Scan Fridge & Pantry')}
+        </h1>
+        <p className="page-subtitle">
+          {reviewItems.length > 0
+            ? (t.verifyScannedSub || 'Review the items identified by AI and choose Fridge or Pantry storage:')
+            : (language === 'Tamil' ? 'காய்கறிகள், மளிகைப் பொருட்கள் அல்லது ரசீதுகளைப் புகைப்படம் எடுக்கவும்' : 'Snap a photo of your fridge, pantry shelf, or grocery receipt to stock your kitchen.')}
+        </p>
+        {reviewItems.length === 0 && (
+          <div style={{ display: 'inline-flex', gap: '6px', marginTop: '10px', background: '#f6eadb', padding: '4px', borderRadius: '10px', border: '1px solid rgba(45,110,119,0.2)' }}>
+            {([
+              { id: 'auto', label: language === 'Tamil' ? '✨ தானியங்கி' : '✨ Auto' },
+              { id: 'fridge', label: language === 'Tamil' ? '🧊 ஃபிரிட்ஜ்' : '🧊 Fridge' },
+              { id: 'pantry', label: language === 'Tamil' ? '🧂 மளிகை' : '🧂 Pantry' },
+            ] as const).map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setScanTarget(opt.id)}
+                style={{
+                  padding: '6px 12px',
+                  borderRadius: '7px',
+                  border: 'none',
+                  fontSize: '0.82rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  background: scanTarget === opt.id ? '#245961' : 'transparent',
+                  color: scanTarget === opt.id ? '#ffffff' : '#5c4d42',
+                }}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        )}
       </header>
 
       <div className="upload-content">
@@ -375,6 +417,50 @@ export default function UploadPage() {
                       <p className="scanned-review-sub">
                         Category: {item.category || 'Produce'} {item.quantity ? `• Qty: ${item.quantity}` : ''}
                       </p>
+                      <div style={{ display: 'inline-flex', gap: '4px', marginTop: '6px' }}>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setReviewItems((prev) =>
+                              prev.map((it, i) =>
+                                i === idx ? { ...it, category: (it.category || '').toLowerCase() === 'pantry' ? 'Produce' : (it.category || 'Produce') } : it
+                              )
+                            )
+                          }
+                          style={{
+                            padding: '3px 8px',
+                            borderRadius: '6px',
+                            border: '1px solid rgba(45,110,119,0.3)',
+                            fontSize: '0.72rem',
+                            fontWeight: 700,
+                            cursor: 'pointer',
+                            background: (item.category || '').toLowerCase() !== 'pantry' ? '#245961' : '#ffffff',
+                            color: (item.category || '').toLowerCase() !== 'pantry' ? '#ffffff' : '#1f1a17',
+                          }}
+                        >
+                          🧊 Fridge
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setReviewItems((prev) =>
+                              prev.map((it, i) => (i === idx ? { ...it, category: 'Pantry' } : it))
+                            )
+                          }
+                          style={{
+                            padding: '3px 8px',
+                            borderRadius: '6px',
+                            border: '1px solid rgba(45,110,119,0.3)',
+                            fontSize: '0.72rem',
+                            fontWeight: 700,
+                            cursor: 'pointer',
+                            background: (item.category || '').toLowerCase() === 'pantry' ? '#245961' : '#ffffff',
+                            color: (item.category || '').toLowerCase() === 'pantry' ? '#ffffff' : '#1f1a17',
+                          }}
+                        >
+                          🧂 Pantry
+                        </button>
+                      </div>
                       {item.needsReview && (
                         <span className="scanned-review-badge">
                           🔍 Verify Food Identity
