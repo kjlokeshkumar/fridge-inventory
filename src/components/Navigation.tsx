@@ -224,9 +224,9 @@ export default function Navigation() {
       </nav>
 
       <nav className="bottom-nav">
-        <Link href="/" className={`bottom-nav-item ${isActive('/') || isActive('/inventory') ? 'active' : ''}`}>
+        <Link href="/" className={`bottom-nav-item ${isActive('/') || isActive('/inventory') || isActive('/shopping-list') ? 'active' : ''}`}>
           <span className="bottom-nav-icon">🏠</span>
-          <span className="bottom-nav-label">{t.navInventory}</span>
+          <span className="bottom-nav-label">{selectedLanguage === 'Tamil' ? 'சமையலறை' : 'Kitchen'}</span>
         </Link>
         <Link href="/upload" className={`bottom-nav-item ${isActive('/upload') ? 'active' : ''}`} title={t.homeScanTitle} aria-label={t.homeScanTitle || "Scan Fridge"}>
           <span className="bottom-nav-icon">📷</span>
@@ -235,10 +235,6 @@ export default function Navigation() {
         <Link href="/recipes" className={`bottom-nav-item ${isActive('/recipes') ? 'active' : ''}`}>
           <span className="bottom-nav-icon">🍳</span>
           <span className="bottom-nav-label">{t.navRecipes}</span>
-        </Link>
-        <Link href="/shopping-list" className={`bottom-nav-item ${isActive('/shopping-list') ? 'active' : ''}`}>
-          <span className="bottom-nav-icon">🛒</span>
-          <span className="bottom-nav-label">{t.navShopping}</span>
         </Link>
       </nav>
     </>
