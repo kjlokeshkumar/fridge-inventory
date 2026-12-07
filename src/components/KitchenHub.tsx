@@ -1142,22 +1142,25 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
                             {currentQty || t.quantityNotSpecified}
                             <span className="qty-edit-icon" aria-hidden="true">✏️</span>
                           </span>
-                          <button
-                            type="button"
-                            className="move-storage-btn"
-                            onClick={(e) => void handleMoveToStorage(item, 'fridge', e)}
-                            title={language === 'Tamil' ? 'வாங்கியதை ஃபிரிட்ஜில் சேர்' : 'Move bought item to Fridge'}
-                          >
-                            {language === 'Tamil' ? '→ ஃபிரிட்ஜ்' : '→ Fridge'}
-                          </button>
-                          <button
-                            type="button"
-                            className="move-storage-btn"
-                            onClick={(e) => void handleMoveToStorage(item, 'pantry', e)}
-                            title={language === 'Tamil' ? 'வாங்கியதை மளிகையில் சேர்' : 'Move bought item to Pantry'}
-                          >
-                            {language === 'Tamil' ? '→ மளிகை' : '→ Pantry'}
-                          </button>
+                          {cartSubTab === 'fridge' ? (
+                            <button
+                              type="button"
+                              className="move-storage-btn"
+                              onClick={(e) => void handleMoveToStorage(item, 'fridge', e)}
+                              title={language === 'Tamil' ? 'வாங்கியதை ஃபிரிட்ஜில் சேர்' : 'Move bought item to Fridge'}
+                            >
+                              {language === 'Tamil' ? '→ ஃபிரிட்ஜ்' : '→ Fridge'}
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              className="move-storage-btn"
+                              onClick={(e) => void handleMoveToStorage(item, 'pantry', e)}
+                              title={language === 'Tamil' ? 'வாங்கியதை மளிகையில் சேர்' : 'Move bought item to Pantry'}
+                            >
+                              {language === 'Tamil' ? '→ மளிகை' : '→ Pantry'}
+                            </button>
+                          )}
                           <button
                             type="button"
                             className="btn-remove-shopping-item"
