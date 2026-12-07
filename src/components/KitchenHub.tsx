@@ -181,7 +181,7 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
   const [editingQuantityValue, setEditingQuantityValue] = useState<string>('');
   const [newCustomItemName, setNewCustomItemName] = useState('');
   const [newCustomItemQty, setNewCustomItemQty] = useState('');
-  const [cartSubTab, setCartSubTab] = useState<'all' | 'fridge' | 'pantry'>('all');
+  const [cartSubTab, setCartSubTab] = useState<'fridge' | 'pantry'>('fridge');
 
   useEffect(() => {
     setActiveTab(initialTab);
@@ -768,22 +768,24 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
           </div>
         </div>
 
-        {/* Unified Kitchen Hub Tabs: Fridge | To Buy | Pantry | Alerts */}
+        {/* Top-Level Kitchen Sections: Available | To Buy | Alerts */}
         <div
           className="shopping-tabs-bar"
           role="tablist"
           aria-label="Kitchen sections"
-          style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}
+          style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}
         >
           <button
             type="button"
             role="tab"
-            aria-selected={activeTab === 'fridge'}
-            className={`shopping-tab-btn ${activeTab === 'fridge' ? 'active' : ''}`}
-            onClick={() => setActiveTab('fridge')}
+            aria-selected={activeTab === 'fridge' || activeTab === 'pantry'}
+            className={`shopping-tab-btn ${activeTab === 'fridge' || activeTab === 'pantry' ? 'active' : ''}`}
+            onClick={() => {
+              if (activeTab !== 'fridge' && activeTab !== 'pantry') setActiveTab('fridge');
+            }}
           >
-            <span className="ktab-top">🧊 {fridgeInventory.filter((i) => i.quantity > 0).length}/{fridgeInventory.length}</span>
-            <span className="ktab-label">{language === 'Tamil' ? 'ஃபிரிட்ஜ்' : 'Fridge'}</span>
+            <span className="ktab-top">📦 {inventory.filter((i) => i.quantity > 0).length}/{inventory.length}</span>
+            <span className="ktab-label">{language === 'Tamil' ? 'கையிருப்பு' : 'Available'}</span>
           </button>
           <button
             type="button"
@@ -798,16 +800,6 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
           <button
             type="button"
             role="tab"
-            aria-selected={activeTab === 'pantry'}
-            className={`shopping-tab-btn ${activeTab === 'pantry' ? 'active' : ''}`}
-            onClick={() => setActiveTab('pantry')}
-          >
-            <span className="ktab-top">🧂 {pantryInventory.length} • {inStockPantryCount}/{totalPantryCount}</span>
-            <span className="ktab-label">{language === 'Tamil' ? 'மளிகை' : 'Pantry'}</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
             aria-selected={activeTab === 'alerts'}
             className={`shopping-tab-btn ${activeTab === 'alerts' ? 'active' : ''}`}
             onClick={() => setActiveTab('alerts')}
@@ -816,6 +808,63 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
             <span className="ktab-label">{language === 'Tamil' ? 'எச்சரிக்கை' : 'Alerts'}</span>
           </button>
         </div>
+
+        {/* Sub-tabs underneath Available: Fridge | Pantry */}
+        {(activeTab === 'fridge' || activeTab === 'pantry') && (
+          <div
+            role="tablist"
+            aria-label="Available storage sections"
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+              gap: '6px',
+              marginTop: '8px',
+              background: '#f6eadb',
+              padding: '4px',
+              borderRadius: '9px',
+              border: '1px solid rgba(45, 110, 119, 0.16)',
+            }}
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'fridge'}
+              onClick={() => setActiveTab('fridge')}
+              style={{
+                padding: '7px 6px',
+                borderRadius: '7px',
+                border: 'none',
+                fontSize: '0.80rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                background: activeTab === 'fridge' ? '#245961' : 'transparent',
+                color: activeTab === 'fridge' ? '#ffffff' : '#5c4d42',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              🧊 {language === 'Tamil' ? 'ஃபிரிட்ஜ்' : 'Fridge'} ({fridgeInventory.filter((i) => i.quantity > 0).length}/{fridgeInventory.length})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'pantry'}
+              onClick={() => setActiveTab('pantry')}
+              style={{
+                padding: '7px 6px',
+                borderRadius: '7px',
+                border: 'none',
+                fontSize: '0.80rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                background: activeTab === 'pantry' ? '#245961' : 'transparent',
+                color: activeTab === 'pantry' ? '#ffffff' : '#5c4d42',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              🧂 {language === 'Tamil' ? 'மளிகை' : 'Pantry'} ({pantryInventory.length})
+            </button>
+          </div>
+        )}
       </header>
 
       {error && activeTab !== 'fridge' && (
@@ -888,7 +937,7 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
               aria-label="Filter To Buy by Fridge or Pantry"
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+                gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
                 gap: '6px',
                 marginBottom: '12px',
                 background: '#f6eadb',
@@ -898,7 +947,6 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
               }}
             >
               {([
-                { id: 'all', label: `${language === 'Tamil' ? 'அனைத்தும்' : 'All'} (${uncheckedItems.length})` },
                 { id: 'fridge', label: `🧊 ${language === 'Tamil' ? 'ஃபிரிட்ஜ்' : 'Fridge'} (${uncheckedItems.filter((i) => !i.isPantry).length})` },
                 { id: 'pantry', label: `🧂 ${language === 'Tamil' ? 'மளிகை' : 'Pantry'} (${uncheckedItems.filter((i) => Boolean(i.isPantry)).length})` },
               ] as const).map((sub) => (
@@ -909,10 +957,10 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
                   aria-selected={cartSubTab === sub.id}
                   onClick={() => setCartSubTab(sub.id)}
                   style={{
-                    padding: '6px 4px',
+                    padding: '7px 6px',
                     borderRadius: '7px',
                     border: 'none',
-                    fontSize: '0.76rem',
+                    fontSize: '0.80rem',
                     fontWeight: 700,
                     cursor: 'pointer',
                     background: cartSubTab === sub.id ? '#245961' : 'transparent',
@@ -1006,9 +1054,7 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
           ) : (
             <ul className="plan-shopping-list">
               {uncheckedItems
-                .filter((item) =>
-                  cartSubTab === 'all' ? true : cartSubTab === 'pantry' ? Boolean(item.isPantry) : !item.isPantry
-                )
+                .filter((item) => (cartSubTab === 'pantry' ? Boolean(item.isPantry) : !item.isPantry))
                 .map((item) => {
                 const itemKey = item.item.toLowerCase();
                 const checked = checkedSet.has(itemKey);
