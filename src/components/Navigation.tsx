@@ -207,7 +207,7 @@ export default function Navigation() {
               <Link href="/recipes" className={`nav-link ${isActive('/recipes') ? 'active' : ''}`}>{t.navRecipes}</Link>
               {isAuthenticated && (
                 <>
-                  <Link href="/inventory" className={`nav-link ${isActive('/inventory') ? 'active' : ''}`}>{t.navInventory}</Link>
+                  <Link href="/" className={`nav-link ${isActive('/') || isActive('/inventory') ? 'active' : ''}`}>{t.navInventory}</Link>
                   <Link href="/shopping-list" className={`nav-link ${isActive('/shopping-list') ? 'active' : ''}`}>{t.navShopping}</Link>
                   <Link href="/upload" className="nav-link btn-primary nav-upload">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '6px' }}>
@@ -224,12 +224,8 @@ export default function Navigation() {
       </nav>
 
       <nav className="bottom-nav">
-        <Link href="/" className={`bottom-nav-item ${isActive('/') ? 'active' : ''}`}>
+        <Link href="/" className={`bottom-nav-item ${isActive('/') || isActive('/inventory') ? 'active' : ''}`}>
           <span className="bottom-nav-icon">🏠</span>
-          <span className="bottom-nav-label">{t.navHome}</span>
-        </Link>
-        <Link href="/inventory" className={`bottom-nav-item ${isActive('/inventory') ? 'active' : ''}`}>
-          <span className="bottom-nav-icon">🫙</span>
           <span className="bottom-nav-label">{t.navInventory}</span>
         </Link>
         <Link href="/upload" className="bottom-nav-item scan-btn" title={t.homeScanTitle} aria-label={t.homeScanTitle || "Scan Fridge"}>

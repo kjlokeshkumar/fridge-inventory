@@ -2269,17 +2269,33 @@
 }
 
 .planner-icon-btn {
-  width: 34px !important;
-  height: 34px !important;
-  min-width: 34px !important;
-  padding: 0 !important;
-  font-size: 0.96rem !important;
+  width: auto !important;
+  min-width: 44px !important;
+  height: 40px !important;
+  padding: 3px 7px !important;
+  font-size: 0.9rem !important;
   line-height: 1 !important;
   border-radius: 8px !important;
   display: inline-flex !important;
+  flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
+  gap: 2px !important;
   box-shadow: 0 2px 0 rgba(31, 26, 23, 0.12), 0 1px 3px rgba(31, 26, 23, 0.06);
+}
+
+.pib-icon {
+  font-size: 0.92rem;
+  line-height: 1;
+}
+
+.pib-label {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  opacity: 0.92;
+  white-space: nowrap;
 }
 
 .planner-actions > button,
@@ -3055,11 +3071,16 @@
   }
 
   .planner-icon-btn {
-    width: 32px !important;
-    height: 32px !important;
-    min-width: 32px !important;
-    min-height: 32px !important;
-    font-size: 0.9rem !important;
+    width: auto !important;
+    min-width: 41px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 3px 6px !important;
+    font-size: 0.86rem !important;
+  }
+
+  .pib-label {
+    font-size: 0.56rem !important;
   }
 
   /* Justified text alignment for planner instructions */
@@ -3228,11 +3249,17 @@
     scroll-margin-top: calc(75px + env(safe-area-inset-top, 24px)) !important;
   }
 
-  /* Keep layout stable when software keyboard opens — avoid abrupt display:none flashes that expose blank/white areas */
+  /* Keep recipe search box and results immediately visible above the mobile keyboard */
+  body.keyboard-open .search-hero-header,
+  body.keyboard-open .fridge-accordion-panel,
+  body.keyboard-open .recipes-view-tabs {
+    display: none !important;
+  }
+
   body.keyboard-open .catalog-search-hero-panel {
-    padding: 12px 14px 10px !important;
-    gap: 10px !important;
-    margin-bottom: 10px !important;
+    padding: 10px 12px 8px !important;
+    gap: 8px !important;
+    margin-bottom: 8px !important;
     border-radius: 12px !important;
     scroll-margin-top: calc(56px + env(safe-area-inset-top, 16px)) !important;
   }

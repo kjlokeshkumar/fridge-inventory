@@ -1344,6 +1344,7 @@ export default function RecipesPage() {
     if (e) triggerSparklesAtElement(e.currentTarget as HTMLElement, 'open');
     else triggerSparkles(window.innerWidth / 2, window.innerHeight / 3, 'open');
     setModalScrolled(false);
+    setShowModalMetaPullout(false);
     setActivePlannerModal({
       dayName: '',
       slotLabel: language === 'Tamil' ? 'சமையல் குறிப்பு விவரம்' : 'Recipe Details',
@@ -1363,6 +1364,7 @@ export default function RecipesPage() {
 
   const closePlannerModal = () => {
     triggerSparkles(window.innerWidth / 2, window.innerHeight / 2, 'close');
+    setShowModalMetaPullout(false);
     setActivePlannerModal(null);
   };
 
@@ -2908,7 +2910,8 @@ ${groceryList}
                   title={isWeekPinned ? t.planPinned : t.pinAndSavePlan}
                   aria-label={isWeekPinned ? t.planPinned : t.pinAndSavePlan}
                 >
-                  {isWeekPinned ? '📌✓' : '📌'}
+                  <span className="pib-icon" aria-hidden="true">{isWeekPinned ? '📌✓' : '📌'}</span>
+                  <span className="pib-label">{language === 'Tamil' ? (isWeekPinned ? 'பின்' : 'சேமி') : (isWeekPinned ? 'Pinned' : 'Pin')}</span>
                 </button>
                 <button
                   type="button"
@@ -2920,7 +2923,8 @@ ${groceryList}
                   title={t.resamplePlan}
                   aria-label={t.resamplePlan}
                 >
-                  🎲
+                  <span className="pib-icon" aria-hidden="true">🔀</span>
+                  <span className="pib-label">{language === 'Tamil' ? 'மாற்று' : 'Shuffle'}</span>
                 </button>
                 <button
                   type="button"
@@ -2932,7 +2936,8 @@ ${groceryList}
                   title={t.howItWorks || (language === 'Tamil' ? 'இது எப்படி வேலை செய்கிறது?' : 'How It Works')}
                   aria-label={t.howItWorks || 'How It Works'}
                 >
-                  ❓
+                  <span className="pib-icon" aria-hidden="true">❓</span>
+                  <span className="pib-label">{language === 'Tamil' ? 'உதவி' : 'Guide'}</span>
                 </button>
                 <button
                   type="button"
@@ -2941,7 +2946,8 @@ ${groceryList}
                   title={t.printPlan}
                   aria-label={t.printPlan}
                 >
-                  🖨️
+                  <span className="pib-icon" aria-hidden="true">🖨️</span>
+                  <span className="pib-label">{language === 'Tamil' ? 'அச்சு' : 'Print'}</span>
                 </button>
                 <button
                   type="button"
@@ -2950,7 +2956,8 @@ ${groceryList}
                   title={t.exportCalendar}
                   aria-label={t.exportCalendar}
                 >
-                  📅
+                  <span className="pib-icon" aria-hidden="true">📅</span>
+                  <span className="pib-label">{language === 'Tamil' ? 'நாட்காட்டி' : 'Cal'}</span>
                 </button>
                 <button
                   type="button"
@@ -2959,25 +2966,21 @@ ${groceryList}
                   title={t.bhurkoSpiceGuide || 'Bhurko Spice Guide'}
                   aria-label={t.bhurkoSpiceGuide || 'Bhurko Spice Guide'}
                 >
-                  🌶️
+                  <span className="pib-icon" aria-hidden="true">🌶️</span>
+                  <span className="pib-label">{language === 'Tamil' ? 'மசாலா' : 'Spices'}</span>
                 </button>
                 <button
                   type="button"
                   className="planner-icon-btn planner-quick-search-btn"
                   onClick={() => {
                     setActiveRecipesTab('recipes');
-                    setTimeout(() => {
-                      const searchInput = document.querySelector<HTMLInputElement>('input.recipe-search-input');
-                      if (searchInput) {
-                        searchInput.focus();
-                        searchInput.select();
-                      }
-                    }, 80);
+                    window.scrollTo({ top: 0, behavior: 'instant' });
                   }}
                   title={language === 'Tamil' ? `${recipes.length || 329} குறிப்புகளைத் தேடு` : `Search All ${recipes.length || 329} Recipes`}
                   aria-label={language === 'Tamil' ? `${recipes.length || 329} குறிப்புகளைத் தேடு` : `Search All ${recipes.length || 329} Recipes`}
                 >
-                  🔍
+                  <span className="pib-icon" aria-hidden="true">🔍</span>
+                  <span className="pib-label">{language === 'Tamil' ? 'தேடு' : 'Search'}</span>
                 </button>
               </div>
             </div>
