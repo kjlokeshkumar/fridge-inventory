@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
+  Image,
   KeyboardAvoidingView,
   Modal,
   Platform,
@@ -15,6 +16,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Theme } from '@/constants/Theme';
+import { getRecipeImageUri } from '@/lib/recipeImages';
 import {
   fetchRecipes,
   getLanguage,
@@ -410,12 +412,21 @@ export default function RecipesScreen() {
                           <Text style={styles.viewLink}>View ›</Text>
                         ) : null}
                       </View>
-                      <Text style={styles.mainDishText}>{mainTitle}</Text>
-                      {sideTitle ? (
-                        <Text style={styles.sideDishText}>
-                          Paired with: {sideTitle}
-                        </Text>
-                      ) : null}
+                      <View style={styles.slotBodyRow}>
+                        <Image
+                          source={{ uri: getRecipeImageUri(slot?.primaryRecipe || { title: mainTitle }) }}
+                          style={styles.slotThumb}
+                          resizeMode="cover"
+                        />
+                        <View style={styles.slotTextCol}>
+                          <Text style={styles.mainDishText}>{mainTitle}</Text>
+                          {sideTitle ? (
+                            <Text style={styles.sideDishText}>
+                              Paired with: {sideTitle}
+                            </Text>
+                          ) : null}
+                        </View>
+                      </View>
                     </Pressable>
                   );
                 })}
@@ -465,6 +476,11 @@ export default function RecipesScreen() {
                   ]}
                   onPress={() => openRecipeModal(item)}
                 >
+                  <Image
+                    source={{ uri: getRecipeImageUri(item) }}
+                    style={styles.recipeThumb}
+                    resizeMode="cover"
+                  />
                   <View style={styles.recipeRowTop}>
                     <Text style={styles.recipeTitle} numberOfLines={2}>
                       {item.title}
@@ -551,6 +567,12 @@ export default function RecipesScreen() {
 
             {activeModalRecipe ? (
               <ScrollView contentContainerStyle={styles.modalScroll}>
+                <Image
+                  source={{ uri: getRecipeImageUri(activeModalRecipe) }}
+                  style={styles.modalHeroImage}
+                  resizeMode="cover"
+                />
+
                 {/* Time & Meta Pills */}
                 <View style={styles.metaBadgesRow}>
                   <View style={styles.metaBadge}>
@@ -970,24 +992,34 @@ const styles = StyleSheet.create({
     color: Theme.teal,
     lineHeight: 19,
   },
-  attributionText: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: Theme.textMuted,
-    marginBottom: 12,
-  },
-  videoBtn: {
-    minHeight: 46,
-    backgroundColor: Theme.teal,
-    borderRadius: 10,
+  slotBodyRow: {
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 16,
+    gap: 12,
+    marginTop: 4,
   },
-  videoBtnText: {
-    color: '#FFFFFF',
-    fontSize: 15,
-    fontWeight: '700',
+  slotThumb: {
+    width: 64,
+    height: 64,
+    borderRadius: 10,
+    backgroundColor: Theme.bgStrip,
+  },
+  slotTextCol: {
+    flex: 1,
+  },
+  recipeThumb: {
+    width: '100%',
+    height: 150,
+    borderRadius: 10,
+    marginBottom: 10,
+    backgroundColor: Theme.bgStrip,
+  },
+  modalHeroImage: {
+    width: '100%',
+    height: 210,
+    borderRadius: 14,
+    marginBottom: 14,
+    backgroundColor: Theme.bgStrip,
   },
   sectionTitle: {
     fontSize: 16,

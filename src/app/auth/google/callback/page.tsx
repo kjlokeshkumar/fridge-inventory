@@ -9,6 +9,7 @@ const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
 export default function GoogleSignInCallbackPage() {
   const started = useRef(false);
   const [message, setMessage] = useState('Completing Google sign-in…');
+  const [mobileReturnUrl, setMobileReturnUrl] = useState<string | null>(null);
 
   useEffect(() => {
     if (started.current) return;
@@ -17,6 +18,12 @@ export default function GoogleSignInCallbackPage() {
     const completeSignIn = async () => {
       try {
         const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+        const searchParams = new URLSearchParams(window.location.search);
+        const oauthError = hashParams.get('error') || searchParams.get('error');
+        if (oauthError) {
+          throw new Error(`Google sign-in failed: ${oauthError}`);
+        }
+
         const stateParam = hashParams.get('state') || '';
         if (stateParam) {
           const stateParams = new URLSearchParams(stateParam);
@@ -26,7 +33,10 @@ export default function GoogleSignInCallbackPage() {
               mobileRedirect.startsWith('sourashtrachef://')) &&
             hashParams.get('id_token')
           ) {
-            window.location.replace(`${mobileRedirect}${window.location.hash}`);
+            const targetUrl = `${mobileRedirect}${window.location.hash}`;
+            setMobileReturnUrl(targetUrl);
+            setMessage('Sign-in verified. Returning to Sourashtra Chef…');
+            window.location.href = targetUrl;
             return;
           }
         }
@@ -65,9 +75,13 @@ export default function GoogleSignInCallbackPage() {
       <section className="glass-pane" style={{ maxWidth: '32rem', margin: '0 auto', padding: '2rem' }}>
         <h1 className="page-title">Google sign-in</h1>
         <p role="status">{message}</p>
-        {message !== 'Completing Google sign-in…' && (
+        {mobileReturnUrl ? (
+          <a className="btn-primary" href={mobileReturnUrl} style={{ display: 'inline-block', marginTop: '1rem' }}>
+            Open Sourashtra Chef App
+          </a>
+        ) : message !== 'Completing Google sign-in…' ? (
           <Link className="btn-primary" href="/">Return to Sourashtra Chef</Link>
-        )}
+        ) : null}
       </section>
     </main>
   );
