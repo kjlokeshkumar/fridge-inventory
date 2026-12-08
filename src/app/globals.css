@@ -451,7 +451,7 @@ body.keyboard-open .page-wrapper {
     bottom: 0;
     left: 0;
     right: 0;
-    height: calc(54px + env(safe-area-inset-bottom, 12px));
+    height: calc(60px + env(safe-area-inset-bottom, 12px));
     padding-bottom: max(6px, env(safe-area-inset-bottom, 12px));
     padding-left: max(4px, env(safe-area-inset-left, 0px));
     padding-right: max(4px, env(safe-area-inset-right, 0px));
@@ -487,15 +487,15 @@ body.keyboard-open .page-wrapper {
   }
 
   .bottom-nav-icon {
-    font-size: 1.16rem;
+    font-size: 1.32rem;
     line-height: 1;
     display: block;
     flex-shrink: 0;
   }
 
   .bottom-nav-label {
-    font-size: clamp(0.64rem, 2.2vw, 0.72rem);
-    line-height: 1.1;
+    font-size: clamp(0.72rem, 2.5vw, 0.80rem);
+    line-height: 1.15;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;

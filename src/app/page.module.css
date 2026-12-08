@@ -102,7 +102,7 @@
   background: var(--bg-input, #f6eadb);
   border: 1px solid rgba(45, 110, 119, 0.14);
   border-radius: 8px;
-  min-height: 42px;
+  min-height: 46px;
   display: flex;
   align-items: center;
   padding: 0 12px;
@@ -299,7 +299,7 @@
 
 .itemName {
   color: var(--text-main, #1f1a17);
-  font-size: 0.96rem;
+  font-size: 1.02rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.25;
@@ -312,17 +312,17 @@
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
-  gap: 3px;
+  gap: 4px;
 }
 
 .expirySub {
   display: inline-flex;
   align-items: center;
-  font-size: 0.75rem;
+  font-size: 0.80rem;
   font-weight: 600;
   color: #6b5d54;
   background: rgba(244, 238, 228, 0.85);
-  padding: 2px 7px;
+  padding: 3px 8px;
   border-radius: 5px;
   line-height: 1.2;
 }
@@ -362,13 +362,13 @@
 }
 
 .qtyButton {
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
   border: 1px solid rgba(36, 89, 97, 0.35);
   background: var(--primary-teal, #245961);
   color: #ffffff;
-  font-size: 0.95rem;
+  font-size: 1.1rem;
   font-weight: 600;
   line-height: 1;
   display: grid;
@@ -390,10 +390,10 @@
 }
 
 .qtyValue {
-  min-width: 20px;
+  min-width: 22px;
   text-align: center;
   color: var(--text-main, #1f1a17);
-  font-size: 0.88rem;
+  font-size: 0.96rem;
   font-weight: 600;
 }
 
@@ -639,12 +639,17 @@
 .rowDeleteBtn {
   border: none;
   background: transparent;
-  color: #9ca3af;
-  font-size: 0.8rem;
+  color: #7a6f68;
+  font-size: 1rem;
   cursor: pointer;
+  min-width: 34px;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 4px;
   line-height: 1;
-  border-radius: 6px;
+  border-radius: 7px;
 }
 
 .rowDeleteBtn:hover {

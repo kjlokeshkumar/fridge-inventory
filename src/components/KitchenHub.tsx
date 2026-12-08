@@ -839,10 +839,10 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
               aria-selected={activeTab === 'fridge'}
               onClick={() => setActiveTab('fridge')}
               style={{
-                padding: '7px 6px',
+                padding: '9px 8px',
                 borderRadius: '7px',
                 border: 'none',
-                fontSize: '0.80rem',
+                fontSize: '0.88rem',
                 fontWeight: 700,
                 cursor: 'pointer',
                 background: activeTab === 'fridge' ? '#245961' : 'transparent',
@@ -858,10 +858,10 @@ export default function KitchenHub({ initialTab = 'fridge' }: { initialTab?: Kit
               aria-selected={activeTab === 'pantry'}
               onClick={() => setActiveTab('pantry')}
               style={{
-                padding: '7px 6px',
+                padding: '9px 8px',
                 borderRadius: '7px',
                 border: 'none',
-                fontSize: '0.80rem',
+                fontSize: '0.88rem',
                 fontWeight: 700,
                 cursor: 'pointer',
                 background: activeTab === 'pantry' ? '#245961' : 'transparent',
