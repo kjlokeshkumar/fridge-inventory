@@ -94,6 +94,8 @@ export default function Navigation() {
       return window.visualViewport.height < baseline * 0.80;
     };
 
+    let wasKeyboardUp = false;
+
     const handleFocusIn = (e: FocusEvent) => {
       const target = e.target as Element | null;
       if (window.innerWidth <= 768 && isTextInput(target)) {
@@ -103,35 +105,48 @@ export default function Navigation() {
 
     const handleFocusOut = () => {
       setTimeout(() => {
-        // Never remove keyboard-open if the software keyboard is still physically visible on screen
         if (isKeyboardPhysicallyUp()) {
+          wasKeyboardUp = true;
           document.body.classList.add('keyboard-open');
           return;
         }
-        if (!isTextInput(document.activeElement)) {
-          document.body.classList.remove('keyboard-open');
-          updateMaxClientHeight();
-        }
+        wasKeyboardUp = false;
+        document.body.classList.remove('keyboard-open');
+        updateMaxClientHeight();
       }, 150);
+    };
+
+    const handleViewportChange = () => {
+      if (!window.visualViewport) return;
+      const keyboardUp = isKeyboardPhysicallyUp();
+      if (keyboardUp) {
+        wasKeyboardUp = true;
+        document.body.classList.add('keyboard-open');
+      } else {
+        if (window.visualViewport.height >= maxClientHeight * 0.90) {
+          maxClientHeight = Math.max(maxClientHeight, window.visualViewport.height, window.innerHeight || 0);
+        }
+        if (wasKeyboardUp) {
+          wasKeyboardUp = false;
+          document.body.classList.remove('keyboard-open');
+          if (isTextInput(document.activeElement)) {
+            (document.activeElement as HTMLElement).blur();
+          }
+        } else if (!isTextInput(document.activeElement)) {
+          document.body.classList.remove('keyboard-open');
+        }
+      }
     };
 
     const handleWindowResize = () => {
       if (!isTextInput(document.activeElement)) {
         maxClientHeight = Math.max(window.innerHeight || 0, window.visualViewport?.height || 0);
       }
+      handleViewportChange();
     };
 
     const handleVisualResize = () => {
-      if (!isTextInput(document.activeElement) && window.visualViewport) {
-        if (window.visualViewport.height >= maxClientHeight * 0.90) {
-          maxClientHeight = Math.max(maxClientHeight, window.visualViewport.height, window.innerHeight || 0);
-        }
-      }
-      if (isTextInput(document.activeElement) || isKeyboardPhysicallyUp()) {
-        document.body.classList.add('keyboard-open');
-      } else {
-        document.body.classList.remove('keyboard-open');
-      }
+      handleViewportChange();
     };
 
     window.addEventListener('focusin', handleFocusIn);
