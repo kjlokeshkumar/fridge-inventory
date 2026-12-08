@@ -906,7 +906,7 @@ export default function KitchenScreen() {
                     Reset {checkedToBuyCount} bought item{checkedToBuyCount === 1 ? '' : 's'}
                   </Text>
                 </Pressable>
-              ) : null
+              ) : undefined
             }
             ListEmptyComponent={
               <View style={styles.emptyCard}>
