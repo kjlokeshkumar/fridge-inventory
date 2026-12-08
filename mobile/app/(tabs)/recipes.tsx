@@ -3,18 +3,17 @@ import {
   ActivityIndicator,
   FlatList,
   KeyboardAvoidingView,
-  Linking,
   Modal,
   Platform,
   Pressable,
   RefreshControl,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
   TextInput,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Theme } from '@/constants/Theme';
 import {
   fetchRecipes,
@@ -230,8 +229,7 @@ export default function RecipesScreen() {
     return recipes.filter(
       (r) =>
         r.title.toLowerCase().includes(q) ||
-        (r.category?.toLowerCase().includes(q) ?? false) ||
-        (r.sourceAttribution?.toLowerCase().includes(q) ?? false)
+        (r.category?.toLowerCase().includes(q) ?? false)
     );
   }, [recipes, searchQuery]);
 
@@ -255,11 +253,6 @@ export default function RecipesScreen() {
     modalTab === 'secondary' && modalCtx?.secondary
       ? modalCtx.secondary
       : modalCtx?.primary;
-
-  const handleOpenVideo = (url?: string) => {
-    if (!url) return;
-    void Linking.openURL(url).catch(() => {});
-  };
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -486,11 +479,6 @@ export default function RecipesScreen() {
                         {item.category}
                       </Text>
                     ) : null}
-                    {item.sourceAttribution ? (
-                      <Text style={styles.recipeMeta} numberOfLines={1}>
-                        👨‍🍳 {item.sourceAttribution}
-                      </Text>
-                    ) : null}
                   </View>
                 </Pressable>
               )}
@@ -588,21 +576,6 @@ export default function RecipesScreen() {
                   <View style={styles.noteBox}>
                     <Text style={styles.noteText}>{modalCtx.pairingNote}</Text>
                   </View>
-                ) : null}
-
-                {activeModalRecipe.sourceAttribution ? (
-                  <Text style={styles.attributionText}>
-                    👨‍🍳 Recipe by {activeModalRecipe.sourceAttribution}
-                  </Text>
-                ) : null}
-
-                {activeModalRecipe.youtubeUrl ? (
-                  <Pressable
-                    style={styles.videoBtn}
-                    onPress={() => handleOpenVideo(activeModalRecipe.youtubeUrl)}
-                  >
-                    <Text style={styles.videoBtnText}>▶️ Watch Video</Text>
-                  </Pressable>
                 ) : null}
 
                 {/* Ingredients */}

@@ -3,7 +3,9 @@ import { NextResponse } from 'next/server';
 
 export async function POST() {
   const nonce = randomBytes(32).toString('base64url');
-  const response = NextResponse.json({ success: true, nonce });
+  const clientId =
+    process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || process.env.GOOGLE_CLIENT_ID || null;
+  const response = NextResponse.json({ success: true, nonce, clientId });
   response.cookies.set('fridge_google_nonce', nonce, {
     httpOnly: true,
     sameSite: 'lax',

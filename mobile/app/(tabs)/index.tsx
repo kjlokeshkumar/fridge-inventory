@@ -8,13 +8,13 @@ import {
   Platform,
   Pressable,
   RefreshControl,
-  SafeAreaView,
   Share,
   StyleSheet,
   Text,
   TextInput,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from 'expo-router';
 import { Theme } from '@/constants/Theme';
@@ -680,9 +680,9 @@ export default function KitchenScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <View style={styles.header}>
-          <View style={styles.titleRow}>
-            <Text style={styles.screenTitle}>Kitchen</Text>
-            {activeTab === 'available' && (
+          {activeTab === 'available' && (
+            <View style={styles.titleRow}>
+              <View style={styles.flexOne} />
               <Pressable
                 onPress={openAddModal}
                 style={({ pressed }) => [styles.addTopBtn, pressed && styles.pressed]}
@@ -690,8 +690,8 @@ export default function KitchenScreen() {
               >
                 <Text style={styles.addTopBtnText}>+ Add</Text>
               </Pressable>
-            )}
-          </View>
+            </View>
+          )}
 
           <View style={styles.topTabsBar} accessibilityRole="tablist">
             {(

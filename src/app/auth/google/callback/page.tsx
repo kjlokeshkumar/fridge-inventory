@@ -16,6 +16,21 @@ export default function GoogleSignInCallbackPage() {
 
     const completeSignIn = async () => {
       try {
+        const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+        const stateParam = hashParams.get('state') || '';
+        if (stateParam) {
+          const stateParams = new URLSearchParams(stateParam);
+          const mobileRedirect = stateParams.get('mobile_redirect') || '';
+          if (
+            (mobileRedirect.startsWith('exp://') ||
+              mobileRedirect.startsWith('sourashtrachef://')) &&
+            hashParams.get('id_token')
+          ) {
+            window.location.replace(`${mobileRedirect}${window.location.hash}`);
+            return;
+          }
+        }
+
         if (!GOOGLE_CLIENT_ID) throw new Error('Google sign-in is not configured.');
 
         await GoogleSignIn.initialize({

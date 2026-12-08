@@ -1,4 +1,7 @@
+import Constants from 'expo-constants';
+import * as Linking from 'expo-linking';
 import { router } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
@@ -8,30 +11,41 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from 'react-native';
 
 import { Theme } from '@/constants/Theme';
 import {
   type AuthUser,
+  API_BASE_URL,
   fetchSession,
   getLanguage,
-  loginAccount,
+  loginWithGoogleToken,
   logoutAccount,
+  requestGoogleNonce,
   setLanguage,
 } from '@/lib/api';
 
 type LanguageOption = 'English' | 'Tamil';
-type AuthMode = 'login' | 'register';
+
+const GOOGLE_CLIENT_ID =
+  (Constants.expoConfig?.extra?.googleClientId as string | undefined) ||
+  process.env.EXPO_PUBLIC_GOOGLE_CLIENT_ID ||
+  '';
+
+function extractIdToken(url: string): string | null {
+  const hashIdx = url.indexOf('#');
+  const queryIdx = url.indexOf('?');
+  const fragment = hashIdx >= 0 ? url.slice(hashIdx + 1) : queryIdx >= 0 ? url.slice(queryIdx + 1) : '';
+  if (!fragment) return null;
+  const params = new URLSearchParams(fragment);
+  return params.get('id_token');
+}
 
 export default function ModalScreen() {
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<AuthUser | null>(null);
   const [language, setLanguageState] = useState<LanguageOption>('English');
-  const [mode, setMode] = useState<AuthMode>('login');
-  const [username, setUsername] = useState('');
-  const [passkey, setPasskey] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -75,24 +89,55 @@ export default function ModalScreen() {
     }
   }
 
-  async function handleAuthSubmit() {
-    const trimmedUsername = username.trim();
-    if (!trimmedUsername || !passkey) {
-      setError('Enter both a username and passkey.');
-      return;
-    }
-
+  async function handleGoogleSignIn() {
     setSubmitting(true);
     setError(null);
     setNotice(null);
 
     try {
-      const res = await loginAccount(trimmedUsername, passkey, mode);
-      setUser(res.user ?? { id: 0, username: trimmedUsername });
-      setPasskey('');
-      setNotice(mode === 'register' ? 'Account created and signed in.' : 'Signed in.');
+      const nonceRes = await requestGoogleNonce();
+      const clientId = GOOGLE_CLIENT_ID || nonceRes.clientId || '';
+      if (!clientId) {
+        throw new Error('Google Sign-In Client ID is not configured on the server.');
+      }
+      if (!nonceRes.success || !nonceRes.nonce) {
+        throw new Error('Unable to start Google Sign-In.');
+      }
+
+      const redirectUri = Linking.createURL('auth');
+      const state = `mobile_redirect=${encodeURIComponent(redirectUri)}`;
+      const authUrl =
+        `https://accounts.google.com/o/oauth2/v2/auth` +
+        `?client_id=${encodeURIComponent(clientId)}` +
+        `&redirect_uri=${encodeURIComponent(`${API_BASE_URL}/auth/google/callback`)}` +
+        `&response_type=id_token` +
+        `&scope=${encodeURIComponent('openid email profile')}` +
+        `&state=${encodeURIComponent(state)}` +
+        `&nonce=${encodeURIComponent(nonceRes.nonce)}`;
+
+      const result = await WebBrowser.openAuthSessionAsync(authUrl, redirectUri);
+      if (result.type !== 'success' || !result.url) {
+        if (result.type === 'cancel' || result.type === 'dismiss') {
+          setNotice('Google Sign-In was canceled.');
+          return;
+        }
+        throw new Error('Google Sign-In did not complete.');
+      }
+
+      const idToken = extractIdToken(result.url);
+      if (!idToken) {
+        throw new Error('Google did not return an ID token.');
+      }
+
+      const authRes = await loginWithGoogleToken(idToken);
+      if (!authRes.success || !authRes.user) {
+        throw new Error('Google Sign-In failed.');
+      }
+
+      setUser(authRes.user);
+      setNotice('Signed in with Google.');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Authentication failed.');
+      setError(err instanceof Error ? err.message : 'Google Sign-In failed.');
     } finally {
       setSubmitting(false);
     }
@@ -163,8 +208,10 @@ export default function ModalScreen() {
           ) : user ? (
             <View style={styles.signedInBox}>
               <View style={styles.userBadge}>
-                <Text style={styles.userBadgeLabel}>Signed in as</Text>
-                <Text style={styles.usernameText}>{user.username}</Text>
+                <Text style={styles.userBadgeLabel}>Signed in with Google as</Text>
+                <Text style={styles.usernameText}>
+                  {user.displayName || user.email || user.username}
+                </Text>
               </View>
               <Pressable
                 onPress={handleLogout}
@@ -182,65 +229,11 @@ export default function ModalScreen() {
             </View>
           ) : (
             <View style={styles.form}>
-              <View style={styles.segmentedRow}>
-                {(['login', 'register'] as const).map((authMode) => {
-                  const selected = mode === authMode;
-                  return (
-                    <Pressable
-                      key={authMode}
-                      onPress={() => {
-                        setMode(authMode);
-                        setError(null);
-                      }}
-                      style={({ pressed }) => [
-                        styles.segmentButton,
-                        selected && styles.segmentButtonActive,
-                        pressed && styles.pressed,
-                      ]}>
-                      <Text
-                        style={[
-                          styles.segmentText,
-                          selected && styles.segmentTextActive,
-                        ]}>
-                        {authMode === 'login' ? 'Sign In' : 'Register'}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
-              </View>
-
-              <View style={styles.field}>
-                <Text style={styles.fieldLabel}>Username</Text>
-                <TextInput
-                  value={username}
-                  onChangeText={setUsername}
-                  placeholder="Enter username"
-                  placeholderTextColor={Theme.textMuted}
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                  textContentType="username"
-                  style={styles.input}
-                />
-              </View>
-
-              <View style={styles.field}>
-                <Text style={styles.fieldLabel}>Passkey</Text>
-                <TextInput
-                  value={passkey}
-                  onChangeText={setPasskey}
-                  placeholder="Enter passkey"
-                  placeholderTextColor={Theme.textMuted}
-                  secureTextEntry
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                  textContentType="password"
-                  onSubmitEditing={handleAuthSubmit}
-                  style={styles.input}
-                />
-              </View>
-
+              <Text style={styles.cardSubtitle}>
+                Sign in with your Google account to sync your kitchen inventory and meal plans.
+              </Text>
               <Pressable
-                onPress={handleAuthSubmit}
+                onPress={handleGoogleSignIn}
                 disabled={submitting}
                 style={({ pressed }) => [
                   styles.primaryButton,
@@ -249,9 +242,7 @@ export default function ModalScreen() {
                 {submitting ? (
                   <ActivityIndicator color="#FFFFFF" />
                 ) : (
-                  <Text style={styles.primaryButtonText}>
-                    {mode === 'login' ? 'Sign In' : 'Create Account'}
-                  </Text>
+                  <Text style={styles.primaryButtonText}>Continue with Google</Text>
                 )}
               </Pressable>
             </View>

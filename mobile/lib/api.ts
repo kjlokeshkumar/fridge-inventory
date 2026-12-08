@@ -25,8 +25,6 @@ export interface Recipe {
   instructions?: string;
   prepTime?: string;
   cookTime?: string;
-  youtubeUrl?: string;
-  sourceAttribution?: string;
   imageUrl?: string;
   isVeg?: boolean;
   diet?: string;
@@ -54,6 +52,10 @@ export interface WeeklyPlanDay {
 export interface AuthUser {
   id: number;
   username: string;
+  email?: string | null;
+  displayName?: string | null;
+  role?: string;
+  status?: string;
 }
 
 async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
@@ -84,16 +86,20 @@ export const setLanguage = async (lang: 'English' | 'Tamil') => {
 export const fetchSession = () =>
   apiFetch<{ success: boolean; user?: AuthUser }>('/api/auth');
 
-export const loginAccount = (username: string, passkey: string, action: 'login' | 'register' = 'login') =>
+export const requestGoogleNonce = () =>
+  apiFetch<{ success: boolean; nonce: string; clientId?: string | null }>('/api/auth/google/nonce', {
+    method: 'POST',
+  });
+
+export const loginWithGoogleToken = (idToken: string) =>
   apiFetch<{ success: boolean; user?: AuthUser }>('/api/auth', {
     method: 'POST',
-    body: JSON.stringify({ action, username, passkey }),
+    body: JSON.stringify({ idToken }),
   });
 
 export const logoutAccount = () =>
   apiFetch<{ success: boolean }>('/api/auth', {
-    method: 'POST',
-    body: JSON.stringify({ action: 'logout' }),
+    method: 'DELETE',
   });
 
 export const fetchInventory = (lang = 'English') =>

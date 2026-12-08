@@ -1,8 +1,19 @@
 import { Link, Tabs } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
-import { Pressable } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { Theme } from '@/constants/Theme';
+
+function BrandHeaderTitle() {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+      <Text style={{ fontSize: 20 }}>👨‍🍳</Text>
+      <Text style={{ fontSize: 18, fontWeight: '700', color: Theme.textMain }}>
+        Sourashtra <Text style={{ color: Theme.teal }}>Chef</Text>
+      </Text>
+    </View>
+  );
+}
 
 export default function TabLayout() {
   return (
@@ -18,9 +29,7 @@ export default function TabLayout() {
           backgroundColor: Theme.bgMain,
         },
         headerTintColor: Theme.textMain,
-        headerTitleStyle: {
-          fontWeight: '600',
-        },
+        headerTitle: () => <BrandHeaderTitle />,
         sceneStyle: {
           backgroundColor: Theme.bgMain,
         },
