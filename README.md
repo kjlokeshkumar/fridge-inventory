@@ -1,9 +1,7 @@
 # Sourashtra Chef (Fridge AI)
 
-Sourashtra Chef (Fridge AI) is a Next.js web app for tracking household food inventory, scanning
-fridge/pantry photos, meal planning, and authentic culinary recipe generation (featuring Sourashtra cuisine with Madurai & Salem dialects, English and Tamil translations, mise-en-place ingredient platters, and 7-day meal planning). The desktop website and Android
-app share the same hosted web UI and API. Android is a Capacitor WebView that
-loads the production Vercel app, enhanced with native Android bridges for printing, calendar sync, file downloads, and hardware back-button navigation.
+Sourashtra Chef (Fridge AI) is a Next.js web app and native Expo (React Native) mobile app for tracking household food inventory, scanning
+fridge/pantry photos, meal planning, and authentic culinary recipe generation (featuring Sourashtra cuisine with Madurai & Salem dialects, English and Tamil translations, mise-en-place ingredient platters, and 7-day meal planning). The native mobile app (`mobile/`) connects directly to the hosted Vercel API (`https://fridge-inventory-one.vercel.app`) and uses OS-native navigation, camera/photo picker, safe areas, and animations.
 
 ## Repository and current handoff
 
@@ -11,8 +9,8 @@ loads the production Vercel app, enhanced with native Android bridges for printi
   database exports, `.env` files, signing keys, or signing passwords.
 - Remote: `origin` (`https://github.com/kjlokeshkumar/fridge-inventory.git`)
 - Branch: `master`
-- **Release Version**: Signed release AAB version `1.8` (`versionCode 8`, `versionName "1.8"`) is built and signature-verified locally with the official upload certificate (`CN=Fridge AI Upload`).
-- Output: `android-capacitor/app/build/outputs/bundle/release/app-release.aab`
+- **Release Version**: Signed release AAB version `1.24.0` (`versionCode 24`, `versionName "1.24.0"`) built from `mobile/` with **EAS Update OTA enabled** (`https://u.expo.dev/8167e20e-79c2-4a5f-98bf-9f7a842ac994`) and signature-verified locally with the official upload certificate (`CN=Fridge AI Upload`).
+- Output: `mobile/android/app/build/outputs/bundle/release/app-release.aab`
 - **Package ID & Store Name**:
   - Internal Android Package ID: `com.fridge.ai` (Target SDK: 36).
   - Public Store & Launcher Name: **Sourashtra Chef** (defined in `strings.xml`, `manifest.json`, and Play Console store listing).
@@ -29,12 +27,9 @@ loads the production Vercel app, enhanced with native Android bridges for printi
 - Database: Neon Postgres, configured with `DATABASE_URL`.
 - Image analysis: Google Gemini, configured with `GEMINI_API_KEY`; images are
   sent from the app API to Gemini for analysis.
-- Android: Capacitor 8 in `android-capacitor/`. `android/` is the older,
-  separate native WebView project and is not the Capacitor build.
-- Capacitor config: `capacitor.config.ts`. It points to the production Vercel
-  URL and has a small local offline fallback page in `capacitor-web/`.
-- Native camera capture uses `@capacitor/camera`; gallery selection uses the
-  browser file input.
+- Mobile (Android & iOS): Native Expo / React Native app in `mobile/` (`android-capacitor/` is the legacy Capacitor WebView wrapper).
+- Mobile config: `mobile/app.json` (`package: "com.fridge.ai"`, `bundleIdentifier: "com.fridge.ai"`, `extra.apiBaseUrl: "https://fridge-inventory-one.vercel.app"`).
+- Native camera & gallery capture use `expo-image-picker`; animations use `react-native-reanimated`.
 - Main areas: `/inventory`, `/upload`, `/recipes`, `/shopping-list`, and `/admin`.
 
 ### Privacy and release review notes
@@ -198,24 +193,32 @@ app.
 If dependencies are missing, install them while online:
 
 ```powershell
-npm ci
-npm run android:sync
+Set-Location mobile
+npm install
+npx expo prebuild --platform android
 ```
 
-Before each new Play upload, open `android-capacitor/app/build.gradle` and set
-`versionCode` to a number higher than every version already uploaded to any
-Play track. Keep `versionName` meaningful for users. The current source is
-version name `1.8`, version code `8`; verify Play Console has no higher version
-code uploaded before building.
+Before each new Play upload, open `mobile/app.json` and increment
+`expo.android.versionCode` (and `expo.version`) to a number higher than every version already uploaded to any
+Play track, then re-run `npx expo prebuild --platform android`.
 
-From the repository root, synchronize Capacitor and build the signed release
-bundle:
+> **Windows Note**: If `expo prebuild` regenerates `mobile/android/`, ensure `mobile/android/build.gradle` sets `buildStagingDirectory` to `C:/cx/<module>` and `mobile/android/app/build.gradle` sets `arguments "-DCMAKE_OBJECT_PATH_MAX=230"` + the `FRIDGE_AI_UPLOAD_KEYSTORE` / `FRIDGE_AI_UPLOAD_STORE_PASSWORD` release signing config before running `build-play-bundle.ps1`.
+
+### Publishing OTA Updates (`v1.24.0`+)
+
+For JS/TypeScript or bundled asset changes (without native module or `appVersion` changes) once `v1.24.0` is live:
+
+```powershell
+Set-Location mobile
+npx eas-cli update --channel production --message "Describe your update"
+```
+
+From the repository root, build the signed release bundle:
 
 ```powershell
 $env:ANDROID_HOME = "$HOME\AppData\Local\Android\Sdk"
 $env:ANDROID_SDK_ROOT = $env:ANDROID_HOME
-npm run android:sync
-pwsh -File .\android-capacitor\scripts\build-play-bundle.ps1
+pwsh -File .\mobile\scripts\build-play-bundle.ps1
 ```
 
 If the JDK, SDK, npm packages, Gradle distribution, and all Android/Gradle
@@ -223,58 +226,63 @@ dependencies have already been downloaded on this computer, build without
 network access by adding `-Offline`:
 
 ```powershell
-pwsh -File .\android-capacitor\scripts\build-play-bundle.ps1 -Offline
+pwsh -File .\mobile\scripts\build-play-bundle.ps1 -Offline
 ```
 
 Offline mode cannot fetch missing dependencies. If Gradle reports that a
 dependency is unavailable offline, reconnect and run the online build once,
-then retry offline. `npm run android:sync` also requires the project's npm
-dependencies to already be installed. The AAB can be built offline; uploading
+then retry offline. The AAB can be built offline; uploading
 it to Play Console requires internet access.
 
 The build script reads the password locally and passes it to Gradle through
 temporary process environment variables; it does not put the password on the
 command line. It produces:
 
-`android-capacitor/app/build/outputs/bundle/release/app-release.aab`
+`mobile/android/app/build/outputs/bundle/release/app-release.aab`
 
 Check that the bundle exists and note its size/time:
 
 ```powershell
-Get-Item .\android-capacitor\app\build\outputs\bundle\release\app-release.aab |
+Get-Item .\mobile\android\app\build\outputs\bundle\release\app-release.aab |
   Select-Object FullName, Length, LastWriteTime
 ```
 
-Optionally verify the bundle signature with the JDK:
+Verify the bundle signature with the JDK (it must show `CN=Fridge AI Upload, O=Fridge AI, C=US` and `jar verified`):
 
 ```powershell
-jarsigner -verify -verbose -certs .\android-capacitor\app\build\outputs\bundle\release\app-release.aab
+& "C:\Program Files\Microsoft\jdk-21.0.11.10-hotspot\bin\jarsigner.exe" -verify -verbose -certs .\mobile\android\app\build\outputs\bundle\release\app-release.aab | Select-String -Pattern "jar verified|CN=Fridge AI Upload"
 ```
 
-New Play apps use Android App Bundles and Play App Signing. Uploading the AAB
-enrolls the app in Play App Signing; it does not publish the app. Keep the
-upload keystore backed up: Play App Signing uses Google's app-signing key for
-delivered APKs, while this upload key authenticates future AAB submissions.
+## Testing in Expo (Device & Simulator Checklist)
+
+Before building or uploading a release `.aab` (or before publishing an OTA update), test the mobile app in Expo:
+
+```powershell
+Set-Location mobile
+npx expo start
+# Press 'a' for Android emulator/device, or scan the QR code in Expo Go / Dev Client
+```
+
+Verify the following end-to-end flows:
+1. **Authentication**: Google Sign-In & account modal (`mobile/app/modal.tsx`) sign in cleanly against `https://fridge-inventory-one.vercel.app`.
+2. **Bottom Navigation & 3D Icons**: `Kitchen`, `Scan`, and `Recipes` tabs render crisp 3D PNG icons (`AppIcon.tsx`), with glossy 3D `Fridge` and `Pantry` icons across all tabs and modals.
+3. **Scan Flow (`Scan` tab)**: Capture or pick a photo in `Auto`, `Fridge`, or `Pantry` mode, review AI-detected items, toggle Fridge/Pantry, and save to inventory.
+4. **Inventory (`Kitchen → Available`)**: `Fridge` and `Pantry` sub-tabs display synced items with quantity steppers (`−` / `+`), search, and delete.
+5. **7-Day Meal Plan (`Recipes` tab)**: `Sun..Sat` day pills, `Veg` / `Non-Veg` / `Both` diet filters, `Shuffle`, and recipe detail modals load and persist the 7-day plan to `AsyncStorage`.
+6. **To Buy Diff (`Kitchen → To Buy`)**: Automatically shows `7-Day Meal Plan Required Items − Active Inventory` split into `Fridge` (with `Need: <qty>`) and `Pantry` (bulk pack sizes), supports checking off bought items, `→ Fridge` / `→ Pantry` moves, custom items, and `Share`.
+7. **Alerts (`Kitchen → Alerts`)**: Shows depleted/expired items with `+ Buy` quick-add.
 
 ## Upload the AAB in Google Play Console
 
 This part must be done online in the browser; build and keep the artifact
 locally until you have internet access.
 
-1. Sign in to Google Play Console and select the existing **Fridge AI**
-   application (`com.fridge.ai`).
-2. Open **Testing > Internal testing** for an initial tester release, or choose
-   the intended existing track (closed, open, or production). Do not create a
-   second app listing.
-3. Choose **Create new release** (or edit the draft release), then upload
-   `android-capacitor/app/build/outputs/bundle/release/app-release.aab`.
-4. Wait for Play Console to process the bundle. Resolve errors and review
-   warnings and required declarations.
-5. Add release notes, review the countries/testers and release details, then
-   save and roll out to the selected track. Production releases may require
-   additional testing or review before they become available to users.
-6. Confirm the release status in Play Console. An uploaded or saved draft is
-   not the same as a submitted, approved, or published release.
+1. Sign in to [Google Play Console](https://play.google.com/console) and select the existing **Sourashtra Chef** (`com.fridge.ai`) application.
+2. Open **Testing > Internal testing** (or **Production** / **Closed testing** depending on your rollout stage). Do not create a second app listing.
+3. Click **Create new release** (or **Edit release**), then upload `mobile/android/app/build/outputs/bundle/release/app-release.aab` (currently `v1.24.0`, `versionCode 24`).
+4. Wait for Play Console to process the bundle and verify that `versionCode` is accepted and the upload key fingerprint matches `CN=Fridge AI Upload`.
+5. Enter release notes (e.g., *Automatic To Buy list from 7-day meal plan minus inventory, glossy 3D icons for Fridge/Pantry/Tabs, and OTA update support*), click **Next / Save**, review warnings, and click **Start rollout**.
+6. Confirm the release status in Play Console (**In review** / **Available**). An uploaded draft is not published until rolled out.
 
 For each later release, upload a newly built AAB with a higher `versionCode`.
 Google Play rejects a version code already uploaded to any track. Keep the
@@ -325,12 +333,12 @@ in Play Console and Google's official developer documentation before submission.
   - Direct links to original YouTube videos allow users to watch the creator's video while giving them full credit.
 - **Interactive Verification Gallery**:
   - `recipe-gallery.html` and `public/images/recipes/index.html` provide an interactive visual viewer for all 329 recipes with real-time text search, category filter pills, dietary badges, creator credits, and local asset filenames.
-- `npm test` passed all 26 unit tests (including recipe pairings, pantry categorizations, shopping list deduplication, share text, and Tamil translation coverage).
-- `npx tsc --noEmit` passed.
-- `npm run build` succeeded, compiling all 25 Next.js static and dynamic routes cleanly.
+- `npm test` passed all 43 unit tests (including mobile `To Buy` 7-day meal plan diff, recipe pairings, pantry categorizations, shopping list deduplication, share text, and Tamil translation coverage).
+- `npx tsc --noEmit` passed in both root and `mobile/`.
+- `npm run build` succeeded, compiling all Next.js static and dynamic routes cleanly.
 - `git diff --check` passed.
 - Web UI tested across responsive viewports (Desktop, Galaxy Z Flip 5 412px, 390px, and 320px); zero horizontal overflow.
-- Signed release AAB version `1.8` (version code `8`) built and signed with `CN=Fridge AI Upload`.
+- Signed release AAB version `1.24.0` (`versionCode 24`) built from `mobile/` with EAS Update OTA enabled (`@kjlokeshkumar/sourashtra-chef`) and signed with `CN=Fridge AI Upload`.
 - Verified signature via `jarsigner`: `X.509, CN=Fridge AI Upload, O=Fridge AI, C=US`.
 - Verified on live connected Samsung Galaxy Z Flip 5 (`SM-F731U`):
   - Permanent bottom navigation tabs with zero layout flicker or vanishing icons on cold starts.

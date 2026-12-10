@@ -10,7 +10,7 @@ description: >-
 
 # Sourashtra Chef (Fridge AI) — Architecture & Development Skill
 
-Use this skill whenever modifying, debugging, designing UI for, or deploying the **Sourashtra Chef (Fridge AI)** codebase at `c:\Users\reksl\.gemini\antigravity\scratch\fridge-inventory`.
+Use this skill whenever modifying, debugging, designing UI for, or deploying the **Sourashtra Chef (Fridge AI)** codebase (using paths relative to the repository root: `src/`, `mobile/`, `docs/ARCHITECTURE.md`, `AGENTS.md`, `tests/`).
 
 ---
 
@@ -116,7 +116,7 @@ All interactive bubbles, badges, and action buttons adhere to a common sizing, f
 
 ## 5. Google Play Store Visual Listing Specifications
 
-- **Play Console Assets Directory**: `c:\Users\reksl\.gemini\antigravity\scratch\fridge-inventory\play-store-assets\` and mirrored to conversation artifacts.
+- **Play Console Assets Directory**: `play-store-assets/` (relative to repository root).
 - **Asset Specifications**:
   - **App Icon**: PNG or JPEG, exactly 512x512 px, up to 1 MB (`app_icon_512x512.png`).
   - **Feature Graphic**: PNG or JPEG, exactly 1024x500 px, up to 15 MB (`feature_graphic_1024x500.png`).
@@ -132,13 +132,23 @@ All interactive bubbles, badges, and action buttons adhere to a common sizing, f
 
 1. **Automated Tests & Type Checks**:
    ```powershell
-   Set-Location "c:\Users\reksl\.gemini\antigravity\scratch\fridge-inventory"
    npm test
    npx tsc --noEmit
+   Set-Location mobile; npx tsc --noEmit; Set-Location ..
    npm run build
    ```
 2. **Playwright UI Verification**:
    - Verify desktop, `390px`, and `320px` mobile viewports using `playwright-core` with zero console/page errors and zero horizontal overflow.
-3. **Android Capacitor Build (`android-capacitor/`)**:
-   - `npm run build && npx cap sync android`
-   - Signed release bundle generated via `./gradlew bundleRelease` in `android-capacitor/`
+3. **Native Expo Mobile (`mobile/`, v1.24.0+)**:
+   - **7-Day Plan & `To Buy` Diff**: `mobile/app/(tabs)/recipes.tsx` persists the 7-day meal plan to `AsyncStorage` (`kitchen_weekly_plan_v1`), and `mobile/app/(tabs)/index.tsx` computes `7-Day Meal Plan − Active Inventory` via `mobile/lib/weeklyShoppingCore.ts` (`calculateWeeklyShopping`).
+   - **3D Bundled Icons**: Use `<AppIcon name="..." />` (`mobile/components/AppIcon.tsx`) backed by glossy non-AI 3D PNGs in `mobile/assets/icons/`.
+   - **EAS Update OTA**: Project `@kjlokeshkumar/sourashtra-chef` (`8167e20e-79c2-4a5f-98bf-9f7a842ac994`) with `runtimeVersion.policy: "appVersion"`. For JS/asset-only updates on the live native binary:
+     ```powershell
+     Set-Location mobile
+     npx eas-cli update --channel production --message "Describe update"
+     ```
+   - **Signed Android App Bundle (`.aab`)**:
+     - Package ID `com.fridge.ai` and upload keystore (`~/.android/fridge-ai-upload.p12`, alias `fridge-ai-upload`, `CN=Fridge AI Upload, O=Fridge AI, C=US`) are immutable.
+     - Run `Set-Location mobile; npx expo prebuild --platform android` when native config or `versionCode` changes.
+     - On Windows, ensure `mobile/android/build.gradle` sets `buildStagingDirectory` to `C:/cx/<module>` and `mobile/android/app/build.gradle` sets `-DCMAKE_OBJECT_PATH_MAX=230` + `FRIDGE_AI_UPLOAD_*` release signing.
+     - Build with `pwsh -File .\mobile\scripts\build-play-bundle.ps1` and verify with `jarsigner -verify -verbose -certs .\mobile\android\app\build\outputs\bundle\release\app-release.aab`.

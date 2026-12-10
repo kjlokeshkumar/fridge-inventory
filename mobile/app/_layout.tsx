@@ -1,3 +1,9 @@
+import {
+  PlusJakartaSans_400Regular,
+  PlusJakartaSans_500Medium,
+  PlusJakartaSans_600SemiBold,
+  PlusJakartaSans_700Bold,
+} from '@expo-google-fonts/plus-jakarta-sans';
 import { useFonts } from 'expo-font';
 import { DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -32,11 +38,21 @@ const LightAppTheme = {
     text: Theme.textMain,
     border: Theme.border,
   },
+  fonts: {
+    regular: { fontFamily: 'PlusJakartaSans_400Regular', fontWeight: '400' as const },
+    medium: { fontFamily: 'PlusJakartaSans_500Medium', fontWeight: '500' as const },
+    bold: { fontFamily: 'PlusJakartaSans_700Bold', fontWeight: '700' as const },
+    heavy: { fontFamily: 'PlusJakartaSans_700Bold', fontWeight: '700' as const },
+  },
 };
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
     SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
+    PlusJakartaSans_400Regular,
+    PlusJakartaSans_500Medium,
+    PlusJakartaSans_600SemiBold,
+    PlusJakartaSans_700Bold,
   });
 
   // Expo Router uses Error Boundaries to catch errors in the navigation tree.
@@ -65,6 +81,7 @@ export default function RootLayout() {
             contentStyle: { backgroundColor: Theme.bgMain },
           }}>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="auth" options={{ headerShown: false }} />
           <Stack.Screen
             name="modal"
             options={{

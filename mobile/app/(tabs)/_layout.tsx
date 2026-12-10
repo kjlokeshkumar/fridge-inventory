@@ -1,15 +1,15 @@
 import { Link, Tabs } from 'expo-router';
-import { SymbolView } from 'expo-symbols';
 import { Pressable, Text, View } from 'react-native';
 
-import { Theme } from '@/constants/Theme';
+import { AppIcon } from '@/components/AppIcon';
+import { Fonts, Theme } from '@/constants/Theme';
 
 function BrandHeaderTitle() {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-      <Text style={{ fontSize: 20 }}>👨‍🍳</Text>
-      <Text style={{ fontSize: 18, fontWeight: '700', color: Theme.textMain }}>
-        Sourashtra <Text style={{ color: Theme.teal }}>Chef</Text>
+      <AppIcon name="chef" size={24} />
+      <Text style={{ fontSize: 18, fontFamily: Fonts.bold, color: Theme.textMain }}>
+        Sourashtra <Text style={{ color: Theme.teal, fontFamily: Fonts.bold }}>Chef</Text>
       </Text>
     </View>
   );
@@ -24,6 +24,13 @@ export default function TabLayout() {
         tabBarStyle: {
           backgroundColor: Theme.bgCard,
           borderTopColor: Theme.border,
+          height: 62,
+          paddingBottom: 6,
+          paddingTop: 4,
+        },
+        tabBarLabelStyle: {
+          fontSize: 12,
+          fontFamily: Fonts.semibold,
         },
         headerStyle: {
           backgroundColor: Theme.bgMain,
@@ -33,23 +40,19 @@ export default function TabLayout() {
         sceneStyle: {
           backgroundColor: Theme.bgMain,
         },
+        headerRightContainerStyle: {
+          paddingRight: 16,
+        },
         headerRight: () => (
           <Link href="/modal" asChild>
             <Pressable
               accessibilityLabel="Account & Settings"
               style={({ pressed }) => ({
-                marginRight: 16,
+                padding: 4,
+                borderRadius: 20,
                 opacity: pressed ? 0.6 : 1,
               })}>
-              <SymbolView
-                name={{
-                  ios: 'person.crop.circle',
-                  android: 'account_circle',
-                  web: 'account_circle',
-                }}
-                size={24}
-                tintColor={Theme.teal}
-              />
+              <AppIcon name="account" size={28} />
             </Pressable>
           </Link>
         ),
@@ -58,16 +61,16 @@ export default function TabLayout() {
         name="index"
         options={{
           title: 'Kitchen',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'refrigerator',
-                android: 'kitchen',
-                web: 'kitchen',
-              }}
-              size={24}
-              tintColor={color}
-            />
+          tabBarIcon: ({ focused }) => (
+            <View
+              style={{
+                paddingHorizontal: 10,
+                paddingVertical: 2,
+                borderRadius: 12,
+                backgroundColor: focused ? Theme.tealLight : 'transparent',
+              }}>
+              <AppIcon name="kitchen" size={24} dimmed={!focused} />
+            </View>
           ),
         }}
       />
@@ -75,16 +78,16 @@ export default function TabLayout() {
         name="scan"
         options={{
           title: 'Scan',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'camera',
-                android: 'photo_camera',
-                web: 'photo_camera',
-              }}
-              size={24}
-              tintColor={color}
-            />
+          tabBarIcon: ({ focused }) => (
+            <View
+              style={{
+                paddingHorizontal: 10,
+                paddingVertical: 2,
+                borderRadius: 12,
+                backgroundColor: focused ? Theme.tealLight : 'transparent',
+              }}>
+              <AppIcon name="scan" size={24} dimmed={!focused} />
+            </View>
           ),
         }}
       />
@@ -92,16 +95,16 @@ export default function TabLayout() {
         name="recipes"
         options={{
           title: 'Recipes',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'book',
-                android: 'restaurant_menu',
-                web: 'restaurant_menu',
-              }}
-              size={24}
-              tintColor={color}
-            />
+          tabBarIcon: ({ focused }) => (
+            <View
+              style={{
+                paddingHorizontal: 10,
+                paddingVertical: 2,
+                borderRadius: 12,
+                backgroundColor: focused ? Theme.tealLight : 'transparent',
+              }}>
+              <AppIcon name="recipes" size={24} dimmed={!focused} />
+            </View>
           ),
         }}
       />

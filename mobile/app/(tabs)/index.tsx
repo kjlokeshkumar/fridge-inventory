@@ -18,15 +18,26 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from 'expo-router';
 import { Theme } from '@/constants/Theme';
+import { AppIcon } from '@/components/AppIcon';
 import {
   addInventoryItem,
   deleteInventoryItem,
   fetchInventory,
+  fetchRecipes,
   fetchShoppingAlerts,
   getLanguage,
   type InventoryItem,
   updateInventoryItem,
+  type WeeklyPlanDay,
 } from '@/lib/api';
+import {
+  type ApiRecipe,
+  buildWeeklyPlan,
+  calculateWeeklyShopping,
+  readWeeklyPlan,
+  readWeeklyPlanPrefs,
+  saveWeeklyPlan,
+} from '@/lib/weeklyShopping';
 
 type TopTab = 'available' | 'toBuy' | 'alerts';
 type StorageSubTab = 'fridge' | 'pantry';
@@ -34,6 +45,7 @@ type StorageSubTab = 'fridge' | 'pantry';
 interface ToBuyItem {
   id: string;
   name: string;
+  quantity?: string;
   isPantry: boolean;
   isCustom: boolean;
 }
@@ -135,6 +147,7 @@ export default function KitchenScreen() {
 
   const [inventory, setInventory] = useState<InventoryItem[]>([]);
   const [alerts, setAlerts] = useState<InventoryItem[]>([]);
+  const [weeklyPlan, setWeeklyPlan] = useState<WeeklyPlanDay[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
@@ -212,12 +225,34 @@ export default function KitchenScreen() {
 
     try {
       const lang = await getLanguage();
-      const [invRes, alertsRes] = await Promise.all([
+      const [invRes, alertsRes, savedPlan] = await Promise.all([
         fetchInventory(lang),
         fetchShoppingAlerts(lang),
+        readWeeklyPlan(),
       ]);
       setInventory(Array.isArray(invRes.items) ? invRes.items : []);
       setAlerts(Array.isArray(alertsRes.items) ? alertsRes.items : []);
+
+      if (savedPlan.length > 0) {
+        setWeeklyPlan(savedPlan);
+      } else {
+        try {
+          const prefs = await readWeeklyPlanPrefs();
+          const diet = prefs?.dietMode ?? 'both';
+          const seed = prefs?.seed ?? 0;
+          const recipesRes = await fetchRecipes(lang, seed);
+          const generatedPlan =
+            recipesRes.weeklyPlan && recipesRes.weeklyPlan.length === 7 && diet === 'both'
+              ? recipesRes.weeklyPlan
+              : buildWeeklyPlan((recipesRes.recipes ?? []) as ApiRecipe[], diet, seed);
+          if (generatedPlan.length > 0) {
+            setWeeklyPlan(generatedPlan);
+            await saveWeeklyPlan(generatedPlan);
+          }
+        } catch (planErr) {
+          console.warn('Unable to auto-load 7-day meal plan for To Buy:', planErr);
+        }
+      }
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Unable to load kitchen inventory.';
       setErrorMsg(message);
@@ -262,10 +297,39 @@ export default function KitchenScreen() {
   const checkedSet = useMemo(() => new Set(checkedNames), [checkedNames]);
   const dismissedSet = useMemo(() => new Set(dismissedNames), [dismissedNames]);
 
-  const activeToBuyItems = useMemo(
-    () => toBuyItems.filter((item) => !dismissedSet.has(normalizeKey(item.name))),
-    [toBuyItems, dismissedSet]
-  );
+  const planShoppingDiff = useMemo(() => {
+    const availableNames = inventory
+      .filter((item) => item.quantity > 0)
+      .map((item) => item.name);
+    return calculateWeeklyShopping(weeklyPlan, availableNames);
+  }, [weeklyPlan, inventory]);
+
+  const activeToBuyItems = useMemo(() => {
+    const manualItems = toBuyItems.filter(
+      (item) => !dismissedSet.has(normalizeKey(item.name))
+    );
+    const seenKeys = new Set(manualItems.map((item) => normalizeKey(item.name)));
+
+    const planItems: ToBuyItem[] = [
+      ...planShoppingDiff.fridgeToBuy,
+      ...planShoppingDiff.pantryToBuy,
+    ]
+      .filter((entry) => {
+        const key = normalizeKey(entry.item);
+        if (!key || dismissedSet.has(key) || seenKeys.has(key)) return false;
+        seenKeys.add(key);
+        return true;
+      })
+      .map((entry) => ({
+        id: `plan:${entry.isPantry ? 'pantry' : 'fridge'}:${normalizeKey(entry.item)}`,
+        name: entry.item,
+        quantity: entry.quantity,
+        isPantry: entry.isPantry,
+        isCustom: false,
+      }));
+
+    return [...manualItems, ...planItems];
+  }, [toBuyItems, planShoppingDiff, dismissedSet]);
 
   const checkedToBuyCount = useMemo(
     () => activeToBuyItems.filter((item) => checkedSet.has(normalizeKey(item.name))).length,
@@ -505,10 +569,18 @@ export default function KitchenScreen() {
     const sections: string[] = [];
 
     if (fridgeList.length > 0) {
-      sections.push(`Fridge:\n${fridgeList.map((i) => `• ${i.name}`).join('\n')}`);
+      sections.push(
+        `Fridge:\n${fridgeList
+          .map((i) => `• ${i.name}${i.quantity ? ` — ${i.quantity}` : ''}`)
+          .join('\n')}`
+      );
     }
     if (pantryList.length > 0) {
-      sections.push(`Pantry:\n${pantryList.map((i) => `• ${i.name}`).join('\n')}`);
+      sections.push(
+        `Pantry:\n${pantryList
+          .map((i) => `• ${i.name}${i.quantity ? ` — ${i.quantity}` : ''}`)
+          .join('\n')}`
+      );
     }
 
     const message = `Shopping List\n\n${sections.join('\n\n')}`;
@@ -584,7 +656,7 @@ export default function KitchenScreen() {
               style={({ pressed }) => [styles.touch44, styles.cartBtn, pressed && styles.pressed]}
               accessibilityLabel={`Add ${item.name} to To Buy`}
             >
-              <Text style={styles.cartEmoji}>🛒</Text>
+              <AppIcon name="toBuy" size={20} />
             </Pressable>
 
             <Pressable
@@ -619,6 +691,11 @@ export default function KitchenScreen() {
           <Text style={styles.itemTitle} numberOfLines={2}>
             {item.name}
           </Text>
+          {item.quantity ? (
+            <Text style={styles.toBuyQtyText} numberOfLines={1}>
+              Need: {item.quantity}
+            </Text>
+          ) : null}
         </View>
 
         <Pressable
@@ -674,7 +751,7 @@ export default function KitchenScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={styles.safeArea} edges={['left', 'right']}>
       <KeyboardAvoidingView
         style={styles.flexOne}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -696,9 +773,9 @@ export default function KitchenScreen() {
           <View style={styles.topTabsBar} accessibilityRole="tablist">
             {(
               [
-                { id: 'available', label: 'Available', count: `${inStockCount}/${inventory.length}` },
-                { id: 'toBuy', label: 'To Buy', count: `${checkedToBuyCount}/${activeToBuyItems.length}` },
-                { id: 'alerts', label: 'Alerts', count: `${alertItems.length}` },
+                { id: 'available', icon: 'available', label: 'Available', count: `${inStockCount}/${inventory.length}` },
+                { id: 'toBuy', icon: 'toBuy', label: 'To Buy', count: `${checkedToBuyCount}/${activeToBuyItems.length}` },
+                { id: 'alerts', icon: 'alerts', label: 'Alerts', count: `${alertItems.length}` },
               ] as const
             ).map((tab) => {
               const selected = activeTab === tab.id;
@@ -710,9 +787,12 @@ export default function KitchenScreen() {
                   accessibilityRole="tab"
                   accessibilityState={{ selected }}
                 >
-                  <Text style={[styles.topTabCount, selected && styles.topTabTextActive]}>
-                    {tab.count}
-                  </Text>
+                  <View style={styles.topTabIconRow}>
+                    <AppIcon name={tab.icon} size={18} />
+                    <Text style={[styles.topTabCount, selected && styles.topTabTextActive]}>
+                      {tab.count}
+                    </Text>
+                  </View>
                   <Text style={[styles.topTabLabel, selected && styles.topTabTextActive]}>
                     {tab.label}
                   </Text>
@@ -726,8 +806,8 @@ export default function KitchenScreen() {
               <View style={styles.subTabsBar} accessibilityRole="tablist">
                 {(
                   [
-                    { id: 'fridge', label: `Fridge (${fridgeItems.length})` },
-                    { id: 'pantry', label: `Pantry (${pantryItems.length})` },
+                    { id: 'fridge', icon: 'fridge', label: `Fridge (${fridgeItems.length})` },
+                    { id: 'pantry', icon: 'pantry', label: `Pantry (${pantryItems.length})` },
                   ] as const
                 ).map((sub) => {
                   const selected = availableSubTab === sub.id;
@@ -739,6 +819,7 @@ export default function KitchenScreen() {
                       accessibilityRole="tab"
                       accessibilityState={{ selected }}
                     >
+                      <AppIcon name={sub.icon} size={18} />
                       <Text style={[styles.subTabText, selected && styles.subTabTextActive]}>
                         {sub.label}
                       </Text>
@@ -775,8 +856,8 @@ export default function KitchenScreen() {
               <View style={styles.subTabsBar} accessibilityRole="tablist">
                 {(
                   [
-                    { id: 'fridge', label: `Fridge (${toBuyFridgeCount})` },
-                    { id: 'pantry', label: `Pantry (${toBuyPantryCount})` },
+                    { id: 'fridge', icon: 'fridge', label: `Fridge (${toBuyFridgeCount})` },
+                    { id: 'pantry', icon: 'pantry', label: `Pantry (${toBuyPantryCount})` },
                   ] as const
                 ).map((sub) => {
                   const selected = toBuySubTab === sub.id;
@@ -788,6 +869,7 @@ export default function KitchenScreen() {
                       accessibilityRole="tab"
                       accessibilityState={{ selected }}
                     >
+                      <AppIcon name={sub.icon} size={18} />
                       <Text style={[styles.subTabText, selected && styles.subTabTextActive]}>
                         {sub.label}
                       </Text>
@@ -916,7 +998,7 @@ export default function KitchenScreen() {
                     : `No ${toBuySubTab === 'pantry' ? 'pantry' : 'fridge'} items to buy`}
                 </Text>
                 <Text style={styles.emptySubtitle}>
-                  Add an item above or tap 🛒 on any kitchen item.
+                  Items missing from your 7-day meal plan appear here automatically, or add one above.
                 </Text>
               </View>
             }
@@ -973,8 +1055,8 @@ export default function KitchenScreen() {
               <View style={styles.subTabsBar}>
                 {(
                   [
-                    { id: 'fridge', label: 'Fridge' },
-                    { id: 'pantry', label: 'Pantry' },
+                    { id: 'fridge', icon: 'fridge', label: 'Fridge' },
+                    { id: 'pantry', icon: 'pantry', label: 'Pantry' },
                   ] as const
                 ).map((opt) => {
                   const selected = modalStorage === opt.id;
@@ -984,6 +1066,7 @@ export default function KitchenScreen() {
                       onPress={() => setModalStorage(opt.id)}
                       style={[styles.subTabBtn, selected && styles.subTabBtnActive]}
                     >
+                      <AppIcon name={opt.icon} size={18} />
                       <Text style={[styles.subTabText, selected && styles.subTabTextActive]}>
                         {opt.label}
                       </Text>
@@ -1137,12 +1220,19 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Theme.border,
   },
+  topTabIconRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+  },
   subTabBtn: {
     flex: 1,
+    flexDirection: 'row',
     minHeight: 40,
     borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
+    gap: 6,
     paddingHorizontal: 8,
   },
   subTabBtnActive: {
@@ -1406,6 +1496,12 @@ const styles = StyleSheet.create({
   toBuyInfo: {
     flex: 1,
     paddingRight: 4,
+    gap: 2,
+  },
+  toBuyQtyText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: Theme.textMuted,
   },
   moveBtn: {
     minHeight: 44,

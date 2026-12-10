@@ -28,6 +28,15 @@ export interface Recipe {
   imageUrl?: string;
   isVeg?: boolean;
   diet?: string;
+  dietaryType?: string;
+  totalCalories?: number;
+  bhurkoNote?: string;
+  ingredientsBreakdown?: {
+    ingredient?: string;
+    name?: string;
+    weightGrams?: number;
+    calories?: number;
+  }[];
 }
 
 export interface MealSlot {
@@ -131,11 +140,39 @@ export const fetchRecipes = (lang = 'English', seed = 0) =>
     `/api/recipes?lang=${encodeURIComponent(lang)}&seed=${seed}`
   );
 
-export const analyzeImageFile = async (uri: string, fileName: string, mimeType: string) => {
-  const formData = new FormData();
-  formData.append('images', { uri, name: fileName, type: mimeType } as unknown as Blob);
+async function uriToDataUrl(uri: string, mimeType: string): Promise<string> {
+  const res = await fetch(uri);
+  const blob = await res.blob();
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      if (typeof reader.result === 'string') {
+        resolve(reader.result);
+      } else {
+        reject(new Error('Unable to encode image for AI analysis.'));
+      }
+    };
+    reader.onerror = () => reject(new Error('Unable to read selected image.'));
+    reader.readAsDataURL(blob);
+  });
+}
+
+export const analyzeImageFile = async (
+  uri: string,
+  _fileName: string,
+  mimeType: string,
+  base64?: string | null,
+  location: 'auto' | 'fridge' | 'pantry' = 'auto'
+) => {
+  const safeMime = mimeType && mimeType.startsWith('image/') ? mimeType : 'image/jpeg';
+  const dataUrl = base64
+    ? `data:${safeMime};base64,${base64}`
+    : await uriToDataUrl(uri, safeMime);
   return apiFetch<{ items?: Array<{ id?: number; name: string; category?: string; quantity?: number; alternatives?: string[]; needsReview?: boolean }> }>(
     '/api/analyze-image',
-    { method: 'POST', body: formData }
+    {
+      method: 'POST',
+      body: JSON.stringify({ images: [dataUrl], location }),
+    }
   );
 };

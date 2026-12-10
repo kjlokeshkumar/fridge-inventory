@@ -15,8 +15,10 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Theme } from '@/constants/Theme';
-import { getRecipeImageUri } from '@/lib/recipeImages';
+import { Fonts, Theme } from '@/constants/Theme';
+import { AppIcon, type AppIconName } from '@/components/AppIcon';
+import { StepOperationIcon } from '@/components/StepOperationIcon';
+import { getIngredientImageUri, getRecipeImageUri } from '@/lib/recipeImages';
 import {
   fetchRecipes,
   getLanguage,
@@ -24,16 +26,18 @@ import {
   Recipe,
   WeeklyPlanDay,
 } from '@/lib/api';
+import {
+  ApiRecipe,
+  buildWeeklyPlan,
+  DietMode,
+  isNonVegRecipe,
+  readWeeklyPlanPrefs,
+  saveWeeklyPlan,
+  saveWeeklyPlanPrefs,
+  SlotKey,
+} from '@/lib/weeklyShopping';
 
 type TopTab = 'plan' | 'recipes';
-type DietMode = 'veg' | 'nonveg' | 'both';
-type SlotKey = 'breakfast' | 'lunch' | 'eveningSnack' | 'dinner';
-
-type ApiRecipe = Recipe & {
-  fridgeIngredientsUsed?: string[];
-  pantryAdditives?: string[];
-  bhurkoNote?: string;
-};
 
 interface ModalContext {
   slotLabel?: string;
@@ -44,32 +48,21 @@ interface ModalContext {
 
 const DAY_PILLS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
 
-const MEAL_SLOTS: { key: SlotKey; label: string; icon: string }[] = [
-  { key: 'breakfast', label: 'Breakfast', icon: '🌅' },
-  { key: 'lunch', label: 'Lunch', icon: '🍛' },
-  { key: 'eveningSnack', label: 'Evening Snacks', icon: '☕' },
-  { key: 'dinner', label: 'Dinner', icon: '🌙' },
+const MEAL_SLOTS: { key: SlotKey; label: string; icon: AppIconName }[] = [
+  { key: 'breakfast', label: 'Breakfast', icon: 'breakfast' },
+  { key: 'lunch', label: 'Lunch', icon: 'lunch' },
+  { key: 'eveningSnack', label: 'Evening Snacks', icon: 'snack' },
+  { key: 'dinner', label: 'Dinner', icon: 'dinner' },
 ];
 
-const NON_VEG_RE =
-  /\b(mutton|chicken|fish|prawn|egg|anda|chaino|koli|meen|koddi|karuvadu|non-veg)\b/i;
-
-function isNonVeg(recipe?: Recipe): boolean {
-  if (!recipe) return false;
-  if (recipe.isVeg === false) return true;
-  if (recipe.diet?.toLowerCase().includes('non')) return true;
-  return NON_VEG_RE.test(`${recipe.title} ${recipe.category ?? ''}`);
-}
-
-function seededShuffle<T>(items: T[], seed: number): T[] {
-  const arr = [...items];
-  let s = ((seed + 1) * 2654435761) >>> 0;
-  for (let i = arr.length - 1; i > 0; i--) {
-    s = (s * 1664525 + 1013904223) >>> 0;
-    const j = s % (i + 1);
-    [arr[i], arr[j]] = [arr[j], arr[i]];
+function formatRecipeTitle(raw?: string): string {
+  if (!raw) return '';
+  let clean = raw.replace(/\s*\/\s*[\u0B80-\u0BFF][\u0B80-\u0BFF\s]*/g, '').trim();
+  clean = clean.replace(/Losto\(sourashtra\)/i, 'Losto');
+  if (clean.includes(' — ')) {
+    clean = clean.split(' — ')[0].trim();
   }
-  return arr;
+  return clean;
 }
 
 function getIngredientsList(recipe: ApiRecipe): string[] {
@@ -95,79 +88,40 @@ function getStepsList(recipe: ApiRecipe): string[] {
   return [];
 }
 
-function buildWeeklyPlan(
-  catalog: ApiRecipe[],
-  diet: DietMode,
-  seed: number
-): WeeklyPlanDay[] {
-  if (catalog.length === 0) return [];
+const STEP_OPERATIONS: { pattern: RegExp; icon: string; label: string }[] = [
+  { pattern: /\b(pressure[\s-]?cook|whistle|cooker)\b/i, icon: '🫕', label: 'Pressure Cook' },
+  { pattern: /\b(chop|dice|slice|mince|cut|peel|grate|julienne)\b/i, icon: '🔪', label: 'Chop' },
+  { pattern: /\b(grind|blend|puree|crush|pound|paste)\b/i, icon: '🌀', label: 'Grind' },
+  { pattern: /\b(extract|squeeze|juice|strain|filter)\b/i, icon: '🍋', label: 'Extract & Strain' },
+  { pattern: /\b(cup|cups|scoop|measure|portion)\b/i, icon: '🥤', label: 'Measure' },
+  { pattern: /\b(temper|tadka|splutter|saut[eé]|roast|fry|sear|brown)\b/i, icon: '🍳', label: 'Temper & Roast' },
+  { pattern: /\b(heat|warm|preheat|melt)\b/i, icon: '♨️', label: 'Heat' },
+  { pattern: /\b(pour|transfer|ladle|drizzle)\b/i, icon: '🫗', label: 'Pour' },
+  { pattern: /\b(boil|simmer|steam|cook|bake|reduce)\b/i, icon: '🔥', label: 'Cook' },
+  { pattern: /\b(fold|toss|coat|soak|wash|rinse|drain|mix|stir|whisk|combine|knead|ferment)\b/i, icon: '🥣', label: 'Prep & Mix' },
+  { pattern: /\b(sprinkle|dust|garnish|serve|plate|top)\b/i, icon: '🌿', label: 'Garnish & Serve' },
+];
 
-  const vegPool = catalog.filter((r) => !isNonVeg(r));
-  const nonVegPool = catalog.filter((r) => isNonVeg(r));
-  const basePool =
-    diet === 'veg'
-      ? vegPool.length > 0
-        ? vegPool
-        : catalog
-      : diet === 'nonveg'
-        ? nonVegPool.length > 0
-          ? nonVegPool
-          : catalog
-        : catalog;
+function getStepOperation(step: string): { icon: string; label: string } {
+  for (const op of STEP_OPERATIONS) {
+    if (op.pattern.test(step)) {
+      return { icon: op.icon, label: op.label };
+    }
+  }
+  return { icon: '👩‍🍳', label: 'Prepare' };
+}
 
-  const sideCandidates = (diet === 'veg' ? vegPool : catalog).filter((r) =>
-    /budith|losto|polte|chutney|pilchar|charu|rasam|sambar|ounty/i.test(
-      `${r.title} ${r.category ?? ''}`
-    )
-  );
-  const sides = seededShuffle(
-    sideCandidates.length > 0 ? sideCandidates : vegPool.length > 0 ? vegPool : catalog,
-    seed + 31
-  );
-
-  const bfCandidates = basePool.filter((r) =>
-    /phalar|idli|diido|dosa|pongal|bhairi|appam|kanji|paes|tiffin|sevai|upma/i.test(
-      `${r.title} ${r.category ?? ''}`
-    )
-  );
-  const snackCandidates = (diet === 'veg' ? vegPool : catalog).filter((r) =>
-    /bhairi|vadai|appam|bonda|bajji|sundal|fritter|tiffin|chutney/i.test(
-      `${r.title} ${r.category ?? ''}`
-    )
-  );
-
-  const bfPool = seededShuffle(bfCandidates.length > 0 ? bfCandidates : basePool, seed + 3);
-  const lnPool = seededShuffle(basePool, seed + 7);
-  const snPool = seededShuffle(snackCandidates.length > 0 ? snackCandidates : basePool, seed + 13);
-  const dnPool = seededShuffle(basePool, seed + 19);
-
-  const makeSlot = (
-    primary: ApiRecipe,
-    idx: number,
-    slotKey: SlotKey
-  ): MealSlot => {
-    const candidateSide = sides[idx % sides.length];
-    const secondary =
-      candidateSide?.title !== primary.title
-        ? candidateSide
-        : sides[(idx + 1) % sides.length];
-    return {
-      comboId: `${slotKey}-${primary.id ?? idx}-${seed}`,
-      mainDishTitle: primary.title,
-      pairedWithTitle: secondary?.title,
-      pairingTraditionNote: primary.bhurkoNote,
-      primaryRecipe: primary,
-      secondaryRecipe: secondary,
-    };
-  };
-
-  return DAY_PILLS.map((dayName, idx) => ({
-    dayName,
-    breakfast: makeSlot(bfPool[idx % bfPool.length], idx, 'breakfast'),
-    lunch: makeSlot(lnPool[idx % lnPool.length], idx + 1, 'lunch'),
-    eveningSnack: makeSlot(snPool[idx % snPool.length], idx + 2, 'eveningSnack'),
-    dinner: makeSlot(dnPool[(idx + 3) % dnPool.length], idx + 3, 'dinner'),
-  }));
+function getUniqueStepOperations(steps: string[]): { icon: string; label: string }[] {
+  const seen = new Set<string>();
+  const ops: { icon: string; label: string }[] = [];
+  for (const step of steps) {
+    const op = getStepOperation(step);
+    if (!seen.has(op.label)) {
+      seen.add(op.label);
+      ops.push(op);
+    }
+  }
+  return ops;
 }
 
 export default function RecipesScreen() {
@@ -203,9 +157,32 @@ export default function RecipesScreen() {
     }
   }, []);
 
+  const [prefsHydrated, setPrefsHydrated] = useState(false);
+
   useEffect(() => {
+    let mounted = true;
+    void readWeeklyPlanPrefs().then((prefs) => {
+      if (!mounted) return;
+      if (prefs) {
+        setDietMode(prefs.dietMode);
+        setSeed(prefs.seed);
+      }
+      setPrefsHydrated(true);
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!prefsHydrated) return;
+    void saveWeeklyPlanPrefs({ dietMode, seed });
+  }, [dietMode, seed, prefsHydrated]);
+
+  useEffect(() => {
+    if (!prefsHydrated) return;
     void loadData(seed);
-  }, [loadData, seed]);
+  }, [loadData, seed, prefsHydrated]);
 
   const weeklyPlan = useMemo(() => {
     if (apiWeeklyPlan && apiWeeklyPlan.length === 7 && dietMode === 'both') {
@@ -213,6 +190,12 @@ export default function RecipesScreen() {
     }
     return buildWeeklyPlan(recipes, dietMode, seed);
   }, [apiWeeklyPlan, recipes, dietMode, seed]);
+
+  useEffect(() => {
+    if (weeklyPlan.length > 0) {
+      void saveWeeklyPlan(weeklyPlan);
+    }
+  }, [weeklyPlan]);
 
   const activeDay: WeeklyPlanDay | undefined = useMemo(() => {
     const pill = DAY_PILLS[selectedDayIndex];
@@ -235,9 +218,13 @@ export default function RecipesScreen() {
     );
   }, [recipes, searchQuery]);
 
-  const openSlotModal = (slotLabel: string, slot?: MealSlot) => {
+  const openSlotModal = (
+    slotLabel: string,
+    slot?: MealSlot,
+    initialTab: 'primary' | 'secondary' = 'primary'
+  ) => {
     if (!slot?.primaryRecipe) return;
-    setModalTab('primary');
+    setModalTab(initialTab === 'secondary' && slot.secondaryRecipe ? 'secondary' : 'primary');
     setModalCtx({
       slotLabel,
       pairingNote: slot.pairingTraditionNote,
@@ -257,7 +244,7 @@ export default function RecipesScreen() {
       : modalCtx?.primary;
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={styles.safeArea} edges={['left', 'right']}>
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -323,9 +310,9 @@ export default function RecipesScreen() {
               <View style={styles.dietRow}>
                 {(
                   [
-                    { key: 'veg', label: '🥬 Veg' },
-                    { key: 'nonveg', label: '🍗 Non-Veg' },
-                    { key: 'both', label: '🍽️ Both' },
+                    { key: 'veg', icon: 'veg', label: 'Veg' },
+                    { key: 'nonveg', icon: 'nonveg', label: 'Non-Veg' },
+                    { key: 'both', icon: 'bothDiet', label: 'Both' },
                   ] as const
                 ).map((item) => {
                   const selected = dietMode === item.key;
@@ -335,6 +322,7 @@ export default function RecipesScreen() {
                       style={[styles.dietPill, selected && styles.dietPillActive]}
                       onPress={() => setDietMode(item.key)}
                     >
+                      <AppIcon name={item.icon} size={16} />
                       <Text
                         style={[
                           styles.dietPillText,
@@ -388,46 +376,78 @@ export default function RecipesScreen() {
               <View style={styles.slotsList}>
                 {MEAL_SLOTS.map(({ key, label, icon }) => {
                   const slot = activeDay[key];
-                  const mainTitle =
-                    slot?.mainDishTitle || slot?.primaryRecipe?.title || 'Chef Selection';
-                  const sideTitle =
-                    slot?.pairedWithTitle || slot?.secondaryRecipe?.title;
+                  const mainTitle = formatRecipeTitle(
+                    slot?.mainDishTitle || slot?.primaryRecipe?.title || 'Chef Selection'
+                  );
+                  const sideTitle = formatRecipeTitle(
+                    slot?.pairedWithTitle || slot?.secondaryRecipe?.title
+                  );
                   const canOpen = Boolean(slot?.primaryRecipe);
 
                   return (
-                    <Pressable
-                      key={key}
-                      style={({ pressed }) => [
-                        styles.slotCard,
-                        pressed && canOpen && styles.cardPressed,
-                      ]}
-                      disabled={!canOpen}
-                      onPress={() => openSlotModal(label, slot)}
-                    >
+                    <View key={key} style={styles.slotCard}>
                       <View style={styles.slotHeader}>
-                        <Text style={styles.slotLabel}>
-                          {icon} {label}
-                        </Text>
-                        {canOpen ? (
-                          <Text style={styles.viewLink}>View ›</Text>
-                        ) : null}
+                        <View style={styles.slotLabelRow}>
+                          <AppIcon name={icon} size={18} />
+                          <Text style={styles.slotLabel}>{label}</Text>
+                        </View>
                       </View>
-                      <View style={styles.slotBodyRow}>
+
+                      <Pressable
+                        style={({ pressed }) => [
+                          styles.slotDishBtn,
+                          pressed && canOpen && styles.cardPressed,
+                        ]}
+                        disabled={!canOpen}
+                        onPress={() => openSlotModal(label, slot, 'primary')}
+                      >
                         <Image
                           source={{ uri: getRecipeImageUri(slot?.primaryRecipe || { title: mainTitle }) }}
                           style={styles.slotThumb}
                           resizeMode="cover"
                         />
-                        <View style={styles.slotTextCol}>
-                          <Text style={styles.mainDishText}>{mainTitle}</Text>
-                          {sideTitle ? (
-                            <Text style={styles.sideDishText}>
-                              Paired with: {sideTitle}
-                            </Text>
+                        <Text style={styles.mainDishText} numberOfLines={2}>
+                          🍽️ {mainTitle}
+                        </Text>
+                        {canOpen ? <Text style={styles.viewPill}>📖 →</Text> : null}
+                      </Pressable>
+
+                      {sideTitle ? (
+                        <Pressable
+                          style={({ pressed }) => [
+                            styles.slotPairedBtn,
+                            pressed && Boolean(slot?.secondaryRecipe) && styles.cardPressed,
+                          ]}
+                          disabled={!slot?.secondaryRecipe && !canOpen}
+                          onPress={() =>
+                            openSlotModal(
+                              label,
+                              slot,
+                              slot?.secondaryRecipe ? 'secondary' : 'primary'
+                            )
+                          }
+                        >
+                          {slot?.secondaryRecipe ? (
+                            <Image
+                              source={{ uri: getRecipeImageUri(slot.secondaryRecipe) }}
+                              style={styles.slotThumb}
+                              resizeMode="cover"
+                            />
                           ) : null}
-                        </View>
-                      </View>
-                    </Pressable>
+                          <Text style={styles.sideDishText} numberOfLines={2}>
+                            <Text style={styles.sideDishPrefix}>+ Paired with: </Text>
+                            {sideTitle}
+                          </Text>
+                          <Text style={styles.viewPill}>📖 →</Text>
+                        </Pressable>
+                      ) : null}
+
+                      {slot?.pairingTraditionNote ? (
+                        <Text style={styles.pairingNoteText}>
+                          ✨ {slot.pairingTraditionNote}
+                        </Text>
+                      ) : null}
+                    </View>
                   );
                 })}
               </View>
@@ -483,10 +503,10 @@ export default function RecipesScreen() {
                   />
                   <View style={styles.recipeRowTop}>
                     <Text style={styles.recipeTitle} numberOfLines={2}>
-                      {item.title}
+                      {formatRecipeTitle(item.title)}
                     </Text>
                     <Text style={styles.dietTag}>
-                      {isNonVeg(item) ? '🍗' : '🥬'}
+                      {isNonVegRecipe(item) ? '🍗' : '🥬'}
                     </Text>
                   </View>
                   <View style={styles.recipeMetaRow}>
@@ -516,7 +536,7 @@ export default function RecipesScreen() {
                   <Text style={styles.modalEyebrow}>{modalCtx.slotLabel}</Text>
                 ) : null}
                 <Text style={styles.modalTitle} numberOfLines={2}>
-                  {activeModalRecipe?.title ?? ''}
+                  {formatRecipeTitle(activeModalRecipe?.title)}
                 </Text>
               </View>
               <Pressable
@@ -592,7 +612,22 @@ export default function RecipesScreen() {
                       </Text>
                     </View>
                   ) : null}
+                  {activeModalRecipe.totalCalories ? (
+                    <View style={styles.metaBadge}>
+                      <Text style={styles.metaBadgeText}>
+                        ⚡ {activeModalRecipe.totalCalories} kcal
+                      </Text>
+                    </View>
+                  ) : null}
                 </View>
+
+                {activeModalRecipe.bhurkoNote ? (
+                  <View style={styles.noteBox}>
+                    <Text style={styles.noteText}>
+                      ✨ {activeModalRecipe.bhurkoNote}
+                    </Text>
+                  </View>
+                ) : null}
 
                 {modalCtx?.pairingNote ? (
                   <View style={styles.noteBox}>
@@ -600,34 +635,181 @@ export default function RecipesScreen() {
                   </View>
                 ) : null}
 
-                {/* Ingredients */}
-                <Text style={styles.sectionTitle}>Ingredients</Text>
-                {getIngredientsList(activeModalRecipe).length > 0 ? (
-                  getIngredientsList(activeModalRecipe).map((ing, i) => (
-                    <Text key={`${ing}-${i}`} style={styles.listItem}>
-                      • {ing}
+                {/* Prepped Ingredients & Quantities (Prep Plate Grid) */}
+                <View style={styles.prepPlateCard}>
+                  <View style={styles.prepPlateHeader}>
+                    <Text style={styles.sectionTitle}>
+                      🍽️ Prepped Ingredients & Quantities
                     </Text>
-                  ))
-                ) : (
-                  <Text style={styles.mutedText}>
-                    Standard pantry spices and fresh produce.
-                  </Text>
-                )}
-
-                {/* Steps */}
-                <Text style={styles.sectionTitle}>Preparation Steps</Text>
-                {getStepsList(activeModalRecipe).length > 0 ? (
-                  getStepsList(activeModalRecipe).map((step, i) => (
-                    <View key={`${i}-${step.slice(0, 12)}`} style={styles.stepRow}>
-                      <Text style={styles.stepNum}>{i + 1}.</Text>
-                      <Text style={styles.stepText}>{step}</Text>
+                    <View style={styles.legendRow}>
+                      <View style={[styles.legendChip, styles.fridgeChip]}>
+                        <Text style={styles.fridgeChipText}>🫙 Fridge</Text>
+                      </View>
+                      <View style={[styles.legendChip, styles.pantryChip]}>
+                        <Text style={styles.pantryChipText}>🌾 Pantry</Text>
+                      </View>
                     </View>
-                  ))
-                ) : (
-                  <Text style={styles.mutedText}>
-                    Prepare and temper with traditional Sourashtra spices.
-                  </Text>
-                )}
+                  </View>
+
+                  {(activeModalRecipe.fridgeIngredientsUsed?.length ||
+                    activeModalRecipe.pantryAdditives?.length ||
+                    getIngredientsList(activeModalRecipe).length) > 0 ? (
+                    <View style={styles.prepGrid}>
+                      {(activeModalRecipe.fridgeIngredientsUsed ?? []).map((ing, i) => {
+                        const imgUri = getIngredientImageUri(ing);
+                        return (
+                          <View key={`f-${i}-${ing}`} style={[styles.prepItemCard, styles.prepItemFridge]}>
+                            <View style={styles.prepBowl}>
+                              {imgUri ? (
+                                <Image source={{ uri: imgUri }} style={styles.prepBowlImg} resizeMode="cover" />
+                              ) : (
+                                <Text style={styles.prepBowlEmoji}>🥬</Text>
+                              )}
+                            </View>
+                            <Text style={styles.prepItemName} numberOfLines={2}>
+                              {ing}
+                            </Text>
+                            <Text style={styles.fridgeChipText}>🫙 Fridge</Text>
+                          </View>
+                        );
+                      })}
+                      {(activeModalRecipe.pantryAdditives ?? []).map((ing, i) => {
+                        const imgUri = getIngredientImageUri(ing);
+                        return (
+                          <View key={`p-${i}-${ing}`} style={[styles.prepItemCard, styles.prepItemPantry]}>
+                            <View style={styles.prepBowl}>
+                              {imgUri ? (
+                                <Image source={{ uri: imgUri }} style={styles.prepBowlImg} resizeMode="cover" />
+                              ) : (
+                                <Text style={styles.prepBowlEmoji}>🧂</Text>
+                              )}
+                            </View>
+                            <Text style={styles.prepItemName} numberOfLines={2}>
+                              {ing}
+                            </Text>
+                            <Text style={styles.pantryChipText}>🌾 Pantry</Text>
+                          </View>
+                        );
+                      })}
+                      {!activeModalRecipe.fridgeIngredientsUsed?.length &&
+                      !activeModalRecipe.pantryAdditives?.length
+                        ? getIngredientsList(activeModalRecipe).map((ing, i) => {
+                            const imgUri = getIngredientImageUri(ing);
+                            return (
+                              <View key={`g-${i}-${ing}`} style={[styles.prepItemCard, styles.prepItemFridge]}>
+                                <View style={styles.prepBowl}>
+                                  {imgUri ? (
+                                    <Image source={{ uri: imgUri }} style={styles.prepBowlImg} resizeMode="cover" />
+                                  ) : (
+                                    <Text style={styles.prepBowlEmoji}>🥣</Text>
+                                  )}
+                                </View>
+                                <Text style={styles.prepItemName} numberOfLines={2}>
+                                  {ing}
+                                </Text>
+                                <Text style={styles.fridgeChipText}>🥣 Ready</Text>
+                              </View>
+                            );
+                          })
+                        : null}
+                    </View>
+                  ) : (
+                    <Text style={styles.mutedText}>
+                      Standard pantry spices and fresh produce.
+                    </Text>
+                  )}
+                </View>
+
+                {/* Traditional Cooking Process */}
+                <Text style={styles.sectionTitle}>👩‍🍳 Traditional Cooking Process</Text>
+                {(() => {
+                  const steps = getStepsList(activeModalRecipe);
+                  if (steps.length === 0) {
+                    return (
+                      <Text style={styles.mutedText}>
+                        Prepare and temper with traditional Sourashtra spices.
+                      </Text>
+                    );
+                  }
+                  const opsSummary = getUniqueStepOperations(steps);
+                  return (
+                    <>
+                      <View style={styles.opsSummaryRow}>
+                        {opsSummary.map((op) => (
+                          <View key={op.label} style={styles.opsPill}>
+                            <Text style={styles.opsPillText}>
+                              {op.icon} {op.label}
+                            </Text>
+                          </View>
+                        ))}
+                      </View>
+                      {steps.map((step, i) => {
+                        const op = getStepOperation(step);
+                        return (
+                          <View key={`${i}-${step.slice(0, 12)}`} style={styles.stepCard}>
+                            <View style={styles.stepBadge}>
+                              <Text style={styles.stepBadgeText}>{i + 1}</Text>
+                            </View>
+                            <StepOperationIcon icon={op.icon} label={op.label} size={18} />
+                            <Text style={styles.stepText}>{step}</Text>
+                          </View>
+                        );
+                      })}
+                    </>
+                  );
+                })()}
+
+                {/* Weight & Nutrition Breakdown Table */}
+                {Array.isArray(activeModalRecipe.ingredientsBreakdown) &&
+                activeModalRecipe.ingredientsBreakdown.length > 0 ? (
+                  <View style={styles.nutritionCard}>
+                    <Text style={styles.sectionTitle}>
+                      ⚖️ Weight & Nutrition Breakdown (Approx.{' '}
+                      {activeModalRecipe.totalCalories ||
+                        activeModalRecipe.ingredientsBreakdown.reduce(
+                          (s, it) => s + (Number(it?.calories) || 50),
+                          0
+                        )}{' '}
+                      kcal)
+                    </Text>
+                    <View style={styles.nutritionTableHeader}>
+                      <Text style={[styles.nutritionTh, styles.nutritionColName]}>Ingredient</Text>
+                      <Text style={[styles.nutritionTh, styles.nutritionColNum]}>Weight</Text>
+                      <Text style={[styles.nutritionTh, styles.nutritionColNum]}>Calories</Text>
+                    </View>
+                    {activeModalRecipe.ingredientsBreakdown.map((item, i) => (
+                      <View key={`nut-${i}`} style={styles.nutritionRow}>
+                        <Text style={[styles.nutritionTd, styles.nutritionColName]} numberOfLines={1}>
+                          {item?.name || item?.ingredient || 'Ingredient'}
+                        </Text>
+                        <Text style={[styles.nutritionTd, styles.nutritionColNum]}>
+                          {Number(item?.weightGrams) || 100} g
+                        </Text>
+                        <Text style={[styles.nutritionTd, styles.nutritionColNum]}>
+                          {Number(item?.calories) || 50} kcal
+                        </Text>
+                      </View>
+                    ))}
+                    <View style={styles.nutritionTotalRow}>
+                      <Text style={[styles.nutritionTotalText, styles.nutritionColName]}>Total</Text>
+                      <Text style={[styles.nutritionTotalText, styles.nutritionColNum]}>
+                        {activeModalRecipe.ingredientsBreakdown.reduce(
+                          (s, it) => s + (Number(it?.weightGrams) || 100),
+                          0
+                        )}{' '}
+                        g
+                      </Text>
+                      <Text style={[styles.nutritionTotalText, styles.nutritionColNum]}>
+                        {activeModalRecipe.totalCalories ||
+                          activeModalRecipe.ingredientsBreakdown.reduce(
+                            (s, it) => s + (Number(it?.calories) || 50),
+                            0
+                          )}{' '}
+                        kcal
+                      </Text>
+                    </View>
+                  </View>
+                ) : null}
               </ScrollView>
             ) : null}
           </SafeAreaView>
@@ -697,6 +879,8 @@ const styles = StyleSheet.create({
     flexShrink: 1,
   },
   dietPill: {
+    flexDirection: 'row',
+    gap: 5,
     minHeight: 44,
     paddingHorizontal: 10,
     borderRadius: 8,
@@ -780,6 +964,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 6,
   },
+  slotLabelRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
   slotLabel: {
     fontSize: 12,
     fontWeight: '700',
@@ -793,13 +982,15 @@ const styles = StyleSheet.create({
     color: Theme.teal,
   },
   mainDishText: {
-    fontSize: 16,
-    fontWeight: '700',
+    flex: 1,
+    fontSize: 15,
+    fontFamily: Fonts.bold,
     color: Theme.textMain,
-    marginBottom: 4,
   },
   sideDishText: {
+    flex: 1,
     fontSize: 14,
+    fontFamily: Fonts.regular,
     color: Theme.textMuted,
   },
   searchWrap: {
@@ -992,20 +1183,52 @@ const styles = StyleSheet.create({
     color: Theme.teal,
     lineHeight: 19,
   },
-  slotBodyRow: {
+  slotDishBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    marginTop: 4,
+    gap: 10,
+    backgroundColor: Theme.bgMain,
+    borderRadius: 10,
+    padding: 8,
+    marginTop: 6,
+    borderWidth: 1,
+    borderColor: Theme.border,
+  },
+  slotPairedBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    backgroundColor: Theme.bgStrip,
+    borderRadius: 10,
+    padding: 8,
+    marginTop: 6,
+    borderWidth: 1,
+    borderColor: Theme.border,
+  },
+  sideDishPrefix: {
+    fontWeight: '700',
+    color: Theme.teal,
+  },
+  viewPill: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: Theme.teal,
+    backgroundColor: Theme.tealLight,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 8,
+  },
+  pairingNoteText: {
+    fontSize: 12,
+    color: Theme.textMuted,
+    marginTop: 8,
+    lineHeight: 17,
   },
   slotThumb: {
-    width: 64,
-    height: 64,
-    borderRadius: 10,
+    width: 52,
+    height: 52,
+    borderRadius: 8,
     backgroundColor: Theme.bgStrip,
-  },
-  slotTextCol: {
-    flex: 1,
   },
   recipeThumb: {
     width: '100%',
@@ -1016,14 +1239,14 @@ const styles = StyleSheet.create({
   },
   modalHeroImage: {
     width: '100%',
-    height: 210,
-    borderRadius: 14,
-    marginBottom: 14,
+    height: 165,
+    borderRadius: 12,
+    marginBottom: 10,
     backgroundColor: Theme.bgStrip,
   },
   sectionTitle: {
     fontSize: 16,
-    fontWeight: '700',
+    fontFamily: Fonts.bold,
     color: Theme.textMain,
     marginTop: 8,
     marginBottom: 8,
@@ -1045,9 +1268,189 @@ const styles = StyleSheet.create({
     color: Theme.teal,
     minWidth: 20,
   },
+  stepCard: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 10,
+    backgroundColor: Theme.bgCard,
+    borderRadius: 12,
+    padding: 12,
+    marginBottom: 8,
+    borderWidth: 1,
+    borderColor: Theme.border,
+  },
+  stepBadge: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    backgroundColor: Theme.teal,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 1,
+  },
+  stepBadgeText: {
+    color: '#FFFFFF',
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  prepPlateCard: {
+    backgroundColor: Theme.bgCard,
+    borderRadius: 14,
+    padding: 14,
+    borderWidth: 1,
+    borderColor: Theme.border,
+    marginBottom: 14,
+  },
+  prepPlateHeader: {
+    marginBottom: 10,
+  },
+  legendRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 4,
+  },
+  legendChip: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 6,
+  },
+  fridgeChip: {
+    backgroundColor: Theme.tealLight,
+  },
+  fridgeChipText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: Theme.teal,
+  },
+  pantryChip: {
+    backgroundColor: Theme.bgStrip,
+  },
+  pantryChipText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: Theme.warning,
+  },
+  prepGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+  },
+  prepItemCard: {
+    width: '31.5%',
+    borderRadius: 10,
+    paddingVertical: 6,
+    paddingHorizontal: 4,
+    alignItems: 'center',
+    gap: 4,
+  },
+  prepBowl: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1.5,
+    borderColor: Theme.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+  },
+  prepBowlImg: {
+    width: 38,
+    height: 38,
+  },
+  prepBowlEmoji: {
+    fontSize: 18,
+  },
+  prepItemFridge: {
+    backgroundColor: Theme.bgMain,
+  },
+  prepItemPantry: {
+    backgroundColor: Theme.bgStrip,
+  },
+  prepItemName: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: Theme.textMain,
+    textAlign: 'center',
+    lineHeight: 14,
+  },
+  nutritionCard: {
+    backgroundColor: Theme.bgCard,
+    borderRadius: 14,
+    padding: 14,
+    borderWidth: 1,
+    borderColor: Theme.border,
+    marginBottom: 14,
+  },
+  nutritionTableHeader: {
+    flexDirection: 'row',
+    borderBottomWidth: 1,
+    borderBottomColor: Theme.border,
+    paddingBottom: 6,
+    marginBottom: 4,
+  },
+  nutritionTh: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: Theme.textMuted,
+  },
+  nutritionRow: {
+    flexDirection: 'row',
+    paddingVertical: 6,
+    borderBottomWidth: 1,
+    borderBottomColor: Theme.bgStrip,
+  },
+  nutritionTd: {
+    fontSize: 13,
+    color: Theme.textMain,
+  },
+  nutritionColName: {
+    flex: 2,
+    paddingRight: 8,
+  },
+  nutritionColNum: {
+    flex: 1,
+    textAlign: 'right',
+  },
+  nutritionTotalRow: {
+    flexDirection: 'row',
+    paddingTop: 8,
+    marginTop: 4,
+    borderTopWidth: 1.5,
+    borderTopColor: Theme.border,
+  },
+  nutritionTotalText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: Theme.teal,
+  },
+  opsSummaryRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+    marginBottom: 10,
+  },
+  opsPill: {
+    backgroundColor: Theme.bgStrip,
+    borderWidth: 1,
+    borderColor: Theme.border,
+    borderRadius: 12,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+  },
+  opsPillText: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: Theme.textMain,
+  },
+  stepOpIcon: {
+    fontSize: 16,
+    marginTop: 2,
+  },
   stepText: {
     flex: 1,
     fontSize: 14,
+    fontFamily: Fonts.regular,
     color: Theme.textMain,
     lineHeight: 21,
   },

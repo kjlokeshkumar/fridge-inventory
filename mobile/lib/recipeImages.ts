@@ -240,3 +240,157 @@ export function getRecipeImageUri(recipe?: {
   const rel = resolveRelativeImagePath(recipe);
   return `${API_BASE_URL}${rel}`;
 }
+
+export function getIngredientImageUri(name: string): string | null {
+  if (!name) return null;
+  const lower = name.toLowerCase().trim();
+
+  if (lower.includes('onion') || lower.includes('vengayam') || lower.includes('kando')) {
+    return `${API_BASE_URL}/images/ingredients/onion.jpg`;
+  }
+  if (lower.includes('yellow') && (lower.includes('capsicum') || lower.includes('bell pepper'))) {
+    return `${API_BASE_URL}/images/ingredients/yellow_capsicum.jpg`;
+  }
+  if (lower.includes('capsicum') || lower.includes('bell pepper') || lower.includes('shimla')) {
+    return `${API_BASE_URL}/images/ingredients/capsicum_green.jpg`;
+  }
+  if (lower.includes('cabbage')) return `${API_BASE_URL}/images/ingredients/red_cabbage.jpg`;
+  if (lower.includes('radish') || lower.includes('mooli') || lower.includes('turnip')) {
+    return `${API_BASE_URL}/images/ingredients/radish_diced.jpg`;
+  }
+  if (lower.includes('tomato') || lower.includes('thakkali') || lower.includes('takkali')) {
+    return `${API_BASE_URL}/images/ingredients/tomato.jpg`;
+  }
+  if (lower.includes('potato') || lower.includes('batata') || lower.includes('aloo')) {
+    return `${API_BASE_URL}/images/ingredients/potato.jpg`;
+  }
+  if (lower.includes('carrot')) return `${API_BASE_URL}/images/ingredients/carrot.jpg`;
+  if (lower.includes('brinjal') || lower.includes('eggplant') || lower.includes('vangi')) {
+    return `${API_BASE_URL}/images/ingredients/brinjal.jpg`;
+  }
+  if (lower.includes('drumstick') || lower.includes('sevvakai') || lower.includes('sengu') || lower.includes('moringa')) {
+    return `${API_BASE_URL}/images/ingredients/drumstick.jpg`;
+  }
+  if (lower.includes('bean') || lower.includes('jinnavara')) {
+    return `${API_BASE_URL}/images/ingredients/beans.jpg`;
+  }
+  if (lower.includes('coconut') || lower.includes('nalar')) {
+    return `${API_BASE_URL}/images/ingredients/coconut.jpg`;
+  }
+  if (lower.includes('garlic') || lower.includes('losan')) {
+    return `${API_BASE_URL}/images/ingredients/garlic.jpg`;
+  }
+  if (lower.includes('ginger') || lower.includes('alla') || lower.includes('adrak')) {
+    return `${API_BASE_URL}/images/ingredients/ginger.jpg`;
+  }
+  if (lower.includes('green') && (lower.includes('chilli') || lower.includes('chili') || lower.includes('mirsang'))) {
+    return `${API_BASE_URL}/images/ingredients/green_chilli.jpg`;
+  }
+  if (lower.includes('curry leave') || lower.includes('curry leaf') || lower.includes('karuveppilai') || lower.includes('kariveppilai')) {
+    return `${API_BASE_URL}/images/ingredients/curry_leaves.jpg`;
+  }
+  if (lower.includes('coriander') || lower.includes('kothmir') || lower.includes('dhaniya') || lower.includes('cilantro') || lower.includes('mint') || lower.includes('pudina') || lower.includes('spinach') || lower.includes('keerai') || lower.includes('bhajji')) {
+    return `${API_BASE_URL}/images/ingredients/coriander.jpg`;
+  }
+  if (lower.includes('turmeric') || lower.includes('manjal') || lower.includes('haldi')) {
+    return `${API_BASE_URL}/images/ingredients/turmeric.jpg`;
+  }
+  if ((lower.includes('chilli') || lower.includes('chili') || lower.includes('mirsang')) && (lower.includes('powder') || lower.includes('dry') || lower.includes('red') || lower.includes('bhurko'))) {
+    return `${API_BASE_URL}/images/ingredients/chilli_powder.jpg`;
+  }
+  if (lower.includes('sambar') || lower.includes('bhurko') || lower.includes('masala') || lower.includes('rasam powder')) {
+    return `${API_BASE_URL}/images/ingredients/sambar_powder.jpg`;
+  }
+  if (lower.includes('pepper') || lower.includes('milagu')) {
+    return `${API_BASE_URL}/images/ingredients/pepper.jpg`;
+  }
+  if (lower.includes('mustard') || lower.includes('kadugu') || lower.includes('cumin') || lower.includes('jeera') || lower.includes('seeragam')) {
+    return `${API_BASE_URL}/images/ingredients/mustard_cumin.jpg`;
+  }
+  if (lower.includes('fenugreek') || lower.includes('methi') || lower.includes('vendhayam') || lower.includes('mithi')) {
+    return `${API_BASE_URL}/images/ingredients/fenugreek.jpg`;
+  }
+  if (lower.includes('tamarind') || lower.includes('puli')) {
+    return `${API_BASE_URL}/images/ingredients/tamarind.jpg`;
+  }
+  if (lower.includes('chana dal') || lower.includes('harbara') || lower.includes('roasted gram') || lower.includes('chenna') || lower.includes('besan')) {
+    return `${API_BASE_URL}/images/ingredients/chana_dal.jpg`;
+  }
+  if (lower.includes('toor') || lower.includes('tuvaram') || lower.includes('thoor')) {
+    return `${API_BASE_URL}/images/ingredients/toor_dal.jpg`;
+  }
+  if (lower.includes('urad') || lower.includes('udith') || lower.includes('udidu')) {
+    return `${API_BASE_URL}/images/ingredients/urad_dal.jpg`;
+  }
+  if (lower.includes('moong') || lower.includes('pasi bela')) {
+    return `${API_BASE_URL}/images/ingredients/moong_dal.jpg`;
+  }
+  if (lower.includes('chickpea') || lower.includes('kachchana') || lower.includes('chana')) {
+    return `${API_BASE_URL}/images/ingredients/chickpeas.jpg`;
+  }
+  if (lower.includes('poha') || lower.includes('aval')) {
+    return `${API_BASE_URL}/images/ingredients/poha.jpg`;
+  }
+  if (lower.includes('rice') || lower.includes('pacharisi') || lower.includes('bhaath') || lower.includes('pongal')) {
+    return `${API_BASE_URL}/images/ingredients/rice.jpg`;
+  }
+  if (lower.includes('cardamom') || lower.includes('elakkai') || lower.includes('yelakkai') || lower.includes('elaichi')) {
+    return `${API_BASE_URL}/images/ingredients/cardamom.jpg`;
+  }
+  if (lower.includes('jaggery') || lower.includes('gullu') || lower.includes('sugar')) {
+    return `${API_BASE_URL}/images/ingredients/jaggery.jpg`;
+  }
+  if (lower.includes('sesame') || lower.includes('gingelly') || lower.includes('nallennai') || /\boils?\b/i.test(lower)) {
+    return `${API_BASE_URL}/images/ingredients/sesame_oil.jpg`;
+  }
+  if (lower.includes('ghee') || lower.includes('thoop')) {
+    return `${API_BASE_URL}/images/ingredients/ghee.jpg`;
+  }
+  if (lower.includes('lemon') || lower.includes('limbu') || lower.includes('lime')) {
+    return `${API_BASE_URL}/images/ingredients/lemon.jpg`;
+  }
+  if (lower.includes('curd') || lower.includes('yogurt') || lower.includes('dheim') || lower.includes('buttermilk')) {
+    return `${API_BASE_URL}/images/ingredients/curd.jpg`;
+  }
+  if (lower.includes('salt') || lower.includes('uppu')) {
+    return `${API_BASE_URL}/images/ingredients/salt.jpg`;
+  }
+  if (lower.includes('egg') || lower.includes('anda')) {
+    return `${API_BASE_URL}/images/ingredients/egg.jpg`;
+  }
+  if (lower.includes('chicken') || lower.includes('koli') || lower.includes('kudi')) {
+    return `${API_BASE_URL}/images/ingredients/chicken.jpg`;
+  }
+  if (lower.includes('mutton') || lower.includes('chaino') || lower.includes('mansa')) {
+    return `${API_BASE_URL}/images/ingredients/mutton.jpg`;
+  }
+  if (lower.includes('fish') || lower.includes('meen') || lower.includes('karuvadu')) {
+    return `${API_BASE_URL}/images/ingredients/fish.jpg`;
+  }
+  if (lower.includes('cashew') || lower.includes('kaju') || lower.includes('mundhiri')) {
+    return `${API_BASE_URL}/images/ingredients/cashews.jpg`;
+  }
+  if (lower.includes('raisin') || lower.includes('kismis')) {
+    return `${API_BASE_URL}/images/ingredients/raisins.jpg`;
+  }
+  if (lower.includes('cinnamon') || lower.includes('clove') || lower.includes('lavangam')) {
+    return `${API_BASE_URL}/images/ingredients/cinnamon_cloves.jpg`;
+  }
+  if (lower.includes('asafoetida') || lower.includes('hing') || lower.includes('kaya')) {
+    return `${API_BASE_URL}/images/ingredients/asafoetida.jpg`;
+  }
+  if (lower.includes('poppy') || lower.includes('kas kas') || lower.includes('kaskas')) {
+    return `${API_BASE_URL}/images/ingredients/poppy_seeds.jpg`;
+  }
+  if (lower.includes('bitter gourd') || lower.includes('pavakkai') || lower.includes('karela')) {
+    return `${API_BASE_URL}/images/ingredients/bitter_gourd.jpg`;
+  }
+  if (lower.includes('peanut') || lower.includes('groundnut')) {
+    return `${API_BASE_URL}/images/ingredients/peanuts.jpg`;
+  }
+  if (lower.includes('amla') || lower.includes('gooseberry') || lower.includes('nellika')) {
+    return `${API_BASE_URL}/images/ingredients/gooseberry.jpg`;
+  }
+
+  return null;
+}

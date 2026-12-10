@@ -13,3 +13,10 @@ export const Theme = {
   warningBg: '#FEF3C7',
   border: 'rgba(45, 110, 119, 0.22)',
 } as const;
+
+export const Fonts = {
+  regular: 'PlusJakartaSans_400Regular',
+  medium: 'PlusJakartaSans_500Medium',
+  semibold: 'PlusJakartaSans_600SemiBold',
+  bold: 'PlusJakartaSans_700Bold',
+} as const;

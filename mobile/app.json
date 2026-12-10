@@ -2,7 +2,10 @@
   "expo": {
     "name": "Sourashtra Chef",
     "slug": "sourashtra-chef",
-    "version": "1.21.0",
+    "version": "1.24.0",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "sourashtrachef",
@@ -13,13 +16,18 @@
     },
     "android": {
       "package": "com.fridge.ai",
+      "versionCode": 24,
       "adaptiveIcon": {
         "backgroundColor": "#FFFDF6",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": true
+      "predictiveBackGestureEnabled": true,
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "plugins": [
       "expo-router",
@@ -43,7 +51,19 @@
       "typedRoutes": true
     },
     "extra": {
-      "apiBaseUrl": "https://fridge-inventory-one.vercel.app"
+      "apiBaseUrl": "https://fridge-inventory-one.vercel.app",
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "8167e20e-79c2-4a5f-98bf-9f7a842ac994"
+      }
+    },
+    "owner": "kjlokeshkumar",
+    "updates": {
+      "url": "https://u.expo.dev/8167e20e-79c2-4a5f-98bf-9f7a842ac994"
     }
   }
 }

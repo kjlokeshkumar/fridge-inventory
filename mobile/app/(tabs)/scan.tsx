@@ -12,6 +12,7 @@ import {
 import * as ImagePicker from 'expo-image-picker';
 import { useRouter } from 'expo-router';
 import { Theme } from '@/constants/Theme';
+import { AppIcon, type AppIconName } from '@/components/AppIcon';
 import {
   analyzeImageFile,
   deleteInventoryItem,
@@ -24,6 +25,7 @@ interface SelectedPhoto {
   uri: string;
   fileName: string;
   mimeType: string;
+  base64?: string | null;
 }
 
 interface ScannedReviewItem {
@@ -37,10 +39,10 @@ interface ScannedReviewItem {
   modified: boolean;
 }
 
-const TARGET_OPTIONS: ReadonlyArray<{ id: ScanTarget; label: string }> = [
-  { id: 'auto', label: '✨ Auto' },
-  { id: 'fridge', label: '🧊 Fridge' },
-  { id: 'pantry', label: '🧂 Pantry' },
+const TARGET_OPTIONS: ReadonlyArray<{ id: ScanTarget; icon: AppIconName; label: string }> = [
+  { id: 'auto', icon: 'kitchen', label: 'Auto' },
+  { id: 'fridge', icon: 'fridge', label: 'Fridge' },
+  { id: 'pantry', icon: 'pantry', label: 'Pantry' },
 ];
 
 export default function ScanScreen() {
@@ -57,6 +59,7 @@ export default function ScanScreen() {
       uri: asset.uri,
       fileName: asset.fileName || `scan-${Date.now()}.jpg`,
       mimeType: asset.mimeType || 'image/jpeg',
+      base64: asset.base64,
     });
     setReviewItems([]);
     setDeletedIds([]);
@@ -75,7 +78,8 @@ export default function ScanScreen() {
 
       const result = await ImagePicker.launchCameraAsync({
         mediaTypes: ['images'],
-        quality: 0.7,
+        quality: 0.6,
+        base64: true,
       });
 
       if (!result.canceled && result.assets[0]) {
@@ -100,7 +104,8 @@ export default function ScanScreen() {
 
       const result = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: ['images'],
-        quality: 0.7,
+        quality: 0.6,
+        base64: true,
       });
 
       if (!result.canceled && result.assets[0]) {
@@ -117,7 +122,13 @@ export default function ScanScreen() {
 
     setIsAnalyzing(true);
     try {
-      const res = await analyzeImageFile(photo.uri, photo.fileName, photo.mimeType);
+      const res = await analyzeImageFile(
+        photo.uri,
+        photo.fileName,
+        photo.mimeType,
+        photo.base64,
+        scanTarget
+      );
       const rawItems = res.items ?? [];
 
       if (rawItems.length === 0) {
@@ -254,6 +265,7 @@ export default function ScanScreen() {
                 accessibilityRole="tab"
                 accessibilityState={{ selected: active }}
               >
+                <AppIcon name={opt.icon} size={18} />
                 <Text style={[styles.segmentText, active && styles.segmentTextActive]}>
                   {opt.label}
                 </Text>
@@ -274,7 +286,8 @@ export default function ScanScreen() {
               pressed && styles.pressed,
             ]}
           >
-            <Text style={styles.primaryActionText}>📷 Take Photo</Text>
+            <AppIcon name="scan" size={22} />
+            <Text style={styles.primaryActionText}>Take Photo</Text>
           </Pressable>
 
           <Pressable
@@ -356,8 +369,9 @@ export default function ScanScreen() {
                     onPress={() => handleToggleStorage(idx, 'fridge')}
                     style={[styles.pillBtn, !isPantry && styles.pillBtnActive]}
                   >
+                    <AppIcon name="fridge" size={18} />
                     <Text style={[styles.pillText, !isPantry && styles.pillTextActive]}>
-                      🧊 Fridge
+                      Fridge
                     </Text>
                   </Pressable>
 
@@ -365,8 +379,9 @@ export default function ScanScreen() {
                     onPress={() => handleToggleStorage(idx, 'pantry')}
                     style={[styles.pillBtn, isPantry && styles.pillBtnActive]}
                   >
+                    <AppIcon name="pantry" size={18} />
                     <Text style={[styles.pillText, isPantry && styles.pillTextActive]}>
-                      🧂 Pantry
+                      Pantry
                     </Text>
                   </Pressable>
                 </View>
@@ -456,6 +471,8 @@ const styles = StyleSheet.create({
   },
   segmentBtn: {
     flex: 1,
+    flexDirection: 'row',
+    gap: 6,
     minHeight: 44,
     borderRadius: 9,
     alignItems: 'center',
@@ -477,6 +494,8 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   actionBtn: {
+    flexDirection: 'row',
+    gap: 8,
     minHeight: 54,
     borderRadius: 12,
     alignItems: 'center',
@@ -604,6 +623,8 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   pillBtn: {
+    flexDirection: 'row',
+    gap: 6,
     minHeight: 44,
     paddingHorizontal: 14,
     borderRadius: 22,

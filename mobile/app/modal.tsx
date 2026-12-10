@@ -50,6 +50,36 @@ export default function ModalScreen() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
+  const incomingUrl = Linking.useURL();
+
+  useEffect(() => {
+    const idToken = incomingUrl ? extractIdToken(incomingUrl) : null;
+    if (!idToken || user || submitting) return;
+
+    let active = true;
+    setSubmitting(true);
+    setError(null);
+    loginWithGoogleToken(idToken)
+      .then((res) => {
+        if (!active) return;
+        if (res.success && res.user) {
+          setUser(res.user);
+          setNotice('Signed in with Google.');
+        }
+      })
+      .catch((err) => {
+        if (!active) return;
+        setError(err instanceof Error ? err.message : 'Google Sign-In failed.');
+      })
+      .finally(() => {
+        if (active) setSubmitting(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [incomingUrl, user, submitting]);
+
   useEffect(() => {
     let active = true;
 
@@ -104,7 +134,12 @@ export default function ModalScreen() {
         throw new Error('Unable to start Google Sign-In.');
       }
 
-      const redirectUri = Linking.createURL('auth');
+      const initialUrl = incomingUrl || (await Linking.getInitialURL()) || '';
+      const redirectUri = initialUrl.startsWith('exp://')
+        ? initialUrl.split('#')[0].split('?')[0]
+        : __DEV__
+          ? 'exp://127.0.0.1:8081'
+          : Linking.createURL('/');
       const state = `mobile_redirect=${encodeURIComponent(redirectUri)}`;
       const authUrl =
         `https://accounts.google.com/o/oauth2/v2/auth` +
@@ -112,6 +147,7 @@ export default function ModalScreen() {
         `&redirect_uri=${encodeURIComponent(`${API_BASE_URL}/auth/google/callback`)}` +
         `&response_type=id_token` +
         `&scope=${encodeURIComponent('openid email profile')}` +
+        `&prompt=select_account` +
         `&state=${encodeURIComponent(state)}` +
         `&nonce=${encodeURIComponent(nonceRes.nonce)}`;
 
@@ -136,6 +172,7 @@ export default function ModalScreen() {
 
       setUser(authRes.user);
       setNotice('Signed in with Google.');
+      router.replace('/(tabs)');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Google Sign-In failed.');
     } finally {

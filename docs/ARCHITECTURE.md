@@ -1,6 +1,6 @@
 # Sourashtra Chef (Fridge AI) — System Architecture Wiki
 
-> **App ID:** `com.fridge.ai` · **Current Release:** `v1.18` (`versionCode 18`) · **Production URL:** `https://fridge-inventory-one.vercel.app`
+> **App ID:** `com.fridge.ai` · **Current Release:** `v1.24.0` (`versionCode 24`) · **Production URL:** `https://fridge-inventory-one.vercel.app` · **EAS Update:** `https://u.expo.dev/8167e20e-79c2-4a5f-98bf-9f7a842ac994`
 
 ---
 
@@ -20,38 +20,40 @@
 
 ## 1. System Overview
 
-**Sourashtra Chef (Fridge AI)** is a full-stack Next.js 16 / React 19 web application paired with an Android Capacitor 9 hybrid shell. Both desktop/mobile web browsers and the Google Play Android app render the **same hosted Next.js application** served from Vercel (`https://fridge-inventory-one.vercel.app`), while the Android shell augments the WebView with native hardware and OS integrations (Camera, System Print/PDF, Calendar insertion, Share sheet, DownloadManager, and In-App Update checks).
+**Sourashtra Chef (Fridge AI)** is a full-stack Next.js 16 / React 19 web application paired with a native **Expo (React Native) mobile app** (`mobile/`) for Android and iOS. Both the web client and the native mobile app communicate with the **same hosted Next.js API** on Vercel (`https://fridge-inventory-one.vercel.app`), while `mobile/` delivers OS-native tabs (`Kitchen`, `Scan`, `Recipes`), native camera/photo picking (`expo-image-picker`), local `AsyncStorage` 7-day meal plan persistence, bundled 3D PNG icons (`AppIcon`), and **EAS Update OTA** (`expo-updates`). (`android-capacitor/` is the legacy Capacitor WebView wrapper.)
 
 ```mermaid
 flowchart TB
     subgraph Clients["Client Layer (Untrusted Edge)"]
         Web["Desktop & Mobile Browsers\n(Chrome, Safari, Edge)"]
-        subgraph AndroidShell["Android App (com.fridge.ai v1.18)"]
-            WV["Android System WebView\n(HTTPS -> Vercel)"]
-            CapPlugins["Capacitor 9 Plugins\n(Camera, Share, AppUpdate,\nGoogleSignIn, SystemBars)"]
-            NativeBridges["MainActivity.java JS Bridges\n(AndroidPrintBridge, AndroidCalendarBridge,\nAndroidShareBridge, DownloadListener)"]
+        subgraph MobileApp["Native Expo App (mobile/ · com.fridge.ai v1.24.0)"]
+            RNUI["Expo Router Tabs\n(Kitchen · Scan · Recipes)"]
+            RNLocal["Local State & Assets\n(AsyncStorage Weekly Plan · 3D PNG AppIcons)"]
+            ExpoPlugins["Expo Native Modules\n(expo-image-picker · expo-updates OTA · expo-web-browser)"]
         end
     end
 
     subgraph Vercel["Vercel Edge & Serverless Perimeter"]
-        NextPages["Next.js 16 App Router\n(9 SSR/Client Pages)"]
-        NextAPI["Next.js Route Handlers\n(12 Node.js Serverless APIs)"]
+        NextPages["Next.js 16 App Router\n(SSR/Client Pages)"]
+        NextAPI["Next.js Route Handlers\n(Node.js Serverless APIs)"]
         AuthGuard["Session & Auth Boundary\n(HMAC-SHA256 Cookie + DB Lookup)"]
-        Guardrails["Food Guardrails & Recipe Engine\n(174 Deduped Sourashtra Dishes)"]
+        Guardrails["Food Guardrails & Recipe Engine\n(Deduped Sourashtra Dishes)"]
     end
 
     subgraph External["External Managed Services & Data"]
         Neon[("Neon Serverless Postgres\n(users, inventory, profiles)")]
         Gemini["Google Gemini Vision API\n(gemini-2.5-flash -> gemini-2.0-flash)"]
         GoogleAuth["Google Identity / OAuth 2.0\n(google-auth-library)"]
-        PlayStore["Google Play Store\n(App Update & Distribution)"]
-        YouTube["YouTube / Local Assets\n(public/images/recipes/* & i.ytimg.com)"]
+        PlayStore["Google Play Store\n(App Distribution)"]
+        EAS["Expo EAS Update\n(u.expo.dev OTA Channel)"]
     end
 
     Web -->|"HTTPS"| NextPages
-    WV -->|"HTTPS (allowNavigation)"| NextPages
-    WV <-->|"JS <-> Native"| CapPlugins
-    WV <-->|"JavascriptInterface"| NativeBridges
+    RNUI -->|"HTTPS REST + Session Cookie"| NextAPI
+    RNUI <-->|"Read/Write 7-Day Plan & To Buy"| RNLocal
+    RNUI <-->|"Camera / OTA / Auth"| ExpoPlugins
+    ExpoPlugins -->|"Check & Fetch JS/Asset Bundles"| EAS
+    MobileApp -->|"Signed AAB"| PlayStore
 
     NextPages -->|"fetch() + HttpOnly Cookie"| NextAPI
     NextAPI --> AuthGuard
@@ -59,8 +61,6 @@ flowchart TB
     NextAPI -->|"Parameterized SQL"| Neon
     NextAPI -->|"Base64 Images + Prompt"| Gemini
     NextAPI -->|"ID Token Verification"| GoogleAuth
-    CapPlugins -->|"Play Core Check"| PlayStore
-    NextPages -->|"Static & Remote Images"| YouTube
 ```
 
 ---
@@ -76,11 +76,11 @@ flowchart TB
 | **AI Vision** | Google Gen AI SDK (`@google/genai`) | `^3.7.0` | Fridge/pantry photo analysis (`gemini-2.5-flash`, fallback `gemini-2.0-flash`) |
 | **Authentication** | `google-auth-library` + Node `crypto` | `^11.3.4` | Google ID token verification + HMAC-SHA256 `fridge_session` cookie |
 | **Image Handling** | `heic2any` (client) + `sharp` (dev/assets) | `^0.0.4` / `^0.35.6` | HEIC-to-JPEG conversion on mobile uploads & recipe image optimization |
-| **Mobile Shell** | Capacitor (`@capacitor/core`, `@capacitor/android`, `@capacitor/cli`) | `^9.1.0` | Native Android WebView container (`android-capacitor/`) |
-| **Native Plugins** | `@capacitor/camera`, `@capacitor/share`, `@capawesome/capacitor-app-update`, `@capawesome/capacitor-google-sign-in` | `9.0.0` / `9.0.2` / `8.1.1` / `0.1.4` | Camera capture, native share, Play Store update prompt, native Google Sign-In |
-| **Android SDK** | Android Gradle (`com.fridge.ai`, Gradle `9.8.2`, AGP `9.4.1`) | `minSdk 26`, `targetSdk 37` | Signed release `.aab` (`versionCode 18`, `versionName "1.18"`) |
-| **Hosting** | Vercel | `framework: nextjs` | Edge TLS termination, CI/CD from `master`, environment secrets |
-| **Testing** | Node Test Runner + Playwright | Node `--test` / `^1.64.1` | 41 unit/integration/AI tests + E2E browser verification |
+| **Mobile App** | Expo + React Native (`expo-router`, `expo-updates`, `react-native-reanimated`, `expo-image-picker`, `async-storage`) | `~58.1.1` / `0.88.1` | Native cross-platform Android & iOS app (`mobile/`) with OTA updates |
+| **Mobile Icons** | Bundled 3D PNGs (`mobile/assets/icons/*.png` via `AppIcon.tsx`) | Fluent 3D / 3D Fluency | Non-AI glossy 3D icons for Tabs, Fridge, Pantry, Scan, Recipes, Diet & Meal Slots |
+| **Android Build** | Expo Prebuild + Gradle (`com.fridge.ai`) | `versionCode 24` | Signed release `.aab` (`versionName "1.24.0"`) via `mobile/scripts/build-play-bundle.ps1` |
+| **Hosting & OTA** | Vercel + Expo EAS Update (`@kjlokeshkumar/sourashtra-chef`) | `u.expo.dev` (`production`) | Edge API hosting + instant JS/asset OTA updates for `runtimeVersion: appVersion` |
+| **Testing** | Node Test Runner + Playwright | Node `--test` / `^1.64.1` | 43 unit/integration/AI tests (including `mobile/lib/weeklyShoppingCore.ts`) + E2E verification |
 
 ---
 
@@ -277,6 +277,45 @@ sequenceDiagram
     end
 ```
 
+### 5.4 Mobile 7-Day Meal Plan & `To Buy` Diff (`7-Day Plan − Inventory`)
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant Kitchen as mobile/app/(tabs)/index.tsx
+    participant RecipesTab as mobile/app/(tabs)/recipes.tsx
+    participant Core as mobile/lib/weeklyShoppingCore.ts
+    participant Storage as AsyncStorage (kitchen_weekly_plan_v1)
+    participant API as Vercel API (/api/inventory & /api/recipes)
+
+    alt User opens Recipes Tab first
+        User->>RecipesTab: Open Recipes / Change Diet / Shuffle
+        RecipesTab->>API: GET /api/recipes?lang=...&seed=...
+        API-->>RecipesTab: Recipes catalog
+        RecipesTab->>Core: buildWeeklyPlan(recipes, dietMode, seed)
+        Core-->>RecipesTab: 7-day meal plan (Sun..Sat)
+        RecipesTab->>Storage: saveWeeklyPlan(weeklyPlan)
+    end
+
+    User->>Kitchen: Open Kitchen -> To Buy Tab
+    Kitchen->>API: GET /api/inventory & /api/shopping-list
+    Kitchen->>Storage: readWeeklyPlan()
+    alt No saved 7-day plan yet
+        Kitchen->>API: GET /api/recipes
+        Kitchen->>Core: buildWeeklyPlan(recipes, dietMode, seed)
+        Kitchen->>Storage: saveWeeklyPlan(generatedPlan)
+    end
+    Kitchen->>Core: calculateWeeklyShopping(weeklyPlan, activeInventoryNames)
+    Core-->>Kitchen: { fridgeToBuy, pantryToBuy } (with quantities)
+    Kitchen-->>User: Render Fridge & Pantry To Buy lists (excluding checked/dismissed)
+
+    opt User taps "-> Fridge" or "-> Pantry"
+        User->>Kitchen: Move bought item to storage
+        Kitchen->>API: POST /api/inventory
+        Kitchen->>Core: Recompute diff (item disappears from To Buy)
+    end
+```
+
 ---
 
 ## 6. Route & API Inventory
@@ -365,21 +404,15 @@ erDiagram
 
 ---
 
-## 8. Android Capacitor Native Bridge
+## 8. Native Mobile Architecture (`mobile/`)
 
-The Android app (`android-capacitor/`) wraps the live Vercel web app inside a configured `BridgeActivity` (`MainActivity.java`):
+The native mobile app (`mobile/`) is built with Expo + React Native (`expo-router`, `expo-updates`, `react-native-safe-area-context`, `react-native-reanimated`, `expo-image-picker`, `expo-web-browser`, `@react-native-async-storage/async-storage`) and connects directly to `https://fridge-inventory-one.vercel.app/api/*`:
 
-- **Viewport & Soft Keyboard Alignment**:
-  - `AndroidManifest.xml` sets `android:windowSoftInputMode="adjustResize"`.
-  - `capacitor.config.ts` sets `backgroundColor: '#fffdf6'` and `plugins.SystemBars` (`insetsHandling: 'css'`, `style: 'LIGHT'`, `initialViewportFitValueHint: 'cover'`).
-  - `MainActivity.java` and `styles.xml` apply `#FFFDF6` background to `DecorView` and `WebView` and avoid duplicate `EdgeToEdge.enable(this)` calls so the software keyboard resizes cleanly without leaving a blank white box.
-  - `WebSettings.FORCE_DARK_OFF` prevents OEM dark-mode inversion on branded teal/cream UI surfaces.
-- **Native JavaScript Interfaces** (exposed on `window`):
-  - `AndroidPrintBridge.print(jobName)` -> `PrintManager` / Save as PDF.
-  - `AndroidCalendarBridge.openCalendarEvent(title, description, startTimeMs, endTimeMs)` -> `CalendarContract.Events` intent.
-  - `AndroidShareBridge.shareText(title, text)` -> Android `ACTION_SEND` chooser.
-  - `DownloadListener` -> validates `http`/`https` URLs and delegates to `DownloadManager`.
-  - Hardware back button (`OnBackPressedCallback`) -> navigates `webView.goBack()` before exiting.
+- **Cross-Platform Native UI**: Shared TypeScript screens (`mobile/app/(tabs)/index.tsx`, `scan.tsx`, `recipes.tsx`, `_layout.tsx`, `mobile/app/modal.tsx`, `auth.tsx`) targeting both Android and iOS.
+- **High-Quality 3D Bundled Icons (`mobile/components/AppIcon.tsx`)**: All navigation tabs (`Kitchen`, `Scan`, `Recipes`), storage selectors (`Fridge`, `Pantry`), status tabs (`Available`, `To Buy`, `Alerts`), diet pills (`Veg`, `Non-Veg`, `Both`), and meal slot headers (`Breakfast`, `Lunch`, `Evening Snacks`, `Dinner`) render local glossy 3D PNG assets from `mobile/assets/icons/*.png`.
+- **7-Day Meal Plan & `To Buy` Diff (`mobile/lib/weeklyShoppingCore.ts` & `weeklyShopping.ts`)**: Shared pure TypeScript engine that builds 7-day meal plans, persists them in `AsyncStorage` (`kitchen_weekly_plan_v1`), and reconciles required Fridge & Pantry ingredients against active inventory (`quantity > 0`) using culinary equivalences and stop-word-safe matching.
+- **EAS Update OTA**: Linked to `@kjlokeshkumar/sourashtra-chef` (`8167e20e-79c2-4a5f-98bf-9f7a842ac994`) with `runtimeVersion.policy: "appVersion"` and `updates.url: "https://u.expo.dev/8167e20e-79c2-4a5f-98bf-9f7a842ac994"`. JS/asset updates can be pushed over-the-air via `eas update --channel production` without rebuilding the `.aab` unless native modules or `appVersion` change.
+- **Native Signing & Windows CMake Path Fix**: `mobile/android/app/build.gradle` reads `FRIDGE_AI_UPLOAD_KEYSTORE` and `FRIDGE_AI_UPLOAD_STORE_PASSWORD` (`keyAlias: 'fridge-ai-upload'`) via `mobile/scripts/build-play-bundle.ps1`. On Windows, `mobile/android/build.gradle` sets `buildStagingDirectory` to `C:/cx/<module>` and `mobile/android/app/build.gradle` passes `-DCMAKE_OBJECT_PATH_MAX=230` to avoid Ninja's 260-character `MAX_PATH` error.
 
 ---
 
@@ -387,20 +420,23 @@ The Android app (`android-capacitor/`) wraps the live Vercel web app inside a co
 
 ```mermaid
 flowchart LR
-    Dev["Local Development\n(npm run dev)"] --> Check["Typecheck & Tests\nnpx tsc --noEmit\nnpm test (41/41 tests)"]
+    Dev["Local Development\n(npm run dev)"] --> Check["Typecheck & Tests\nnpx tsc --noEmit\nnpm test (43/43)"]
     Check --> Git["git push origin master"]
-    Git --> VercelBuild["Vercel Auto-Deploy\n(next build -> 26 routes)"]
-    Check --> CapSync["npx cap sync android\n(Syncs capacitor.config.ts & plugins)"]
-    CapSync --> Gradle["Gradle Release Bundle\n./gradlew bundleRelease\n(Minified + Play Upload Signed)"]
-    Gradle --> AAB["app-release.aab\n(versionCode 17, v1.17)"]
+    Git --> VercelBuild["Vercel Auto-Deploy\n(next build)"]
+    Check --> Prebuild["npx expo prebuild --platform android\n(Syncs mobile/app.json & OTA manifest)"]
+    Prebuild --> Gradle["Gradle Release Bundle\nmobile/scripts/build-play-bundle.ps1\n(Minified + Play Upload Signed)"]
+    Gradle --> AAB["mobile/android/app/build/outputs/bundle/release/app-release.aab\n(versionCode 24, v1.24.0)"]
     AAB --> Play["Google Play Console\n(Internal / Production Track)"]
+    Check -->|"JS / Asset-Only Update"| OTA["npx eas-cli update --channel production\n(Instant OTA to v1.24.0+)"]
+    OTA --> Device["Android & iOS Devices\n(Native App -> Vercel API)"]
     VercelBuild --> Live["Live Production\nfridge-inventory-one.vercel.app"]
-    Play --> Device["Android Devices\n(Live WebView -> Vercel)"]
+    Play --> Device
 ```
 
 ### Verification Commands
-- **TypeScript check**: `npx tsc --noEmit`
+- **TypeScript check**: `npx tsc --noEmit` (in root and `mobile/`)
 - **Unit & live AI integration tests**: `npm test` (`node --experimental-strip-types --test tests/*.test.mjs`)
 - **Production Next.js build**: `npm run build`
-- **Capacitor sync**: `npx cap sync android`
-- **Signed Android App Bundle**: `cd android-capacitor && ./gradlew bundleRelease` (requires `FRIDGE_AI_UPLOAD_KEYSTORE` and `FRIDGE_AI_UPLOAD_STORE_PASSWORD` environment variables).
+- **Expo Android Prebuild**: `cd mobile && npx expo prebuild --platform android`
+- **Signed Android App Bundle**: `pwsh -File .\mobile\scripts\build-play-bundle.ps1` (outputs `mobile/android/app/build/outputs/bundle/release/app-release.aab`, verified via `jarsigner -verify -verbose -certs`)
+- **Publish OTA Update (for JS/asset changes on compatible native binaries)**: `cd mobile && npx eas-cli update --channel production --message "<description>"`
