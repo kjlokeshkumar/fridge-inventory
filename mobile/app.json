@@ -11,7 +11,7 @@
     "scheme": "sourashtrachef",
     "userInterfaceStyle": "light",
     "ios": {
-      "bundleIdentifier": "com.fridge.ai",
+      "bundleIdentifier": "com.kjlokeshkumar.sourashtrachef",
       "buildNumber": "25",
       "supportsTablet": true,
       "infoPlist": {
