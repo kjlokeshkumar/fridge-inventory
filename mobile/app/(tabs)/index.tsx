@@ -18,7 +18,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router, useFocusEffect } from 'expo-router';
 import { Theme } from '@/constants/Theme';
-import { AppIcon } from '@/components/AppIcon';
+import { AppIcon, ProfileBadge } from '@/components/AppIcon';
 import {
   addInventoryItem,
   ApiError,
@@ -960,7 +960,7 @@ export default function KitchenScreen() {
         ) : authRequired ? (
           <View style={styles.authPromptWrap}>
             <View style={styles.authPromptCard}>
-              <AppIcon name="account" size={44} />
+              <ProfileBadge size={52} />
               <Text style={styles.emptyTitle}>Sign in to your private kitchen</Text>
               <Text style={styles.emptySubtitle}>
                 Sign in to view and sync your Fridge, Pantry, photo scans, and 7-day To Buy list.

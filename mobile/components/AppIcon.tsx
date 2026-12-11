@@ -1,5 +1,5 @@
 import React from 'react';
-import { Image, ImageStyle, StyleProp } from 'react-native';
+import { Image, ImageStyle, StyleProp, View } from 'react-native';
 
 const ICON_SOURCES = {
   kitchen: require('@/assets/icons/kitchen.png'),
@@ -44,5 +44,54 @@ export function AppIcon({ name, size = 20, dimmed = false, style }: AppIconProps
       ]}
       resizeMode="contain"
     />
+  );
+}
+
+/**
+ * Sleek athletic / NBA-style geometric profile badge (crisp at every DPI, zero generic clipart).
+ */
+export function ProfileBadge({ size = 34 }: { size?: number }) {
+  const headSize = Math.round(size * 0.31);
+  const bodyWidth = Math.round(size * 0.56);
+  const bodyHeight = Math.round(size * 0.28);
+
+  return (
+    <View
+      style={{
+        width: size,
+        height: size,
+        borderRadius: size / 2,
+        backgroundColor: '#1F1A17',
+        borderWidth: 1.5,
+        borderColor: '#D97706',
+        alignItems: 'center',
+        justifyContent: 'flex-end',
+        overflow: 'hidden',
+        shadowColor: '#000000',
+        shadowOpacity: 0.16,
+        shadowRadius: 4,
+        shadowOffset: { width: 0, height: 2 },
+        elevation: 3,
+      }}
+    >
+      <View
+        style={{
+          width: headSize,
+          height: headSize,
+          borderRadius: headSize / 2,
+          backgroundColor: '#FFFDF6',
+          marginBottom: Math.max(2, Math.round(size * 0.06)),
+        }}
+      />
+      <View
+        style={{
+          width: bodyWidth,
+          height: bodyHeight,
+          borderTopLeftRadius: bodyWidth / 2,
+          borderTopRightRadius: bodyWidth / 2,
+          backgroundColor: '#FFFDF6',
+        }}
+      />
+    </View>
   );
 }

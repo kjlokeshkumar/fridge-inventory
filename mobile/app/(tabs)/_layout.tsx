@@ -2,7 +2,7 @@ import { Link, Tabs } from 'expo-router';
 import { Image, Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppIcon } from '@/components/AppIcon';
+import { AppIcon, ProfileBadge } from '@/components/AppIcon';
 import { Fonts, Theme } from '@/constants/Theme';
 
 function BrandHeaderTitle() {
@@ -56,11 +56,11 @@ export default function TabLayout() {
             <Pressable
               accessibilityLabel="Account & Settings"
               style={({ pressed }) => ({
-                padding: 4,
+                padding: 2,
                 borderRadius: 20,
-                opacity: pressed ? 0.6 : 1,
+                opacity: pressed ? 0.7 : 1,
               })}>
-              <AppIcon name="account" size={28} />
+              <ProfileBadge size={34} />
             </Pressable>
           </Link>
         ),
