@@ -6,6 +6,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
+  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -405,13 +406,21 @@ export default function ModalScreen() {
                 onPress={handleGoogleSignIn}
                 disabled={submitting}
                 style={({ pressed }) => [
-                  styles.primaryButton,
+                  styles.googleButton,
                   (pressed || submitting) && styles.pressed,
-                ]}>
+                ]}
+                accessibilityLabel="Continue with Google">
                 {submitting ? (
-                  <ActivityIndicator color="#FFFFFF" />
+                  <ActivityIndicator color="#1F1F1F" />
                 ) : (
-                  <Text style={styles.primaryButtonText}>Continue with Google</Text>
+                  <>
+                    <Image
+                      source={require('@/assets/icons/google-g.png')}
+                      style={styles.googleLogo}
+                      resizeMode="contain"
+                    />
+                    <Text style={styles.googleButtonText}>Continue with Google</Text>
+                  </>
                 )}
               </Pressable>
             </View>
@@ -540,6 +549,31 @@ const styles = StyleSheet.create({
   },
   form: {
     gap: 12,
+  },
+  googleButton: {
+    height: 48,
+    borderRadius: 10,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#747775',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 10,
+    shadowColor: '#000000',
+    shadowOpacity: 0.06,
+    shadowRadius: 2,
+    shadowOffset: { width: 0, height: 1 },
+    elevation: 1,
+  },
+  googleLogo: {
+    width: 20,
+    height: 20,
+  },
+  googleButtonText: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: '#1F1F1F',
   },
   field: {
     gap: 6,
