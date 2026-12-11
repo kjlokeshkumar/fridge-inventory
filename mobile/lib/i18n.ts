@@ -263,7 +263,7 @@ export function getMobileCopy(lang: AppLanguage, vibe: AppVibe): MobileCopy {
       breakfast: 'காலை டிபன்',
       lunch: 'மதியம் சாப்பாடு',
       eveningSnacks: 'டீ-கடை ஸ்நாக்ஸ்',
-      dinner: 'ராத்திரி டிபன்',
+      dinner: 'ராத்திரி சாப்பாடு',
       toBuySyncPrefix: 'வாங்க சமையல் ரெடி! இல்லாத பொருட்கள் தானாக ',
     };
   }
@@ -303,7 +303,7 @@ export function getMobileCopy(lang: AppLanguage, vibe: AppVibe): MobileCopy {
     breakfast: 'Kaalai Tiffin',
     lunch: 'Madiyam Sapadu',
     eveningSnacks: 'Tea-Kadai Snacks',
-    dinner: 'Night Tiffin',
+    dinner: 'Night Sapadu',
     toBuySyncPrefix: 'Vanga, samayal ready! Missing items auto-fill ',
   };
 }
