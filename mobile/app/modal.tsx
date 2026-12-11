@@ -13,6 +13,7 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   View,
 } from 'react-native';
 
@@ -31,6 +32,17 @@ import {
 } from '@/lib/api';
 
 type LanguageOption = 'English' | 'Tamil';
+
+const FEEDBACK_TOPICS = [
+  'Love the 7-Day Meal Plan',
+  'Great Madurai Comedy Vibe',
+  'Easy Kitchen & To-Buy Sync',
+  'Scan Accuracy Improvement',
+  'Add More Sourashtra Recipes',
+  'Speed / UI Suggestion',
+] as const;
+
+const FEEDBACK_EMAIL = 'kjlokeshkumar@gmail.com';
 
 const GOOGLE_CLIENT_ID =
   (Constants.expoConfig?.extra?.googleClientId as string | undefined) ||
@@ -55,6 +67,8 @@ export default function ModalScreen() {
   const [appleAuthAvailable, setAppleAuthAvailable] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
+  const [feedbackNote, setFeedbackNote] = useState('');
   const theme = useMemo(() => getAppTheme(vibe), [vibe]);
   const styles = useMemo(() => createStyles(theme), [theme]);
 
@@ -285,6 +299,42 @@ export default function ModalScreen() {
     }
   }
 
+  const toggleFeedbackTopic = (topic: string) => {
+    setSelectedTopics((prev) =>
+      prev.includes(topic) ? prev.filter((item) => item !== topic) : [...prev, topic]
+    );
+  };
+
+  const handleSendFeedbackEmail = async () => {
+    setError(null);
+    const appVersion = Constants.expoConfig?.version || '1.25.0';
+    const subject = encodeURIComponent(`Sourashtra Chef Feedback (v${appVersion})`);
+    const lines = [
+      'Hi Lokesh,',
+      '',
+      'Selected Appreciation / Improvements:',
+      ...(selectedTopics.length > 0 ? selectedTopics.map((t) => `- ${t}`) : ['- General Feedback']),
+      '',
+      'Additional Notes:',
+      feedbackNote.trim() || '(None)',
+      '',
+      `App: v${appVersion} (${Platform.OS}) | Language: ${language} | Theme: ${vibe}`,
+    ];
+    const body = encodeURIComponent(lines.join('\n'));
+    const mailtoUrl = `mailto:${FEEDBACK_EMAIL}?subject=${subject}&body=${body}`;
+    try {
+      const supported = await Linking.canOpenURL(mailtoUrl);
+      if (!supported) {
+        setError(`No email app found. You can email suggestions to ${FEEDBACK_EMAIL}.`);
+        return;
+      }
+      await Linking.openURL(mailtoUrl);
+      setNotice('Opened your email app with your feedback!');
+    } catch {
+      setError(`Could not open email app. Please email ${FEEDBACK_EMAIL}.`);
+    }
+  };
+
   return (
     <KeyboardAvoidingView
       style={styles.flex}
@@ -427,6 +477,51 @@ export default function ModalScreen() {
               </Pressable>
             </View>
           )}
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.sectionLabel}>FEEDBACK & SUGGESTIONS</Text>
+          <Text style={styles.cardSubtitle}>
+            Tap what you loved or what we can improve, and send it straight to the developer.
+          </Text>
+          <View style={styles.feedbackChipsWrap}>
+            {FEEDBACK_TOPICS.map((topic) => {
+              const active = selectedTopics.includes(topic);
+              return (
+                <Pressable
+                  key={topic}
+                  onPress={() => toggleFeedbackTopic(topic)}
+                  style={({ pressed }) => [
+                    styles.feedbackChip,
+                    active && styles.feedbackChipActive,
+                    pressed && styles.pressed,
+                  ]}>
+                  <Text
+                    style={[
+                      styles.feedbackChipText,
+                      active && styles.feedbackChipTextActive,
+                    ]}>
+                    {active ? `✓ ${topic}` : topic}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+          <TextInput
+            value={feedbackNote}
+            onChangeText={setFeedbackNote}
+            placeholder="Any recipe ideas, bugs, or suggestions..."
+            placeholderTextColor={theme.textMuted}
+            multiline
+            numberOfLines={3}
+            textAlignVertical="top"
+            style={styles.feedbackInput}
+          />
+          <Pressable
+            onPress={handleSendFeedbackEmail}
+            style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]}>
+            <Text style={styles.primaryButtonText}>Send Suggestions via Email</Text>
+          </Pressable>
         </View>
 
         {error ? (
@@ -649,6 +744,44 @@ const createStyles = (Theme: AppTheme) =>
   doneButtonText: {
     fontSize: 15,
     fontWeight: '600',
+    color: Theme.textMain,
+  },
+  feedbackChipsWrap: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  feedbackChip: {
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: Theme.border,
+    backgroundColor: Theme.bgInput,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+  },
+  feedbackChipActive: {
+    backgroundColor: Theme.tealLight,
+    borderColor: Theme.teal,
+  },
+  feedbackChipText: {
+    fontSize: 13,
+    fontFamily: Fonts.semibold,
+    color: Theme.textMuted,
+  },
+  feedbackChipTextActive: {
+    color: Theme.teal,
+    fontFamily: Fonts.bold,
+  },
+  feedbackInput: {
+    minHeight: 78,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: Theme.border,
+    backgroundColor: Theme.bgInput,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    fontSize: 16,
+    fontFamily: Fonts.regular,
     color: Theme.textMain,
   },
   pressed: {
