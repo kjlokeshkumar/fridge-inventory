@@ -1,5 +1,6 @@
 import { Link, Tabs } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppIcon } from '@/components/AppIcon';
 import { Fonts, Theme } from '@/constants/Theme';
@@ -16,6 +17,8 @@ function BrandHeaderTitle() {
 }
 
 export default function TabLayout() {
+  const insets = useSafeAreaInsets();
+
   return (
     <Tabs
       screenOptions={{
@@ -24,9 +27,9 @@ export default function TabLayout() {
         tabBarStyle: {
           backgroundColor: Theme.bgCard,
           borderTopColor: Theme.border,
-          height: 62,
-          paddingBottom: 6,
-          paddingTop: 4,
+          height: 60 + insets.bottom,
+          paddingBottom: Math.max(insets.bottom, 6),
+          paddingTop: 6,
         },
         tabBarLabelStyle: {
           fontSize: 12,
