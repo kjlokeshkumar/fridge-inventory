@@ -12,8 +12,9 @@
     "userInterfaceStyle": "light",
     "ios": {
       "bundleIdentifier": "com.kjlokeshkumar.sourashtrachef",
-      "buildNumber": "25",
+      "buildNumber": "26",
       "supportsTablet": true,
+      "usesAppleSignIn": true,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
@@ -35,6 +36,7 @@
     },
     "plugins": [
       "expo-router",
+      "expo-apple-authentication",
       [
         "expo-splash-screen",
         {

@@ -1,4 +1,5 @@
 import Constants from 'expo-constants';
+import * as AppleAuthentication from 'expo-apple-authentication';
 import * as Linking from 'expo-linking';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
@@ -20,6 +21,7 @@ import {
   API_BASE_URL,
   fetchSession,
   getLanguage,
+  loginWithAppleToken,
   loginWithGoogleToken,
   logoutAccount,
   requestGoogleNonce,
@@ -47,6 +49,7 @@ export default function ModalScreen() {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [language, setLanguageState] = useState<LanguageOption>('English');
   const [submitting, setSubmitting] = useState(false);
+  const [appleAuthAvailable, setAppleAuthAvailable] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -79,6 +82,21 @@ export default function ModalScreen() {
       active = false;
     };
   }, [incomingUrl, user, submitting]);
+
+  useEffect(() => {
+    if (Platform.OS !== 'ios') return;
+    let active = true;
+    void AppleAuthentication.isAvailableAsync()
+      .then((available) => {
+        if (active) setAppleAuthAvailable(available);
+      })
+      .catch(() => {
+        if (active) setAppleAuthAvailable(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -116,6 +134,52 @@ export default function ModalScreen() {
       setNotice(`Language set to ${next}.`);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to save language.');
+    }
+  }
+
+  async function handleAppleSignIn() {
+    setSubmitting(true);
+    setError(null);
+    setNotice(null);
+
+    try {
+      const credential = await AppleAuthentication.signInAsync({
+        requestedScopes: [
+          AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
+          AppleAuthentication.AppleAuthenticationScope.EMAIL,
+        ],
+      });
+
+      if (!credential.identityToken) {
+        throw new Error('Apple did not return an identity token.');
+      }
+
+      const fullName = [credential.fullName?.givenName, credential.fullName?.familyName]
+        .filter(Boolean)
+        .join(' ')
+        .trim();
+
+      const authRes = await loginWithAppleToken(
+        credential.identityToken,
+        fullName || null,
+        credential.email || null,
+      );
+      if (!authRes.success || !authRes.user) {
+        throw new Error('Apple Sign-In failed.');
+      }
+
+      setUser(authRes.user);
+      setNotice('Signed in with Apple.');
+      router.replace('/(tabs)');
+    } catch (err: unknown) {
+      const code = (err as { code?: string })?.code;
+      if (code === 'ERR_REQUEST_CANCELED') {
+        setNotice('Apple Sign-In was canceled.');
+        return;
+      }
+      setError(err instanceof Error ? err.message : 'Apple Sign-In failed.');
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -245,7 +309,7 @@ export default function ModalScreen() {
           ) : user ? (
             <View style={styles.signedInBox}>
               <View style={styles.userBadge}>
-                <Text style={styles.userBadgeLabel}>Signed in with Google as</Text>
+                <Text style={styles.userBadgeLabel}>Signed in as</Text>
                 <Text style={styles.usernameText}>
                   {user.displayName || user.email || user.username}
                 </Text>
@@ -267,8 +331,19 @@ export default function ModalScreen() {
           ) : (
             <View style={styles.form}>
               <Text style={styles.cardSubtitle}>
-                Sign in with your Google account to sync your kitchen inventory and meal plans.
+                Sign in to sync your kitchen inventory and meal plans across devices.
               </Text>
+              {appleAuthAvailable && (
+                <AppleAuthentication.AppleAuthenticationButton
+                  buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
+                  buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
+                  cornerRadius={10}
+                  style={{ width: '100%', height: 48 }}
+                  onPress={() => {
+                    if (!submitting) void handleAppleSignIn();
+                  }}
+                />
+              )}
               <Pressable
                 onPress={handleGoogleSignIn}
                 disabled={submitting}

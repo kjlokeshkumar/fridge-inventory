@@ -18,6 +18,7 @@ function BrandHeaderTitle() {
 
 export default function TabLayout() {
   const insets = useSafeAreaInsets();
+  const bottomPad = Math.max(insets.bottom, 12) + 8;
 
   return (
     <Tabs
@@ -27,8 +28,8 @@ export default function TabLayout() {
         tabBarStyle: {
           backgroundColor: Theme.bgCard,
           borderTopColor: Theme.border,
-          height: 60 + insets.bottom,
-          paddingBottom: Math.max(insets.bottom, 6),
+          height: 58 + bottomPad,
+          paddingBottom: bottomPad,
           paddingTop: 6,
         },
         tabBarLabelStyle: {

@@ -106,6 +106,16 @@ export const loginWithGoogleToken = (idToken: string) =>
     body: JSON.stringify({ idToken }),
   });
 
+export const loginWithAppleToken = (
+  appleIdentityToken: string,
+  fullName?: string | null,
+  email?: string | null,
+) =>
+  apiFetch<{ success: boolean; user?: AuthUser }>('/api/auth', {
+    method: 'POST',
+    body: JSON.stringify({ appleIdentityToken, fullName, email }),
+  });
+
 export const logoutAccount = () =>
   apiFetch<{ success: boolean }>('/api/auth', {
     method: 'DELETE',

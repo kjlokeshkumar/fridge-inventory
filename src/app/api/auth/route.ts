@@ -13,6 +13,10 @@ import {
   isGoogleAdminEmail,
   matchesGoogleNonce,
 } from '@/lib/google-identity';
+import {
+  appleUsernameFromSubject,
+  verifyAppleIdentityToken,
+} from '@/lib/apple-identity';
 
 export const runtime = 'nodejs';
 
@@ -109,6 +113,104 @@ export async function POST(request: Request) {
         setSessionCookie(response, user.id);
         return response;
       }
+    }
+
+    // Sign in with Apple (iOS native authentication)
+    if (
+      typeof body === 'object' &&
+      body !== null &&
+      'appleIdentityToken' in body &&
+      typeof body.appleIdentityToken === 'string' &&
+      body.appleIdentityToken
+    ) {
+      let applePayload;
+      try {
+        applePayload = await verifyAppleIdentityToken(
+          body.appleIdentityToken,
+          process.env.APPLE_CLIENT_ID,
+        );
+      } catch {
+        return NextResponse.json(
+          { success: false, error: 'Apple could not verify your sign-in. Please try again.' },
+          { status: 401 },
+        );
+      }
+
+      const appleSub = applePayload.sub!;
+      const appleUsername = appleUsernameFromSubject(appleSub);
+      const rawBodyEmail =
+        'email' in body && typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+      const appleEmail = (applePayload.email?.trim().toLowerCase() || rawBodyEmail || `${appleUsername}@privaterelay.appleid.local`);
+      const rawFullName =
+        'fullName' in body && typeof body.fullName === 'string' ? body.fullName.trim() : '';
+      const appleDisplayName = rawFullName || (appleEmail.endsWith('.local') ? 'Apple User' : appleEmail);
+
+      await initDb();
+      const existingAppleUsers = await sql`
+        SELECT id, username, email, "displayName", status, role
+        FROM users WHERE username = ${appleUsername}
+      `;
+
+      let appleUser = existingAppleUsers[0];
+      let isFirstAppleAccount = false;
+      if (appleUser) {
+        if (appleUser.status !== 'active') {
+          return NextResponse.json(
+            { success: false, error: 'This user account has been suspended by Admin.' },
+            { status: 403 },
+          );
+        }
+        if (rawFullName || applePayload.email) {
+          const updatedAppleUsers = await sql`
+            UPDATE users
+            SET email = ${applePayload.email?.trim().toLowerCase() || appleUser.email},
+                "displayName" = ${rawFullName || appleUser.displayName}
+            WHERE id = ${appleUser.id}
+            RETURNING id, username, email, "displayName", status, role
+          `;
+          appleUser = updatedAppleUsers[0];
+        }
+      } else {
+        const count = await sql`SELECT COUNT(*)::int AS count FROM users`;
+        isFirstAppleAccount = count[0]?.count === 0;
+        const createdAppleUsers = await sql`
+          INSERT INTO users (username, email, "displayName", status, role)
+          VALUES (${appleUsername}, ${appleEmail}, ${appleDisplayName}, 'active', 'user')
+          ON CONFLICT (username) DO NOTHING
+          RETURNING id, username, email, "displayName", status, role
+        `;
+        appleUser = createdAppleUsers[0];
+        if (!appleUser) {
+          const concurrentAppleUsers = await sql`
+            SELECT id, username, email, "displayName", status, role
+            FROM users WHERE username = ${appleUsername}
+          `;
+          appleUser = concurrentAppleUsers[0];
+          isFirstAppleAccount = false;
+        }
+        if (!appleUser) throw new Error('Unable to create or locate Apple account.');
+        if (appleUser.status !== 'active') {
+          return NextResponse.json(
+            { success: false, error: 'This user account has been suspended by Admin.' },
+            { status: 403 },
+          );
+        }
+      }
+
+      await ensureUserData(appleUser.id, isFirstAppleAccount);
+      const appleResponse = NextResponse.json({
+        success: true,
+        user: {
+          id: appleUser.id,
+          username: appleUser.username,
+          email: appleUser.email,
+          displayName: appleUser.displayName,
+          status: appleUser.status,
+          role: appleUser.role,
+        },
+      });
+      setSessionCookie(appleResponse, appleUser.id);
+      return appleResponse;
     }
 
     const googleClientId = process.env.GOOGLE_CLIENT_ID;
