@@ -47,8 +47,8 @@ export default function TabLayout() {
         tabBarInactiveTintColor: theme.tabBarInactiveText,
         tabBarStyle: {
           backgroundColor: theme.tabBarBg,
-          borderTopColor: isMadurai ? theme.rickshawYellow : theme.border,
-          borderTopWidth: isMadurai ? 2 : 1,
+          borderTopColor: isMadurai ? theme.rickshawYellow : theme.accentGold,
+          borderTopWidth: 2,
           height: 58 + bottomPad,
           paddingBottom: bottomPad,
           paddingTop: 6,
