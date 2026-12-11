@@ -28,6 +28,7 @@ import {
   fetchRecipes,
   fetchShoppingAlerts,
   getLanguage,
+  subscribeAuthChanged,
   type InventoryItem,
   updateInventoryItem,
   type WeeklyPlanDay,
@@ -284,6 +285,12 @@ export default function KitchenScreen() {
       void loadData(false);
     }, [loadData, lang])
   );
+
+  useEffect(() => {
+    return subscribeAuthChanged(() => {
+      void loadData(false);
+    });
+  }, [loadData]);
 
   const inStockCount = useMemo(
     () => inventory.filter((item) => item.quantity > 0).length,

@@ -103,6 +103,19 @@ export const setLanguage = async (lang: 'English' | 'Tamil') => {
   notifyAppPrefsChanged();
 };
 
+const authListeners = new Set<() => void>();
+
+export function subscribeAuthChanged(listener: () => void): () => void {
+  authListeners.add(listener);
+  return () => {
+    authListeners.delete(listener);
+  };
+}
+
+export function notifyAuthChanged(): void {
+  authListeners.forEach((fn) => fn());
+}
+
 export const fetchSession = () =>
   apiFetch<{ success: boolean; user?: AuthUser }>('/api/auth');
 
@@ -111,26 +124,35 @@ export const requestGoogleNonce = () =>
     method: 'POST',
   });
 
-export const loginWithGoogleToken = (idToken: string) =>
-  apiFetch<{ success: boolean; user?: AuthUser }>('/api/auth', {
+export const loginWithGoogleToken = async (idToken: string) => {
+  const res = await apiFetch<{ success: boolean; user?: AuthUser }>('/api/auth', {
     method: 'POST',
     body: JSON.stringify({ idToken }),
   });
+  if (res.success) notifyAuthChanged();
+  return res;
+};
 
-export const loginWithAppleToken = (
+export const loginWithAppleToken = async (
   appleIdentityToken: string,
   fullName?: string | null,
   email?: string | null,
-) =>
-  apiFetch<{ success: boolean; user?: AuthUser }>('/api/auth', {
+) => {
+  const res = await apiFetch<{ success: boolean; user?: AuthUser }>('/api/auth', {
     method: 'POST',
     body: JSON.stringify({ appleIdentityToken, fullName, email }),
   });
+  if (res.success) notifyAuthChanged();
+  return res;
+};
 
-export const logoutAccount = () =>
-  apiFetch<{ success: boolean }>('/api/auth', {
+export const logoutAccount = async () => {
+  const res = await apiFetch<{ success: boolean }>('/api/auth', {
     method: 'DELETE',
   });
+  notifyAuthChanged();
+  return res;
+};
 
 export const fetchInventory = (lang = 'English') =>
   apiFetch<{ items: InventoryItem[] }>(`/api/inventory?lang=${encodeURIComponent(lang)}`);
