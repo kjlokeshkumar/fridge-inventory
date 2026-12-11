@@ -95,6 +95,16 @@ export interface MobileCopy {
   toBuySyncLink: string;
   toBuySyncSuffix: string;
   searchRecipes: string;
+  mainDish: string;
+  pairedSide: string;
+  prepLabel: string;
+  cookLabel: string;
+  preppedIngredients: string;
+  cookingProcess: string;
+  nutritionBreakdown: string;
+  colIngredient: string;
+  colWeight: string;
+  colCalories: string;
 }
 
 const ENGLISH_CLASSIC: MobileCopy = {
@@ -158,6 +168,16 @@ const ENGLISH_CLASSIC: MobileCopy = {
   toBuySyncLink: 'Kitchen → To Buy',
   toBuySyncSuffix: ' based on your Available inventory.',
   searchRecipes: 'Search recipes by dish or category…',
+  mainDish: 'Main Dish',
+  pairedSide: 'Paired Side',
+  prepLabel: 'Prep',
+  cookLabel: 'Cook',
+  preppedIngredients: 'Prepped Ingredients & Quantities',
+  cookingProcess: 'Traditional Cooking Process',
+  nutritionBreakdown: 'Weight & Nutrition Breakdown',
+  colIngredient: 'Ingredient',
+  colWeight: 'Weight',
+  colCalories: 'Calories',
 };
 
 const TAMIL_CLASSIC: MobileCopy = {
@@ -221,6 +241,16 @@ const TAMIL_CLASSIC: MobileCopy = {
   toBuySyncLink: 'சமையலறை → வாங்க',
   toBuySyncSuffix: ' பட்டியலில் சேரும்.',
   searchRecipes: 'சமையல் பெயரைத் தேடு…',
+  mainDish: 'முதன்மை உணவு',
+  pairedSide: 'துணை உணவு',
+  prepLabel: 'தயாரிப்பு',
+  cookLabel: 'சமையல்',
+  preppedIngredients: 'தேவையான பொருட்கள் & அளவுகள்',
+  cookingProcess: 'பாரம்பரிய சமையல் முறை',
+  nutritionBreakdown: 'எடை & ஊட்டச்சத்து விவரம்',
+  colIngredient: 'பொருள்',
+  colWeight: 'எடை',
+  colCalories: 'கலோரி',
 };
 
 export function getMobileCopy(lang: AppLanguage, vibe: AppVibe): MobileCopy {
@@ -265,6 +295,16 @@ export function getMobileCopy(lang: AppLanguage, vibe: AppVibe): MobileCopy {
       eveningSnacks: 'சாயந்திரம் டிபன்',
       dinner: 'ராத்திரி சாப்பாடு',
       toBuySyncPrefix: 'வாங்க சமையல் ரெடி! இல்லாத பொருட்கள் தானாக ',
+      mainDish: 'மெயின் டிஷ்',
+      pairedSide: 'சைட் டிஷ் பாஸ்',
+      prepLabel: 'ரெடி பண்ண',
+      cookLabel: 'சமைக்க',
+      preppedIngredients: 'தேவையான சாமான் & அளவு',
+      cookingProcess: 'மதுரை ஸ்டைல் சமையல் முறை',
+      nutritionBreakdown: 'வெயிட் & கலோரி கணக்கு',
+      colIngredient: 'சாமான்',
+      colWeight: 'அளவு',
+      colCalories: 'கலோரி',
     };
   }
 
@@ -305,6 +345,16 @@ export function getMobileCopy(lang: AppLanguage, vibe: AppVibe): MobileCopy {
     eveningSnacks: 'Evening Tiffin',
     dinner: 'Night Sapadu',
     toBuySyncPrefix: 'Vanga, samayal ready! Missing items auto-fill ',
+    mainDish: 'Main Dish Boss',
+    pairedSide: 'Side Dish-u',
+    prepLabel: 'Ready Panna',
+    cookLabel: 'Samaikka',
+    preppedIngredients: 'Thevaiyana Saaman & Alavu',
+    cookingProcess: 'Madurai Style Cooking Steps',
+    nutritionBreakdown: 'Weight & Calorie Kanakku',
+    colIngredient: 'Saaman',
+    colWeight: 'Alavu',
+    colCalories: 'Calories',
   };
 }
 

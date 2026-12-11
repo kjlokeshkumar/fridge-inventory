@@ -588,7 +588,7 @@ export default function RecipesScreen() {
                       modalTab === 'primary' && styles.modalSwitchTextActive,
                     ]}
                   >
-                    Main Dish
+                    {copy.mainDish}
                   </Text>
                 </Pressable>
                 <Pressable
@@ -604,7 +604,7 @@ export default function RecipesScreen() {
                       modalTab === 'secondary' && styles.modalSwitchTextActive,
                     ]}
                   >
-                    Paired Side
+                    {copy.pairedSide}
                   </Text>
                 </Pressable>
               </View>
@@ -622,12 +622,12 @@ export default function RecipesScreen() {
                 <View style={styles.metaBadgesRow}>
                   <View style={styles.metaBadge}>
                     <Text style={styles.metaBadgeText}>
-                      ⏱ Prep: {activeModalRecipe.prepTime || '15 min'}
+                      ⏱ {copy.prepLabel}: {activeModalRecipe.prepTime || '15 min'}
                     </Text>
                   </View>
                   <View style={styles.metaBadge}>
                     <Text style={styles.metaBadgeText}>
-                      🔥 Cook: {activeModalRecipe.cookTime || '25 min'}
+                      🔥 {copy.cookLabel}: {activeModalRecipe.cookTime || '25 min'}
                     </Text>
                   </View>
                   {activeModalRecipe.difficulty ? (
@@ -664,14 +664,14 @@ export default function RecipesScreen() {
                 <View style={styles.prepPlateCard}>
                   <View style={styles.prepPlateHeader}>
                     <Text style={styles.sectionTitle}>
-                      🍽️ Prepped Ingredients & Quantities
+                      🍽️ {copy.preppedIngredients}
                     </Text>
                     <View style={styles.legendRow}>
                       <View style={[styles.legendChip, styles.fridgeChip]}>
-                        <Text style={styles.fridgeChipText}>🫙 Fridge</Text>
+                        <Text style={styles.fridgeChipText}>🫙 {copy.fridge}</Text>
                       </View>
                       <View style={[styles.legendChip, styles.pantryChip]}>
-                        <Text style={styles.pantryChipText}>🌾 Pantry</Text>
+                        <Text style={styles.pantryChipText}>🌾 {copy.pantry}</Text>
                       </View>
                     </View>
                   </View>
@@ -746,7 +746,7 @@ export default function RecipesScreen() {
                 </View>
 
                 {/* Traditional Cooking Process */}
-                <Text style={styles.sectionTitle}>👩‍🍳 Traditional Cooking Process</Text>
+                <Text style={styles.sectionTitle}>👩‍🍳 {copy.cookingProcess}</Text>
                 {(() => {
                   const steps = getStepsList(activeModalRecipe);
                   if (steps.length === 0) {
@@ -789,7 +789,7 @@ export default function RecipesScreen() {
                 activeModalRecipe.ingredientsBreakdown.length > 0 ? (
                   <View style={styles.nutritionCard}>
                     <Text style={styles.sectionTitle}>
-                      ⚖️ Weight & Nutrition Breakdown (Approx.{' '}
+                      ⚖️ {copy.nutritionBreakdown} (Approx.{' '}
                       {activeModalRecipe.totalCalories ||
                         activeModalRecipe.ingredientsBreakdown.reduce(
                           (s, it) => s + (Number(it?.calories) || 50),
@@ -798,9 +798,9 @@ export default function RecipesScreen() {
                       kcal)
                     </Text>
                     <View style={styles.nutritionTableHeader}>
-                      <Text style={[styles.nutritionTh, styles.nutritionColName]}>Ingredient</Text>
-                      <Text style={[styles.nutritionTh, styles.nutritionColNum]}>Weight</Text>
-                      <Text style={[styles.nutritionTh, styles.nutritionColNum]}>Calories</Text>
+                      <Text style={[styles.nutritionTh, styles.nutritionColName]}>{copy.colIngredient}</Text>
+                      <Text style={[styles.nutritionTh, styles.nutritionColNum]}>{copy.colWeight}</Text>
+                      <Text style={[styles.nutritionTh, styles.nutritionColNum]}>{copy.colCalories}</Text>
                     </View>
                     {activeModalRecipe.ingredientsBreakdown.map((item, i) => (
                       <View key={`nut-${i}`} style={styles.nutritionRow}>
