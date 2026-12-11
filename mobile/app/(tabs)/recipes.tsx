@@ -15,6 +15,7 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { router } from 'expo-router';
 import { Fonts, Theme } from '@/constants/Theme';
 import { AppIcon, type AppIconName } from '@/components/AppIcon';
 import { StepOperationIcon } from '@/components/StepOperationIcon';
@@ -343,6 +344,18 @@ export default function RecipesScreen() {
                 <Text style={styles.shuffleBtnText}>🔀 Shuffle</Text>
               </Pressable>
             </View>
+
+            <Pressable
+              onPress={() => router.push('/(tabs)')}
+              style={({ pressed }) => [styles.toBuySyncBanner, pressed && styles.cardPressed]}
+              accessibilityLabel="View auto-populated To Buy list in Kitchen"
+            >
+              <AppIcon name="toBuy" size={18} />
+              <Text style={styles.toBuySyncText}>
+                Missing ingredients from this 7-day plan auto-fill{' '}
+                <Text style={styles.toBuySyncBold}>Kitchen → To Buy</Text> based on your Available inventory.
+              </Text>
+            </Pressable>
 
             {/* Horizontal Day Pills (Sun..Sat) */}
             <ScrollView
@@ -916,6 +929,28 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '700',
     color: Theme.textMain,
+  },
+  toBuySyncBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: Theme.tealLight,
+    borderWidth: 1,
+    borderColor: Theme.border,
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 9,
+    marginBottom: 12,
+  },
+  toBuySyncText: {
+    flex: 1,
+    fontSize: 12.5,
+    lineHeight: 17,
+    color: Theme.textMain,
+  },
+  toBuySyncBold: {
+    fontWeight: '700',
+    color: Theme.teal,
   },
   dayPillsRow: {
     gap: 8,
