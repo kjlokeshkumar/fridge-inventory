@@ -55,6 +55,7 @@ const STORAGE_KEYS = {
   toBuyItems: 'kitchen_to_buy_items_v1',
   checkedNames: 'kitchen_to_buy_checked_v1',
   dismissedNames: 'kitchen_to_buy_dismissed_v1',
+  guideSeen: 'kitchen_guide_seen_v1',
 } as const;
 
 function normalizeKey(name: string): string {
@@ -165,6 +166,7 @@ export default function KitchenScreen() {
   const [customInput, setCustomInput] = useState('');
 
   const [addModalVisible, setAddModalVisible] = useState(false);
+  const [guideVisible, setGuideVisible] = useState(false);
   const [modalName, setModalName] = useState('');
   const [modalStorage, setModalStorage] = useState<StorageSubTab>('fridge');
   const [modalQty, setModalQty] = useState('1');
@@ -175,15 +177,19 @@ export default function KitchenScreen() {
     let mounted = true;
     const hydrateToBuy = async () => {
       try {
-        const [rawItems, rawChecked, rawDismissed] = await Promise.all([
+        const [rawItems, rawChecked, rawDismissed, rawGuideSeen] = await Promise.all([
           AsyncStorage.getItem(STORAGE_KEYS.toBuyItems),
           AsyncStorage.getItem(STORAGE_KEYS.checkedNames),
           AsyncStorage.getItem(STORAGE_KEYS.dismissedNames),
+          AsyncStorage.getItem(STORAGE_KEYS.guideSeen),
         ]);
         if (!mounted) return;
         setToBuyItems(parseToBuyItems(rawItems));
         setCheckedNames(parseStringArray(rawChecked));
         setDismissedNames(parseStringArray(rawDismissed));
+        if (rawGuideSeen !== 'true') {
+          setGuideVisible(true);
+        }
       } catch (err) {
         console.warn('Failed to load To Buy storage:', err);
       } finally {
@@ -765,9 +771,16 @@ export default function KitchenScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <View style={styles.header}>
-          {activeTab === 'available' && (
-            <View style={styles.titleRow}>
-              <View style={styles.flexOne} />
+          <View style={styles.titleRow}>
+            <Pressable
+              onPress={() => setGuideVisible(true)}
+              style={({ pressed }) => [styles.guideBtn, pressed && styles.pressed]}
+              accessibilityLabel="How Kitchen works"
+            >
+              <Text style={styles.guideBtnText}>? How it works</Text>
+            </Pressable>
+            <View style={styles.flexOne} />
+            {activeTab === 'available' && !authRequired && (
               <Pressable
                 onPress={openAddModal}
                 style={({ pressed }) => [styles.addTopBtn, pressed && styles.pressed]}
@@ -775,8 +788,8 @@ export default function KitchenScreen() {
               >
                 <Text style={styles.addTopBtnText}>+ Add</Text>
               </Pressable>
-            </View>
-          )}
+            )}
+          </View>
 
           <View style={styles.topTabsBar} accessibilityRole="tablist">
             {(
@@ -917,6 +930,9 @@ export default function KitchenScreen() {
                   <Text style={styles.shareBtnText}>Share</Text>
                 </Pressable>
               </View>
+              <Text style={styles.toBuyFormulaHint}>
+                Auto-calculated: 7-Day Meal Plan − Available Inventory
+              </Text>
             </View>
           )}
         </View>
@@ -1160,6 +1176,71 @@ export default function KitchenScreen() {
             </View>
           </KeyboardAvoidingView>
         </Modal>
+
+        <Modal
+          visible={guideVisible}
+          transparent
+          animationType="fade"
+          onRequestClose={() => {
+            setGuideVisible(false);
+            void AsyncStorage.setItem(STORAGE_KEYS.guideSeen, 'true');
+          }}
+        >
+          <View style={styles.modalBackdrop}>
+            <View style={styles.guideCard}>
+              <Text style={styles.modalTitle}>How Sourashtra Kitchen Works</Text>
+              <Text style={styles.guideSubtitle}>
+                Everything stays in sync automatically in 3 simple steps:
+              </Text>
+
+              <View style={styles.guideStepRow}>
+                <View style={styles.guideIconWrap}>
+                  <AppIcon name="available" size={26} />
+                </View>
+                <View style={styles.guideStepBody}>
+                  <Text style={styles.guideStepTitle}>1. Available (Fridge &amp; Pantry)</Text>
+                  <Text style={styles.guideStepDesc}>
+                    Use the Scan tab to snap your groceries or tap + Add to track what you already have.
+                  </Text>
+                </View>
+              </View>
+
+              <View style={styles.guideStepRow}>
+                <View style={styles.guideIconWrap}>
+                  <AppIcon name="toBuy" size={26} />
+                </View>
+                <View style={styles.guideStepBody}>
+                  <Text style={styles.guideStepTitle}>2. To Buy (Auto-Calculated)</Text>
+                  <Text style={styles.guideStepDesc}>
+                    7-Day Meal Plan − Available = To Buy. Missing ingredients appear here automatically; tap → Fridge or → Pantry as you shop.
+                  </Text>
+                </View>
+              </View>
+
+              <View style={styles.guideStepRow}>
+                <View style={styles.guideIconWrap}>
+                  <AppIcon name="alerts" size={26} />
+                </View>
+                <View style={styles.guideStepBody}>
+                  <Text style={styles.guideStepTitle}>3. Alerts (Expiring &amp; Low)</Text>
+                  <Text style={styles.guideStepDesc}>
+                    Expired or out-of-stock items show up here so you can add them to To Buy with one tap.
+                  </Text>
+                </View>
+              </View>
+
+              <Pressable
+                onPress={() => {
+                  setGuideVisible(false);
+                  void AsyncStorage.setItem(STORAGE_KEYS.guideSeen, 'true');
+                }}
+                style={({ pressed }) => [styles.authPrimaryBtn, pressed && styles.pressed]}
+              >
+                <Text style={styles.authPrimaryBtnText}>Got it</Text>
+              </Pressable>
+            </View>
+          </View>
+        </Modal>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
@@ -1204,6 +1285,73 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 15,
     fontWeight: '700',
+  },
+  guideBtn: {
+    minHeight: 38,
+    paddingHorizontal: 12,
+    borderRadius: 10,
+    backgroundColor: Theme.bgInput,
+    borderWidth: 1,
+    borderColor: Theme.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  guideBtnText: {
+    color: Theme.teal,
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  toBuyFormulaHint: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: Theme.textMuted,
+    textAlign: 'center',
+    paddingTop: 2,
+  },
+  guideCard: {
+    backgroundColor: Theme.bgCard,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: Theme.border,
+    padding: 20,
+    gap: 14,
+  },
+  guideSubtitle: {
+    fontSize: 13,
+    color: Theme.textMuted,
+    marginTop: -6,
+  },
+  guideStepRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 12,
+    backgroundColor: Theme.bgMain,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: Theme.border,
+    padding: 12,
+  },
+  guideIconWrap: {
+    width: 40,
+    height: 40,
+    borderRadius: 10,
+    backgroundColor: Theme.tealLight,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  guideStepBody: {
+    flex: 1,
+    gap: 3,
+  },
+  guideStepTitle: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: Theme.textMain,
+  },
+  guideStepDesc: {
+    fontSize: 13,
+    color: Theme.textMuted,
+    lineHeight: 18,
   },
   topTabsBar: {
     flexDirection: 'row',
