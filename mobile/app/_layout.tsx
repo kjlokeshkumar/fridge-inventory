@@ -7,6 +7,7 @@ import {
 import { useFonts } from 'expo-font';
 import { DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
+import * as Updates from 'expo-updates';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import 'react-native-reanimated';
@@ -65,6 +66,27 @@ export default function RootLayout() {
       SplashScreen.hideAsync();
     }
   }, [loaded]);
+
+  useEffect(() => {
+    if (__DEV__ || !Updates.isEnabled) return;
+    let active = true;
+    (async () => {
+      try {
+        const check = await Updates.checkForUpdateAsync();
+        if (active && check.isAvailable) {
+          await Updates.fetchUpdateAsync();
+          if (active) {
+            await Updates.reloadAsync();
+          }
+        }
+      } catch (err) {
+        console.warn('OTA update check skipped:', err);
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   if (!loaded) {
     return null;
