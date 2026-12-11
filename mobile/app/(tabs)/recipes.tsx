@@ -22,10 +22,14 @@ import { useMobileCopy } from '@/lib/i18n';
 import { StepOperationIcon } from '@/components/StepOperationIcon';
 import { getIngredientImageUri, getRecipeImageUri } from '@/lib/recipeImages';
 import {
+  type DishFeedback,
+  fetchDishFeedback,
   fetchRecipes,
   getLanguage,
   MealSlot,
   Recipe,
+  saveDishFeedback,
+  trackUserEvent,
   WeeklyPlanDay,
 } from '@/lib/api';
 import {
@@ -141,8 +145,13 @@ export default function RecipesScreen() {
   const [error, setError] = useState<string | null>(null);
 
   const [searchQuery, setSearchQuery] = useState('');
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [feedbackMap, setFeedbackMap] = useState<Record<string, DishFeedback>>({});
   const [modalCtx, setModalCtx] = useState<ModalContext | null>(null);
   const [modalTab, setModalTab] = useState<'primary' | 'secondary'>('primary');
+
+  const getDishSlug = (recipe?: { id?: string; title?: string } | null) =>
+    (recipe?.id || recipe?.title || '').trim().toLowerCase();
 
   const loadData = useCallback(async (nextSeed: number, isRefresh = false) => {
     try {
@@ -150,9 +159,19 @@ export default function RecipesScreen() {
       else setLoading(true);
       setError(null);
       const lang = await getLanguage();
-      const data = await fetchRecipes(lang, nextSeed);
+      const [data, fbRes] = await Promise.all([
+        fetchRecipes(lang, nextSeed),
+        fetchDishFeedback().catch(() => ({ success: false, feedback: [] as DishFeedback[] })),
+      ]);
       setRecipes((data.recipes ?? []) as ApiRecipe[]);
       setApiWeeklyPlan(data.weeklyPlan);
+      if (Array.isArray(fbRes.feedback)) {
+        const nextMap: Record<string, DishFeedback> = {};
+        for (const row of fbRes.feedback) {
+          nextMap[row.dishSlug] = row;
+        }
+        setFeedbackMap(nextMap);
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to load recipes.');
     } finally {
@@ -214,13 +233,70 @@ export default function RecipesScreen() {
 
   const filteredRecipes = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return recipes;
-    return recipes.filter(
-      (r) =>
+    return recipes.filter((r) => {
+      if (favoritesOnly && !feedbackMap[getDishSlug(r)]?.isFavorite) {
+        return false;
+      }
+      if (!q) return true;
+      return (
         r.title.toLowerCase().includes(q) ||
         (r.category?.toLowerCase().includes(q) ?? false)
-    );
-  }, [recipes, searchQuery]);
+      );
+    });
+  }, [recipes, searchQuery, favoritesOnly, feedbackMap]);
+
+  const toggleFavorite = async (recipe?: { id?: string; title?: string } | null) => {
+    const slug = getDishSlug(recipe);
+    if (!slug) return;
+    const prev = feedbackMap[slug];
+    const nextFav = !prev?.isFavorite;
+    setFeedbackMap((cur) => ({
+      ...cur,
+      [slug]: {
+        dishSlug: slug,
+        reaction: nextFav ? 'like' : null,
+        isFavorite: nextFav,
+        cookedCount: prev?.cookedCount ?? 0,
+        lastCookedAt: prev?.lastCookedAt ?? null,
+      },
+    }));
+    try {
+      const res = await saveDishFeedback({
+        dishSlug: slug,
+        reaction: nextFav ? 'like' : null,
+        isFavorite: nextFav,
+      });
+      if (res.item) {
+        setFeedbackMap((cur) => ({ ...cur, [slug]: res.item }));
+      }
+    } catch {
+      // Keep optimistic UI if offline/unauthenticated
+    }
+  };
+
+  const markDishCooked = async (recipe?: { id?: string; title?: string } | null) => {
+    const slug = getDishSlug(recipe);
+    if (!slug) return;
+    const prev = feedbackMap[slug];
+    setFeedbackMap((cur) => ({
+      ...cur,
+      [slug]: {
+        dishSlug: slug,
+        reaction: prev?.reaction ?? null,
+        isFavorite: prev?.isFavorite ?? false,
+        cookedCount: (prev?.cookedCount ?? 0) + 1,
+        lastCookedAt: new Date().toISOString(),
+      },
+    }));
+    try {
+      const res = await saveDishFeedback({ dishSlug: slug, markCooked: true });
+      if (res.item) {
+        setFeedbackMap((cur) => ({ ...cur, [slug]: res.item }));
+      }
+    } catch {
+      // Keep optimistic UI
+    }
+  };
 
   const openSlotModal = (
     slotLabel: string,
@@ -228,6 +304,7 @@ export default function RecipesScreen() {
     initialTab: 'primary' | 'secondary' = 'primary'
   ) => {
     if (!slot?.primaryRecipe) return;
+    trackUserEvent('recipe_opened', { dishSlug: getDishSlug(slot.primaryRecipe), slot: slotLabel });
     setModalTab(initialTab === 'secondary' && slot.secondaryRecipe ? 'secondary' : 'primary');
     setModalCtx({
       slotLabel,
@@ -238,6 +315,7 @@ export default function RecipesScreen() {
   };
 
   const openRecipeModal = (recipe: ApiRecipe) => {
+    trackUserEvent('recipe_opened', { dishSlug: getDishSlug(recipe) });
     setModalTab('primary');
     setModalCtx({ primary: recipe });
   };
@@ -487,16 +565,27 @@ export default function RecipesScreen() {
         ) : (
           <View style={styles.flex}>
             {/* Native Search Bar */}
-            <View style={styles.searchWrap}>
+            <View style={styles.searchRowWrap}>
+              <View style={[styles.searchWrap, styles.searchWrapFlex]}>
                 <TextInput
-                style={styles.searchInput}
-                value={searchQuery}
-                onChangeText={setSearchQuery}
-                placeholder={copy.searchRecipes}
-                placeholderTextColor={theme.textMuted}
-                returnKeyType="search"
-                clearButtonMode="while-editing"
-              />
+                  style={styles.searchInput}
+                  value={searchQuery}
+                  onChangeText={setSearchQuery}
+                  placeholder={copy.searchRecipes}
+                  placeholderTextColor={theme.textMuted}
+                  returnKeyType="search"
+                  clearButtonMode="while-editing"
+                />
+              </View>
+              <Pressable
+                onPress={() => setFavoritesOnly((prev) => !prev)}
+                style={[styles.favFilterBtn, favoritesOnly && styles.favFilterBtnActive]}
+                accessibilityLabel="Filter favorite recipes"
+              >
+                <Text style={[styles.favFilterText, favoritesOnly && styles.favFilterTextActive]}>
+                  {favoritesOnly ? '♥ Favorites' : '♡ Favorites'}
+                </Text>
+              </Pressable>
             </View>
 
             {/* Recipes FlatList */}
@@ -536,9 +625,20 @@ export default function RecipesScreen() {
                     <Text style={styles.recipeTitle} numberOfLines={2}>
                       {formatRecipeTitle(item.title)}
                     </Text>
-                    <Text style={styles.dietTag}>
-                      {isNonVegRecipe(item) ? '🍗' : '🥬'}
-                    </Text>
+                    <View style={styles.recipeActionsRight}>
+                      <Pressable
+                        onPress={() => void toggleFavorite(item)}
+                        style={styles.heartBtn}
+                        accessibilityLabel={`Favorite ${item.title}`}
+                      >
+                        <Text style={styles.heartText}>
+                          {feedbackMap[getDishSlug(item)]?.isFavorite ? '♥' : '♡'}
+                        </Text>
+                      </Pressable>
+                      <Text style={styles.dietTag}>
+                        {isNonVegRecipe(item) ? '🍗' : '🥬'}
+                      </Text>
+                    </View>
                   </View>
                   <View style={styles.recipeMetaRow}>
                     {item.category ? (
@@ -624,6 +724,33 @@ export default function RecipesScreen() {
                     style={styles.modalHeroImage}
                     resizeMode="cover"
                   />
+                </View>
+
+                <View style={styles.modalFeedbackRow}>
+                  <Pressable
+                    onPress={() => void toggleFavorite(activeModalRecipe)}
+                    style={[
+                      styles.modalFeedbackBtn,
+                      feedbackMap[getDishSlug(activeModalRecipe)]?.isFavorite && styles.modalFeedbackBtnActive,
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.modalFeedbackText,
+                        feedbackMap[getDishSlug(activeModalRecipe)]?.isFavorite && styles.modalFeedbackTextActive,
+                      ]}
+                    >
+                      {feedbackMap[getDishSlug(activeModalRecipe)]?.isFavorite ? '♥ Liked' : '♡ Like Dish'}
+                    </Text>
+                  </Pressable>
+                  <Pressable
+                    onPress={() => void markDishCooked(activeModalRecipe)}
+                    style={styles.modalFeedbackBtn}
+                  >
+                    <Text style={styles.modalFeedbackText}>
+                      🍳 Cooked ({feedbackMap[getDishSlug(activeModalRecipe)]?.cookedCount ?? 0})
+                    </Text>
+                  </Pressable>
                 </View>
 
                 {/* Time & Meta Pills */}
@@ -1015,6 +1142,86 @@ const createStyles = (Theme: AppTheme) =>
   },
   cardPressed: {
     opacity: 0.8,
+  },
+  searchRowWrap: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: 8,
+  },
+  searchWrapFlex: {
+    flex: 1,
+    marginBottom: 0,
+  },
+  favFilterBtn: {
+    minHeight: 44,
+    paddingHorizontal: 12,
+    borderRadius: 10,
+    backgroundColor: Theme.bgCard,
+    borderWidth: 1,
+    borderColor: Theme.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+    ...SoftShadow,
+  },
+  favFilterBtnActive: {
+    backgroundColor: Theme.teal,
+    borderColor: Theme.teal,
+    ...HoverShadow,
+  },
+  favFilterText: {
+    fontSize: 13,
+    fontFamily: Fonts.bold,
+    color: Theme.teal,
+  },
+  favFilterTextActive: {
+    color: '#FFFFFF',
+  },
+  recipeActionsRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  heartBtn: {
+    minWidth: 32,
+    minHeight: 32,
+    borderRadius: 16,
+    backgroundColor: Theme.tealLight,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  heartText: {
+    fontSize: 16,
+    color: Theme.teal,
+  },
+  modalFeedbackRow: {
+    flexDirection: 'row',
+    gap: 10,
+    marginBottom: 10,
+  },
+  modalFeedbackBtn: {
+    flex: 1,
+    minHeight: 42,
+    borderRadius: 10,
+    backgroundColor: Theme.bgCard,
+    borderWidth: 1,
+    borderColor: Theme.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+    ...SoftShadow,
+  },
+  modalFeedbackBtnActive: {
+    backgroundColor: Theme.teal,
+    borderColor: Theme.teal,
+    ...HoverShadow,
+  },
+  modalFeedbackText: {
+    fontSize: 14,
+    fontFamily: Fonts.bold,
+    color: Theme.teal,
+  },
+  modalFeedbackTextActive: {
+    color: '#FFFFFF',
   },
   slotHeader: {
     flexDirection: 'row',

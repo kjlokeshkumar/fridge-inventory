@@ -61,6 +61,8 @@ async function runInitDb(): Promise<void> {
     await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS "googleSub" VARCHAR(255)`;
     await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS email VARCHAR(320)`;
     await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS "displayName" VARCHAR(255)`;
+    await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS "lastActiveAt" TIMESTAMP`;
+    await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS "totalScans" INTEGER DEFAULT 0`;
     await sql`
       CREATE UNIQUE INDEX IF NOT EXISTS users_google_sub_unique_idx ON users ("googleSub")
     `;
@@ -104,6 +106,32 @@ async function runInitDb(): Promise<void> {
     `;
     await sql`ALTER TABLE inventory ALTER COLUMN "userId" DROP DEFAULT`;
     await sql`ALTER TABLE profiles ADD COLUMN IF NOT EXISTS "userId" INTEGER`;
+    await sql`ALTER TABLE profiles ADD COLUMN IF NOT EXISTS "householdSize" INTEGER DEFAULT 2`;
+    await sql`ALTER TABLE profiles ADD COLUMN IF NOT EXISTS "spiceLevel" VARCHAR(30) DEFAULT 'medium'`;
+
+    await sql`
+      CREATE TABLE IF NOT EXISTS user_dish_feedback (
+        id SERIAL PRIMARY KEY,
+        "userId" INTEGER NOT NULL,
+        "dishSlug" VARCHAR(255) NOT NULL,
+        reaction VARCHAR(20),
+        "isFavorite" BOOLEAN NOT NULL DEFAULT FALSE,
+        "cookedCount" INTEGER NOT NULL DEFAULT 0,
+        "lastCookedAt" TIMESTAMP,
+        "updatedAt" TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        UNIQUE ("userId", "dishSlug")
+      )
+    `;
+
+    await sql`
+      CREATE TABLE IF NOT EXISTS user_events (
+        id SERIAL PRIMARY KEY,
+        "userId" INTEGER,
+        "eventType" VARCHAR(64) NOT NULL,
+        metadata JSONB DEFAULT '{}'::jsonb,
+        "createdAt" TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `;
 
     // Preserve legacy household data by assigning it to the oldest account.
     // When no account exists yet, the first account created adopts these rows.

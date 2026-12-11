@@ -1,3 +1,4 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants from 'expo-constants';
 import * as AppleAuthentication from 'expo-apple-authentication';
 import * as Linking from 'expo-linking';
@@ -21,7 +22,9 @@ import { type AppTheme, Fonts, getAppTheme, HoverShadow, SoftShadow } from '@/co
 import { type AppVibe, getAppVibe, setAppVibe } from '@/lib/i18n';
 import {
   type AuthUser,
+  type SpiceLevel,
   API_BASE_URL,
+  fetchProfiles,
   fetchSession,
   getLanguage,
   loginWithAppleToken,
@@ -29,6 +32,8 @@ import {
   logoutAccount,
   requestGoogleNonce,
   setLanguage,
+  trackUserEvent,
+  updateProfilePrefs,
 } from '@/lib/api';
 
 type LanguageOption = 'English' | 'Tamil';
@@ -69,6 +74,9 @@ export default function ModalScreen() {
   const [notice, setNotice] = useState<string | null>(null);
   const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
   const [feedbackNote, setFeedbackNote] = useState('');
+  const [profileId, setProfileId] = useState<number | null>(null);
+  const [householdSize, setHouseholdSize] = useState(2);
+  const [spiceLevel, setSpiceLevel] = useState<SpiceLevel>('medium');
   const theme = useMemo(() => getAppTheme(vibe), [vibe]);
   const styles = useMemo(() => createStyles(theme), [theme]);
 
@@ -121,10 +129,12 @@ export default function ModalScreen() {
     let active = true;
 
     async function loadInitialState() {
-      const [langResult, vibeResult, sessionResult] = await Promise.allSettled([
+      const [langResult, vibeResult, sessionResult, savedHouse, savedSpice] = await Promise.allSettled([
         getLanguage(),
         getAppVibe(),
         fetchSession(),
+        AsyncStorage.getItem('householdSizeV1'),
+        AsyncStorage.getItem('spiceLevelV1'),
       ]);
 
       if (!active) return;
@@ -137,8 +147,27 @@ export default function ModalScreen() {
         setVibeState(vibeResult.value);
       }
 
+      if (savedHouse.status === 'fulfilled' && savedHouse.value) {
+        const n = Number(savedHouse.value);
+        if (Number.isInteger(n) && n >= 1 && n <= 12) setHouseholdSize(n);
+      }
+      if (savedSpice.status === 'fulfilled' && (savedSpice.value === 'mild' || savedSpice.value === 'medium' || savedSpice.value === 'spicy')) {
+        setSpiceLevel(savedSpice.value);
+      }
+
       if (sessionResult.status === 'fulfilled' && sessionResult.value.success) {
         setUser(sessionResult.value.user ?? null);
+        try {
+          const profRes = await fetchProfiles();
+          const first = profRes.profiles?.[0];
+          if (active && first) {
+            setProfileId(first.id);
+            if (first.householdSize) setHouseholdSize(first.householdSize);
+            if (first.spiceLevel) setSpiceLevel(first.spiceLevel);
+          }
+        } catch {
+          // ignore if no profile yet
+        }
       }
 
       setLoading(false);
@@ -155,6 +184,7 @@ export default function ModalScreen() {
     setLanguageState(next);
     try {
       await setLanguage(next);
+      trackUserEvent('language_selected', { language: next });
       setNotice(`Language set to ${next}.`);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to save language.');
@@ -166,6 +196,7 @@ export default function ModalScreen() {
     setVibeState(next);
     try {
       await setAppVibe(next);
+      trackUserEvent('theme_selected', { vibe: next });
       setNotice(
         next === 'madurai'
           ? 'Theme set to Madurai Comedy Vibes!'
@@ -298,6 +329,23 @@ export default function ModalScreen() {
       setSubmitting(false);
     }
   }
+
+  const handleUpdateHousehold = async (nextSize: number) => {
+    const clamped = Math.max(1, Math.min(12, nextSize));
+    setHouseholdSize(clamped);
+    await AsyncStorage.setItem('householdSizeV1', String(clamped));
+    if (profileId) {
+      void updateProfilePrefs({ id: profileId, householdSize: clamped }).catch(() => {});
+    }
+  };
+
+  const handleUpdateSpice = async (nextSpice: SpiceLevel) => {
+    setSpiceLevel(nextSpice);
+    await AsyncStorage.setItem('spiceLevelV1', nextSpice);
+    if (profileId) {
+      void updateProfilePrefs({ id: profileId, spiceLevel: nextSpice }).catch(() => {});
+    }
+  };
 
   const toggleFeedbackTopic = (topic: string) => {
     setSelectedTopics((prev) =>
@@ -477,6 +525,62 @@ export default function ModalScreen() {
               </Pressable>
             </View>
           )}
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.sectionLabel}>KITCHEN PROFILE</Text>
+          <Text style={styles.cardSubtitle}>
+            Customize household servings and your preferred spice level.
+          </Text>
+          <View style={styles.householdRow}>
+            <Text style={styles.householdLabel}>Household Size</Text>
+            <View style={styles.householdStepper}>
+              <Pressable
+                onPress={() => void handleUpdateHousehold(householdSize - 1)}
+                style={styles.householdStepBtn}
+                accessibilityLabel="Decrease household size"
+              >
+                <Text style={styles.householdStepText}>−</Text>
+              </Pressable>
+              <Text style={styles.householdValue}>{householdSize}</Text>
+              <Pressable
+                onPress={() => void handleUpdateHousehold(householdSize + 1)}
+                style={styles.householdStepBtn}
+                accessibilityLabel="Increase household size"
+              >
+                <Text style={styles.householdStepText}>+</Text>
+              </Pressable>
+            </View>
+          </View>
+          <View style={styles.segmentedRow}>
+            {(
+              [
+                { id: 'mild', label: 'Mild' },
+                { id: 'medium', label: 'Medium' },
+                { id: 'spicy', label: 'Madurai Hot' },
+              ] as const
+            ).map((option) => {
+              const selected = spiceLevel === option.id;
+              return (
+                <Pressable
+                  key={option.id}
+                  onPress={() => void handleUpdateSpice(option.id)}
+                  style={({ pressed }) => [
+                    styles.segmentButton,
+                    selected && styles.segmentButtonActive,
+                    pressed && styles.pressed,
+                  ]}>
+                  <Text
+                    style={[
+                      styles.segmentText,
+                      selected && styles.segmentTextActive,
+                    ]}>
+                    {option.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
         </View>
 
         <View style={styles.card}>
@@ -745,6 +849,45 @@ const createStyles = (Theme: AppTheme) =>
     fontSize: 15,
     fontWeight: '600',
     color: Theme.textMain,
+  },
+  householdRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 4,
+  },
+  householdLabel: {
+    fontSize: 16,
+    fontFamily: Fonts.semibold,
+    color: Theme.textMain,
+  },
+  householdStepper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  householdStepBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: 10,
+    backgroundColor: Theme.bgInput,
+    borderWidth: 1,
+    borderColor: Theme.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+    ...SoftShadow,
+  },
+  householdStepText: {
+    fontSize: 18,
+    fontFamily: Fonts.bold,
+    color: Theme.textMain,
+  },
+  householdValue: {
+    minWidth: 24,
+    textAlign: 'center',
+    fontSize: 17,
+    fontFamily: Fonts.bold,
+    color: Theme.teal,
   },
   feedbackChipsWrap: {
     flexDirection: 'row',

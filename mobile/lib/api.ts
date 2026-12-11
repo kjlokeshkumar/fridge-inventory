@@ -183,6 +183,62 @@ export const fetchRecipes = (lang = 'English', seed = 0) =>
     `/api/recipes?lang=${encodeURIComponent(lang)}&seed=${seed}`
   );
 
+export type SpiceLevel = 'mild' | 'medium' | 'spicy';
+
+export interface DishFeedback {
+  dishSlug: string;
+  reaction: 'like' | 'dislike' | null;
+  isFavorite: boolean;
+  cookedCount: number;
+  lastCookedAt: string | null;
+}
+
+export interface UserProfile {
+  id: number;
+  name: string;
+  dietaryPreference?: string;
+  allergies?: string;
+  avatar?: string;
+  householdSize?: number;
+  spiceLevel?: SpiceLevel;
+}
+
+export const fetchDishFeedback = () =>
+  apiFetch<{ success: boolean; feedback: DishFeedback[] }>('/api/recipes/feedback');
+
+export const saveDishFeedback = (payload: {
+  dishSlug: string;
+  reaction?: 'like' | 'dislike' | null;
+  isFavorite?: boolean;
+  markCooked?: boolean;
+}) =>
+  apiFetch<{ success: boolean; item: DishFeedback }>('/api/recipes/feedback', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+
+export const trackUserEvent = (eventType: string, metadata: Record<string, unknown> = {}) => {
+  void apiFetch<{ success: boolean }>('/api/events', {
+    method: 'POST',
+    body: JSON.stringify({ eventType, metadata }),
+  }).catch(() => {
+    // Non-blocking analytics
+  });
+};
+
+export const fetchProfiles = () =>
+  apiFetch<{ success: boolean; profiles: UserProfile[] }>('/api/profiles');
+
+export const updateProfilePrefs = (payload: {
+  id: number;
+  householdSize?: number;
+  spiceLevel?: SpiceLevel;
+}) =>
+  apiFetch<{ success: boolean; profile: UserProfile }>('/api/profiles', {
+    method: 'PUT',
+    body: JSON.stringify(payload),
+  });
+
 async function uriToDataUrl(uri: string, mimeType: string): Promise<string> {
   const res = await fetch(uri);
   const blob = await res.blob();

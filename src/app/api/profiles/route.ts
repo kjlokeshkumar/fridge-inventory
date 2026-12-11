@@ -15,7 +15,7 @@ export async function GET(request: Request) {
     const user = await getAuthenticatedUser(request);
     if (!user) return authError(null);
     const profiles = await sql`
-      SELECT id, name, "dietaryPreference", allergies, avatar, "createdAt"
+      SELECT id, name, "dietaryPreference", allergies, avatar, "householdSize", "spiceLevel", "createdAt"
       FROM profiles WHERE "userId" = ${user.id} ORDER BY id ASC
     `;
     return NextResponse.json({ success: true, profiles });
@@ -30,16 +30,20 @@ export async function POST(request: Request) {
     const user = await getAuthenticatedUser(request);
     if (!user) return authError(null);
     const body = await request.json();
-    const { name, dietaryPreference, allergies, avatar } = body;
+    const { name, dietaryPreference, allergies, avatar, householdSize, spiceLevel } = body;
 
     if (typeof name !== 'string' || !name.trim()) {
       return NextResponse.json({ success: false, error: 'Profile name is required.' }, { status: 400 });
     }
 
+    const parsedHousehold = Number(householdSize);
+    const safeHousehold = Number.isInteger(parsedHousehold) && parsedHousehold >= 1 && parsedHousehold <= 12 ? parsedHousehold : 2;
+    const safeSpice = spiceLevel === 'mild' || spiceLevel === 'spicy' ? spiceLevel : 'medium';
+
     const newProfile = await sql`
-      INSERT INTO profiles (name, "dietaryPreference", allergies, avatar, "userId")
-      VALUES (${name.trim()}, ${dietaryPreference || 'Any'}, ${allergies || ''}, ${avatar || '👤'}, ${user.id})
-      RETURNING id, name, "dietaryPreference", allergies, avatar
+      INSERT INTO profiles (name, "dietaryPreference", allergies, avatar, "householdSize", "spiceLevel", "userId")
+      VALUES (${name.trim()}, ${dietaryPreference || 'Any'}, ${allergies || ''}, ${avatar || '👤'}, ${safeHousehold}, ${safeSpice}, ${user.id})
+      RETURNING id, name, "dietaryPreference", allergies, avatar, "householdSize", "spiceLevel"
     `;
     return NextResponse.json({ success: true, profile: newProfile[0] });
   } catch (error) {
@@ -53,20 +57,32 @@ export async function PUT(request: Request) {
     const user = await getAuthenticatedUser(request);
     if (!user) return authError(null);
     const body = await request.json();
-    const { id, name, dietaryPreference, allergies, avatar } = body;
+    const { id, name, dietaryPreference, allergies, avatar, householdSize, spiceLevel } = body;
     const profileId = Number(id);
     if (!Number.isSafeInteger(profileId) || profileId <= 0) {
       return NextResponse.json({ success: false, error: 'Profile ID is required for update.' }, { status: 400 });
     }
+
+    const parsedHousehold = Number(householdSize);
+    const safeHousehold =
+      householdSize !== undefined && Number.isInteger(parsedHousehold) && parsedHousehold >= 1 && parsedHousehold <= 12
+        ? parsedHousehold
+        : null;
+    const safeSpice =
+      spiceLevel === 'mild' || spiceLevel === 'medium' || spiceLevel === 'spicy'
+        ? spiceLevel
+        : null;
 
     const updatedProfile = await sql`
       UPDATE profiles
       SET name = COALESCE(${typeof name === 'string' && name.trim() ? name.trim() : null}, name),
         "dietaryPreference" = COALESCE(${dietaryPreference || null}, "dietaryPreference"),
         allergies = COALESCE(${allergies ?? null}, allergies),
-        avatar = COALESCE(${avatar || null}, avatar)
+        avatar = COALESCE(${avatar || null}, avatar),
+        "householdSize" = COALESCE(${safeHousehold}, "householdSize"),
+        "spiceLevel" = COALESCE(${safeSpice}, "spiceLevel")
       WHERE id = ${profileId} AND "userId" = ${user.id}
-      RETURNING id, name, "dietaryPreference", allergies, avatar
+      RETURNING id, name, "dietaryPreference", allergies, avatar, "householdSize", "spiceLevel"
     `;
     if (!updatedProfile.length) {
       return NextResponse.json({ success: false, error: 'Profile not found.' }, { status: 404 });
