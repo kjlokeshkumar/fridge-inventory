@@ -1,13 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import './globals.css';
-import Navigation from '@/components/Navigation';
-import AppAccessGate from '@/components/AppAccessGate';
-import AppUpdateChecker from '@/components/AppUpdateChecker';
 
 export const metadata: Metadata = {
   title: 'Sourashtra Chef',
-  description: 'AI-powered fridge and pantry tracking for Sourashtra-inspired cooking',
+  description: 'AI-powered fridge and pantry tracking for Sourashtra-inspired cooking on Android & iOS',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
@@ -32,11 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <AppUpdateChecker />
-        <Navigation />
-        <main className="page-wrapper container">
-          <AppAccessGate>{children}</AppAccessGate>
-        </main>
+        <main className="page-wrapper container">{children}</main>
         <footer className="site-footer">
           <Link href="/privacy">Privacy Policy</Link>
           {' · '}
