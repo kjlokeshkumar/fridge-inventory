@@ -16,11 +16,12 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { Theme } from '@/constants/Theme';
 import { AppIcon } from '@/components/AppIcon';
 import {
   addInventoryItem,
+  ApiError,
   deleteInventoryItem,
   fetchInventory,
   fetchRecipes,
@@ -150,6 +151,7 @@ export default function KitchenScreen() {
   const [weeklyPlan, setWeeklyPlan] = useState<WeeklyPlanDay[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const [authRequired, setAuthRequired] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [notice, setNotice] = useState('');
 
@@ -222,6 +224,7 @@ export default function KitchenScreen() {
       setLoading(true);
     }
     setErrorMsg('');
+    setAuthRequired(false);
 
     try {
       const lang = await getLanguage();
@@ -255,7 +258,12 @@ export default function KitchenScreen() {
       }
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Unable to load kitchen inventory.';
-      setErrorMsg(message);
+      if ((err instanceof ApiError && err.status === 401) || /authentication required/i.test(message)) {
+        setAuthRequired(true);
+        setErrorMsg('');
+      } else {
+        setErrorMsg(message);
+      }
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -933,6 +941,28 @@ export default function KitchenScreen() {
             <ActivityIndicator size="large" color={Theme.teal} />
             <Text style={styles.emptySubtitle}>Loading kitchen...</Text>
           </View>
+        ) : authRequired ? (
+          <View style={styles.authPromptWrap}>
+            <View style={styles.authPromptCard}>
+              <AppIcon name="account" size={44} />
+              <Text style={styles.emptyTitle}>Sign in to your private kitchen</Text>
+              <Text style={styles.emptySubtitle}>
+                Sign in to view and sync your Fridge, Pantry, photo scans, and 7-day To Buy list.
+              </Text>
+              <Pressable
+                onPress={() => router.push('/modal')}
+                style={({ pressed }) => [styles.authPrimaryBtn, pressed && styles.pressed]}
+              >
+                <Text style={styles.authPrimaryBtnText}>Sign in or Create Account</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => router.push('/(tabs)/recipes')}
+                style={({ pressed }) => [styles.authSecondaryBtn, pressed && styles.pressed]}
+              >
+                <Text style={styles.authSecondaryBtnText}>Browse Sourashtra Recipes</Text>
+              </Pressable>
+            </View>
+          </View>
         ) : activeTab === 'available' ? (
           <FlatList
             data={filteredAvailableItems}
@@ -1341,6 +1371,51 @@ const styles = StyleSheet.create({
     backgroundColor: Theme.danger,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  authPromptWrap: {
+    flex: 1,
+    justifyContent: 'center',
+    padding: 20,
+  },
+  authPromptCard: {
+    backgroundColor: Theme.bgCard,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: Theme.border,
+    padding: 24,
+    alignItems: 'center',
+    gap: 12,
+  },
+  authPrimaryBtn: {
+    width: '100%',
+    minHeight: 48,
+    borderRadius: 12,
+    backgroundColor: Theme.teal,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 16,
+    marginTop: 4,
+  },
+  authPrimaryBtnText: {
+    color: '#FFFFFF',
+    fontSize: 15,
+    fontWeight: '700',
+  },
+  authSecondaryBtn: {
+    width: '100%',
+    minHeight: 44,
+    borderRadius: 12,
+    backgroundColor: Theme.bgInput,
+    borderWidth: 1,
+    borderColor: Theme.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 16,
+  },
+  authSecondaryBtnText: {
+    color: Theme.teal,
+    fontSize: 14,
+    fontWeight: '700',
   },
   retryBtnText: {
     color: '#FFFFFF',

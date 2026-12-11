@@ -1,5 +1,5 @@
 import { Link, Tabs } from 'expo-router';
-import { Pressable, Text, View } from 'react-native';
+import { Image, Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppIcon } from '@/components/AppIcon';
@@ -8,7 +8,11 @@ import { Fonts, Theme } from '@/constants/Theme';
 function BrandHeaderTitle() {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-      <AppIcon name="chef" size={24} />
+      <Image
+        source={require('@/assets/images/icon.png')}
+        style={{ width: 26, height: 26, borderRadius: 6 }}
+        resizeMode="cover"
+      />
       <Text style={{ fontSize: 18, fontFamily: Fonts.bold, color: Theme.textMain }}>
         Sourashtra <Text style={{ color: Theme.teal, fontFamily: Fonts.bold }}>Chef</Text>
       </Text>
