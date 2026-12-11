@@ -3,7 +3,7 @@ import * as AppleAuthentication from 'expo-apple-authentication';
 import * as Linking from 'expo-linking';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Image,
@@ -16,7 +16,7 @@ import {
   View,
 } from 'react-native';
 
-import { Theme } from '@/constants/Theme';
+import { type AppTheme, getAppTheme } from '@/constants/Theme';
 import { type AppVibe, getAppVibe, setAppVibe } from '@/lib/i18n';
 import {
   type AuthUser,
@@ -55,6 +55,8 @@ export default function ModalScreen() {
   const [appleAuthAvailable, setAppleAuthAvailable] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const theme = useMemo(() => getAppTheme(vibe), [vibe]);
+  const styles = useMemo(() => createStyles(theme), [theme]);
 
   const incomingUrl = Linking.useURL();
 
@@ -361,7 +363,7 @@ export default function ModalScreen() {
 
           {loading ? (
             <View style={styles.loadingRow}>
-              <ActivityIndicator color={Theme.teal} />
+              <ActivityIndicator color={theme.teal} />
               <Text style={styles.mutedText}>Checking session...</Text>
             </View>
           ) : user ? (
@@ -380,7 +382,7 @@ export default function ModalScreen() {
                   (pressed || submitting) && styles.pressed,
                 ]}>
                 {submitting ? (
-                  <ActivityIndicator color={Theme.danger} />
+                  <ActivityIndicator color={theme.danger} />
                 ) : (
                   <Text style={styles.signOutText}>Sign Out</Text>
                 )}
@@ -449,7 +451,8 @@ export default function ModalScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (Theme: AppTheme) =>
+  StyleSheet.create({
   flex: {
     flex: 1,
     backgroundColor: Theme.bgMain,

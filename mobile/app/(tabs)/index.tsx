@@ -17,7 +17,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router, useFocusEffect } from 'expo-router';
-import { Theme } from '@/constants/Theme';
+import { type AppTheme } from '@/constants/Theme';
 import { AppIcon, ProfileBadge } from '@/components/AppIcon';
 import { useMobileCopy } from '@/lib/i18n';
 import {
@@ -144,7 +144,8 @@ function getExpiryMeta(
 }
 
 export default function KitchenScreen() {
-  const { lang, copy } = useMobileCopy();
+  const { lang, vibe, copy, theme } = useMobileCopy();
+  const styles = useMemo(() => createStyles(theme), [theme]);
   const [activeTab, setActiveTab] = useState<TopTab>('available');
   const [availableSubTab, setAvailableSubTab] = useState<StorageSubTab>('fridge');
   const [toBuySubTab, setToBuySubTab] = useState<StorageSubTab>('fridge');
@@ -772,6 +773,14 @@ export default function KitchenScreen() {
         style={styles.flexOne}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
+        {vibe === 'madurai' && (
+          <View style={{ flexDirection: 'row', height: 4, width: '100%' }}>
+            <View style={{ flex: 1, backgroundColor: theme.sareeMaroon }} />
+            <View style={{ flex: 1, backgroundColor: theme.rickshawYellow }} />
+            <View style={{ flex: 1, backgroundColor: theme.gopuramTeal }} />
+            <View style={{ flex: 1, backgroundColor: '#DC2626' }} />
+          </View>
+        )}
         <View style={styles.header}>
           <View style={styles.titleRow}>
             <Pressable
@@ -856,7 +865,7 @@ export default function KitchenScreen() {
                   value={searchQuery}
                   onChangeText={setSearchQuery}
                   placeholder={availableSubTab === 'pantry' ? copy.searchPantry : copy.searchFridge}
-                  placeholderTextColor={Theme.textMuted}
+                  placeholderTextColor={theme.textMuted}
                   style={styles.searchInput}
                   returnKeyType="search"
                   clearButtonMode="while-editing"
@@ -906,7 +915,7 @@ export default function KitchenScreen() {
                   value={customInput}
                   onChangeText={setCustomInput}
                   placeholder={toBuySubTab === 'pantry' ? copy.addPantryPlaceholder : copy.addFridgePlaceholder}
-                  placeholderTextColor={Theme.textMuted}
+                  placeholderTextColor={theme.textMuted}
                   style={styles.customInput}
                   returnKeyType="done"
                   onSubmitEditing={handleAddCustomToBuy}
@@ -956,7 +965,7 @@ export default function KitchenScreen() {
 
         {loading && !refreshing && inventory.length === 0 ? (
           <View style={styles.centeredState}>
-            <ActivityIndicator size="large" color={Theme.teal} />
+            <ActivityIndicator size="large" color={theme.teal} />
             <Text style={styles.emptySubtitle}>Loading kitchen...</Text>
           </View>
         ) : authRequired ? (
@@ -992,7 +1001,7 @@ export default function KitchenScreen() {
               <RefreshControl
                 refreshing={refreshing}
                 onRefresh={() => void loadData(true)}
-                tintColor={Theme.teal}
+                tintColor={theme.teal}
               />
             }
             ListEmptyComponent={
@@ -1023,7 +1032,7 @@ export default function KitchenScreen() {
               <RefreshControl
                 refreshing={refreshing}
                 onRefresh={() => void loadData(true)}
-                tintColor={Theme.teal}
+                tintColor={theme.teal}
               />
             }
             ListFooterComponent={
@@ -1061,7 +1070,7 @@ export default function KitchenScreen() {
               <RefreshControl
                 refreshing={refreshing}
                 onRefresh={() => void loadData(true)}
-                tintColor={Theme.teal}
+                tintColor={theme.teal}
               />
             }
             ListEmptyComponent={
@@ -1093,7 +1102,7 @@ export default function KitchenScreen() {
                 value={modalName}
                 onChangeText={setModalName}
                 placeholder="e.g., Tomatoes, Toor Dal"
-                placeholderTextColor={Theme.textMuted}
+                placeholderTextColor={theme.textMuted}
                 style={styles.modalInput}
                 autoFocus
                 returnKeyType="done"
@@ -1248,7 +1257,8 @@ export default function KitchenScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (Theme: AppTheme) =>
+  StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: Theme.bgMain,

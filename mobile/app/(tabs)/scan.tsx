@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { useRouter } from 'expo-router';
-import { Theme } from '@/constants/Theme';
+import { type AppTheme } from '@/constants/Theme';
 import { AppIcon, type AppIconName } from '@/components/AppIcon';
 import { useMobileCopy } from '@/lib/i18n';
 import {
@@ -48,7 +48,8 @@ const TARGET_OPTIONS: ReadonlyArray<{ id: ScanTarget; icon: AppIconName; label: 
 
 export default function ScanScreen() {
   const router = useRouter();
-  const { copy } = useMobileCopy();
+  const { copy, theme } = useMobileCopy();
+  const styles = useMemo(() => createStyles(theme), [theme]);
   const [scanTarget, setScanTarget] = useState<ScanTarget>('auto');
   const [photo, setPhoto] = useState<SelectedPhoto | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -439,7 +440,8 @@ export default function ScanScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (Theme: AppTheme) =>
+  StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Theme.bgMain,

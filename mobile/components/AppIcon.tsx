@@ -50,7 +50,15 @@ export function AppIcon({ name, size = 20, dimmed = false, style }: AppIconProps
 /**
  * Sleek athletic / NBA-style geometric profile badge (crisp at every DPI, zero generic clipart).
  */
-export function ProfileBadge({ size = 34 }: { size?: number }) {
+export function ProfileBadge({
+  size = 34,
+  bgColor = '#1F1A17',
+  borderColor = '#D97706',
+}: {
+  size?: number;
+  bgColor?: string;
+  borderColor?: string;
+}) {
   const headSize = Math.round(size * 0.31);
   const bodyWidth = Math.round(size * 0.56);
   const bodyHeight = Math.round(size * 0.28);
@@ -61,9 +69,9 @@ export function ProfileBadge({ size = 34 }: { size?: number }) {
         width: size,
         height: size,
         borderRadius: size / 2,
-        backgroundColor: '#1F1A17',
+        backgroundColor: bgColor,
         borderWidth: 1.5,
-        borderColor: '#D97706',
+        borderColor,
         alignItems: 'center',
         justifyContent: 'flex-end',
         overflow: 'hidden',

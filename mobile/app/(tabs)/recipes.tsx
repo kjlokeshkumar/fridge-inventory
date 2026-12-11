@@ -16,7 +16,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
-import { Fonts, Theme } from '@/constants/Theme';
+import { type AppTheme, Fonts } from '@/constants/Theme';
 import { AppIcon, type AppIconName } from '@/components/AppIcon';
 import { useMobileCopy } from '@/lib/i18n';
 import { StepOperationIcon } from '@/components/StepOperationIcon';
@@ -127,7 +127,8 @@ function getUniqueStepOperations(steps: string[]): { icon: string; label: string
 }
 
 export default function RecipesScreen() {
-  const { lang, copy } = useMobileCopy();
+  const { lang, copy, theme } = useMobileCopy();
+  const styles = useMemo(() => createStyles(theme), [theme]);
   const [activeTab, setActiveTab] = useState<TopTab>('plan');
   const [dietMode, setDietMode] = useState<DietMode>('both');
   const [seed, setSeed] = useState(0);
@@ -286,7 +287,7 @@ export default function RecipesScreen() {
 
         {loading && recipes.length === 0 ? (
           <View style={styles.centered}>
-            <ActivityIndicator size="large" color={Theme.teal} />
+            <ActivityIndicator size="large" color={theme.teal} />
             <Text style={styles.mutedText}>Loading Sourashtra recipes…</Text>
           </View>
         ) : error && recipes.length === 0 ? (
@@ -304,7 +305,7 @@ export default function RecipesScreen() {
               <RefreshControl
                 refreshing={refreshing}
                 onRefresh={() => void loadData(seed, true)}
-                tintColor={Theme.teal}
+                tintColor={theme.teal}
               />
             }
           >
@@ -488,7 +489,7 @@ export default function RecipesScreen() {
                 value={searchQuery}
                 onChangeText={setSearchQuery}
                 placeholder={copy.searchRecipes}
-                placeholderTextColor={Theme.textMuted}
+                placeholderTextColor={theme.textMuted}
                 returnKeyType="search"
                 clearButtonMode="while-editing"
               />
@@ -504,7 +505,7 @@ export default function RecipesScreen() {
                 <RefreshControl
                   refreshing={refreshing}
                   onRefresh={() => void loadData(seed, true)}
-                  tintColor={Theme.teal}
+                  tintColor={theme.teal}
                 />
               }
               ListEmptyComponent={
@@ -843,7 +844,8 @@ export default function RecipesScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (Theme: AppTheme) =>
+  StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: Theme.bgMain,

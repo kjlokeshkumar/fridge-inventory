@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { AppTheme, getAppTheme } from '@/constants/Theme';
 
 export type AppLanguage = 'English' | 'Tamil';
 export type AppVibe = 'classic' | 'madurai';
@@ -311,6 +312,7 @@ export function useMobileCopy(): {
   lang: AppLanguage;
   vibe: AppVibe;
   copy: MobileCopy;
+  theme: AppTheme;
 } {
   const [lang, setLang] = useState<AppLanguage>('English');
   const [vibe, setVibe] = useState<AppVibe>('classic');
@@ -339,5 +341,6 @@ export function useMobileCopy(): {
     lang,
     vibe,
     copy: getMobileCopy(lang, vibe),
+    theme: getAppTheme(vibe),
   };
 }
