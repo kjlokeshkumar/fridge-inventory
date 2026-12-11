@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { useRouter } from 'expo-router';
-import { type AppTheme } from '@/constants/Theme';
+import { type AppTheme, HoverShadow, SoftShadow } from '@/constants/Theme';
 import { AppIcon, type AppIconName } from '@/components/AppIcon';
 import { useMobileCopy } from '@/lib/i18n';
 import {
@@ -506,6 +506,7 @@ const createStyles = (Theme: AppTheme) =>
     justifyContent: 'center',
     paddingHorizontal: 16,
     borderWidth: 1.5,
+    ...HoverShadow,
   },
   primaryActionBtn: {
     backgroundColor: Theme.teal,
@@ -548,6 +549,7 @@ const createStyles = (Theme: AppTheme) =>
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 16,
+    ...HoverShadow,
   },
   analyzeBtnText: {
     color: '#FFFFFF',
@@ -560,6 +562,7 @@ const createStyles = (Theme: AppTheme) =>
     backgroundColor: Theme.bgInput,
     alignItems: 'center',
     justifyContent: 'center',
+    ...SoftShadow,
   },
   clearBtnText: {
     color: Theme.textMuted,
@@ -692,6 +695,7 @@ const createStyles = (Theme: AppTheme) =>
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 4,
+    ...HoverShadow,
   },
   saveBtnText: {
     color: '#FFFFFF',

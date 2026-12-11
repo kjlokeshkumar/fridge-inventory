@@ -92,3 +92,19 @@ export const Fonts = {
   semibold: 'PlusJakartaSans_600SemiBold',
   bold: 'PlusJakartaSans_700Bold',
 } as const;
+
+export const HoverShadow = {
+  shadowColor: '#1E120D',
+  shadowOffset: { width: 0, height: 4 },
+  shadowOpacity: 0.18,
+  shadowRadius: 8,
+  elevation: 5,
+} as const;
+
+export const SoftShadow = {
+  shadowColor: '#1E120D',
+  shadowOffset: { width: 0, height: 2 },
+  shadowOpacity: 0.1,
+  shadowRadius: 5,
+  elevation: 3,
+} as const;

@@ -17,7 +17,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router, useFocusEffect } from 'expo-router';
-import { type AppTheme } from '@/constants/Theme';
+import { type AppTheme, HoverShadow, SoftShadow } from '@/constants/Theme';
 import { AppIcon, ProfileBadge } from '@/components/AppIcon';
 import { useMobileCopy } from '@/lib/i18n';
 import {
@@ -805,9 +805,9 @@ export default function KitchenScreen() {
           <View style={styles.topTabsBar} accessibilityRole="tablist">
             {(
               [
-                { id: 'available', icon: 'available', label: copy.available, count: `${inStockCount}/${inventory.length}` },
-                { id: 'toBuy', icon: 'toBuy', label: copy.toBuy, count: `${checkedToBuyCount}/${activeToBuyItems.length}` },
-                { id: 'alerts', icon: 'alerts', label: copy.alerts, count: `${alertItems.length}` },
+                { id: 'available', icon: 'available', label: copy.available, count: `${inStockCount}/${inventory.length}`, isAlert: false },
+                { id: 'toBuy', icon: 'toBuy', label: copy.toBuy, count: `${checkedToBuyCount}/${activeToBuyItems.length}`, isAlert: false },
+                { id: 'alerts', icon: 'alerts', label: copy.alerts, count: `${alertItems.length}`, isAlert: alertItems.length > 0 },
               ] as const
             ).map((tab) => {
               const selected = activeTab === tab.id;
@@ -815,16 +815,38 @@ export default function KitchenScreen() {
                 <Pressable
                   key={tab.id}
                   onPress={() => setActiveTab(tab.id)}
-                  style={[styles.topTabBtn, selected && styles.topTabBtnActive]}
+                  style={({ pressed }) => [
+                    styles.topTabBtn,
+                    selected && styles.topTabBtnActive,
+                    pressed && styles.pressed,
+                  ]}
                   accessibilityRole="tab"
                   accessibilityState={{ selected }}
                 >
-                  <View style={styles.topTabIconRow}>
-                    <AppIcon name={tab.icon} size={18} />
-                    <Text style={[styles.topTabCount, selected && styles.topTabTextActive]}>
+                  <View
+                    style={[
+                      styles.mailBadge,
+                      tab.isAlert
+                        ? styles.mailBadgeAlert
+                        : selected
+                          ? styles.mailBadgeActive
+                          : styles.mailBadgeIdle,
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.mailBadgeText,
+                        tab.isAlert
+                          ? styles.mailBadgeTextAlert
+                          : selected
+                            ? styles.mailBadgeTextActive
+                            : styles.mailBadgeTextIdle,
+                      ]}
+                    >
                       {tab.count}
                     </Text>
                   </View>
+                  <AppIcon name={tab.icon} size={20} />
                   <Text style={[styles.topTabLabel, selected && styles.topTabTextActive]}>
                     {tab.label}
                   </Text>
@@ -838,8 +860,8 @@ export default function KitchenScreen() {
               <View style={styles.subTabsBar} accessibilityRole="tablist">
                 {(
                   [
-                    { id: 'fridge', icon: 'fridge', label: `${copy.fridge} (${fridgeItems.length})` },
-                    { id: 'pantry', icon: 'pantry', label: `${copy.pantry} (${pantryItems.length})` },
+                    { id: 'fridge', icon: 'fridge', label: copy.fridge, count: fridgeItems.length },
+                    { id: 'pantry', icon: 'pantry', label: copy.pantry, count: pantryItems.length },
                   ] as const
                 ).map((sub) => {
                   const selected = availableSubTab === sub.id;
@@ -847,7 +869,11 @@ export default function KitchenScreen() {
                     <Pressable
                       key={sub.id}
                       onPress={() => setAvailableSubTab(sub.id)}
-                      style={[styles.subTabBtn, selected && styles.subTabBtnActive]}
+                      style={({ pressed }) => [
+                        styles.subTabBtn,
+                        selected && styles.subTabBtnActive,
+                        pressed && styles.pressed,
+                      ]}
                       accessibilityRole="tab"
                       accessibilityState={{ selected }}
                     >
@@ -855,6 +881,21 @@ export default function KitchenScreen() {
                       <Text style={[styles.subTabText, selected && styles.subTabTextActive]}>
                         {sub.label}
                       </Text>
+                      <View
+                        style={[
+                          styles.subMailBadge,
+                          selected ? styles.mailBadgeActive : styles.mailBadgeIdle,
+                        ]}
+                      >
+                        <Text
+                          style={[
+                            styles.subMailBadgeText,
+                            selected ? styles.mailBadgeTextActive : styles.mailBadgeTextIdle,
+                          ]}
+                        >
+                          {sub.count}
+                        </Text>
+                      </View>
                     </Pressable>
                   );
                 })}
@@ -888,8 +929,8 @@ export default function KitchenScreen() {
               <View style={styles.subTabsBar} accessibilityRole="tablist">
                 {(
                   [
-                    { id: 'fridge', icon: 'fridge', label: `${copy.fridge} (${toBuyFridgeCount})` },
-                    { id: 'pantry', icon: 'pantry', label: `${copy.pantry} (${toBuyPantryCount})` },
+                    { id: 'fridge', icon: 'fridge', label: copy.fridge, count: toBuyFridgeCount },
+                    { id: 'pantry', icon: 'pantry', label: copy.pantry, count: toBuyPantryCount },
                   ] as const
                 ).map((sub) => {
                   const selected = toBuySubTab === sub.id;
@@ -897,7 +938,11 @@ export default function KitchenScreen() {
                     <Pressable
                       key={sub.id}
                       onPress={() => setToBuySubTab(sub.id)}
-                      style={[styles.subTabBtn, selected && styles.subTabBtnActive]}
+                      style={({ pressed }) => [
+                        styles.subTabBtn,
+                        selected && styles.subTabBtnActive,
+                        pressed && styles.pressed,
+                      ]}
                       accessibilityRole="tab"
                       accessibilityState={{ selected }}
                     >
@@ -905,6 +950,21 @@ export default function KitchenScreen() {
                       <Text style={[styles.subTabText, selected && styles.subTabTextActive]}>
                         {sub.label}
                       </Text>
+                      <View
+                        style={[
+                          styles.subMailBadge,
+                          selected ? styles.mailBadgeActive : styles.mailBadgeIdle,
+                        ]}
+                      >
+                        <Text
+                          style={[
+                            styles.subMailBadgeText,
+                            selected ? styles.mailBadgeTextActive : styles.mailBadgeTextIdle,
+                          ]}
+                        >
+                          {sub.count}
+                        </Text>
+                      </View>
                     </Pressable>
                   );
                 })}
@@ -1292,6 +1352,7 @@ const createStyles = (Theme: AppTheme) =>
     backgroundColor: Theme.teal,
     alignItems: 'center',
     justifyContent: 'center',
+    ...HoverShadow,
   },
   addTopBtnText: {
     color: '#FFFFFF',
@@ -1307,6 +1368,7 @@ const createStyles = (Theme: AppTheme) =>
     borderColor: Theme.border,
     alignItems: 'center',
     justifyContent: 'center',
+    ...SoftShadow,
   },
   guideBtnText: {
     color: Theme.teal,
@@ -1368,30 +1430,84 @@ const createStyles = (Theme: AppTheme) =>
   topTabsBar: {
     flexDirection: 'row',
     gap: 8,
+    paddingTop: 4,
   },
   topTabBtn: {
     flex: 1,
-    minHeight: 52,
-    borderRadius: 10,
+    position: 'relative',
+    minHeight: 56,
+    borderRadius: 12,
     backgroundColor: Theme.bgCard,
     borderWidth: 1,
     borderColor: Theme.border,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 6,
+    paddingTop: 10,
+    paddingBottom: 6,
     paddingHorizontal: 4,
+    gap: 2,
+    ...SoftShadow,
   },
   topTabBtnActive: {
     backgroundColor: Theme.teal,
     borderColor: Theme.teal,
+    ...HoverShadow,
   },
-  topTabCount: {
-    fontSize: 13,
-    fontWeight: '700',
+  mailBadge: {
+    position: 'absolute',
+    top: -6,
+    right: 6,
+    minWidth: 22,
+    height: 19,
+    borderRadius: 999,
+    paddingHorizontal: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1.5,
+    borderColor: '#FFFFFF',
+    ...SoftShadow,
+  },
+  mailBadgeIdle: {
+    backgroundColor: Theme.tealLight,
+  },
+  mailBadgeActive: {
+    backgroundColor: Theme.accentGold,
+  },
+  mailBadgeAlert: {
+    backgroundColor: Theme.danger,
+  },
+  mailBadgeText: {
+    fontSize: 10,
+    fontWeight: '800',
+  },
+  mailBadgeTextIdle: {
     color: Theme.teal,
   },
+  mailBadgeTextActive: {
+    color: '#FFFFFF',
+  },
+  mailBadgeTextAlert: {
+    color: '#FFFFFF',
+  },
+  subMailBadge: {
+    marginTop: -12,
+    marginLeft: -2,
+    minWidth: 20,
+    height: 18,
+    borderRadius: 999,
+    paddingHorizontal: 5,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1.5,
+    borderColor: '#FFFFFF',
+    ...SoftShadow,
+  },
+  subMailBadgeText: {
+    fontSize: 10,
+    fontWeight: '800',
+  },
   topTabLabel: {
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: '700',
     color: Theme.textMain,
   },
@@ -1404,29 +1520,26 @@ const createStyles = (Theme: AppTheme) =>
   subTabsBar: {
     flexDirection: 'row',
     backgroundColor: Theme.bgInput,
-    borderRadius: 10,
+    borderRadius: 12,
     padding: 4,
     gap: 6,
     borderWidth: 1,
     borderColor: Theme.border,
-  },
-  topTabIconRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
+    ...SoftShadow,
   },
   subTabBtn: {
     flex: 1,
     flexDirection: 'row',
-    minHeight: 40,
-    borderRadius: 8,
+    minHeight: 42,
+    borderRadius: 9,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 6,
+    gap: 5,
     paddingHorizontal: 8,
   },
   subTabBtnActive: {
     backgroundColor: Theme.teal,
+    ...HoverShadow,
   },
   subTabText: {
     fontSize: 14,
@@ -1483,6 +1596,7 @@ const createStyles = (Theme: AppTheme) =>
   customAddBtn: {
     borderRadius: 10,
     backgroundColor: Theme.teal,
+    ...HoverShadow,
   },
   customAddBtnText: {
     color: '#FFFFFF',
@@ -1499,6 +1613,7 @@ const createStyles = (Theme: AppTheme) =>
     borderColor: Theme.border,
     alignItems: 'center',
     justifyContent: 'center',
+    ...HoverShadow,
   },
   shareBtnText: {
     color: Theme.teal,
@@ -1555,6 +1670,7 @@ const createStyles = (Theme: AppTheme) =>
     justifyContent: 'center',
     paddingHorizontal: 16,
     marginTop: 4,
+    ...HoverShadow,
   },
   authPrimaryBtnText: {
     color: '#FFFFFF',
@@ -1571,6 +1687,7 @@ const createStyles = (Theme: AppTheme) =>
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 16,
+    ...SoftShadow,
   },
   authSecondaryBtnText: {
     color: Theme.teal,
@@ -1610,6 +1727,7 @@ const createStyles = (Theme: AppTheme) =>
     borderColor: Theme.border,
     padding: 12,
     gap: 10,
+    ...SoftShadow,
   },
   cardHeaderCol: {
     flex: 1,
@@ -1670,6 +1788,7 @@ const createStyles = (Theme: AppTheme) =>
     backgroundColor: Theme.bgInput,
     borderWidth: 1,
     borderColor: Theme.border,
+    ...SoftShadow,
   },
   stepperSymbol: {
     fontSize: 20,
@@ -1692,6 +1811,7 @@ const createStyles = (Theme: AppTheme) =>
     backgroundColor: Theme.tealLight,
     borderWidth: 1,
     borderColor: Theme.border,
+    ...SoftShadow,
   },
   cartEmoji: {
     fontSize: 18,
@@ -1701,6 +1821,7 @@ const createStyles = (Theme: AppTheme) =>
     backgroundColor: Theme.dangerBg,
     borderWidth: 1,
     borderColor: 'rgba(185, 28, 28, 0.28)',
+    ...SoftShadow,
   },
   deleteSymbol: {
     fontSize: 16,
@@ -1747,6 +1868,7 @@ const createStyles = (Theme: AppTheme) =>
     borderColor: Theme.border,
     alignItems: 'center',
     justifyContent: 'center',
+    ...SoftShadow,
   },
   moveBtnText: {
     fontSize: 13,
@@ -1763,6 +1885,7 @@ const createStyles = (Theme: AppTheme) =>
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 14,
+    ...SoftShadow,
   },
   resetCheckedText: {
     fontSize: 14,
@@ -1779,6 +1902,7 @@ const createStyles = (Theme: AppTheme) =>
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 12,
+    ...SoftShadow,
   },
   buyAlertBtn: {
     minHeight: 44,
@@ -1787,6 +1911,7 @@ const createStyles = (Theme: AppTheme) =>
     backgroundColor: Theme.teal,
     alignItems: 'center',
     justifyContent: 'center',
+    ...HoverShadow,
   },
   buyAlertBtnText: {
     color: '#FFFFFF',
@@ -1885,6 +2010,7 @@ const createStyles = (Theme: AppTheme) =>
     backgroundColor: Theme.bgInput,
     alignItems: 'center',
     justifyContent: 'center',
+    ...SoftShadow,
   },
   modalCancelText: {
     fontSize: 15,
@@ -1899,6 +2025,7 @@ const createStyles = (Theme: AppTheme) =>
     backgroundColor: Theme.teal,
     alignItems: 'center',
     justifyContent: 'center',
+    ...HoverShadow,
   },
   modalSaveText: {
     fontSize: 15,

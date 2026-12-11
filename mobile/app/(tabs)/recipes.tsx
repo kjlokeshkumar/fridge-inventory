@@ -16,7 +16,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
-import { type AppTheme, Fonts } from '@/constants/Theme';
+import { type AppTheme, Fonts, HoverShadow, SoftShadow } from '@/constants/Theme';
 import { AppIcon, type AppIconName } from '@/components/AppIcon';
 import { useMobileCopy } from '@/lib/i18n';
 import { StepOperationIcon } from '@/components/StepOperationIcon';
@@ -937,6 +937,7 @@ const createStyles = (Theme: AppTheme) =>
     borderColor: Theme.border,
     alignItems: 'center',
     justifyContent: 'center',
+    ...HoverShadow,
   },
   shuffleBtnText: {
     fontSize: 13,
@@ -1002,6 +1003,7 @@ const createStyles = (Theme: AppTheme) =>
     padding: 14,
     borderWidth: 1,
     borderColor: Theme.border,
+    ...SoftShadow,
   },
   cardPressed: {
     opacity: 0.8,
@@ -1071,6 +1073,7 @@ const createStyles = (Theme: AppTheme) =>
     borderWidth: 1,
     borderColor: Theme.border,
     justifyContent: 'center',
+    ...SoftShadow,
   },
   recipeRowTop: {
     flexDirection: 'row',
@@ -1121,6 +1124,7 @@ const createStyles = (Theme: AppTheme) =>
     backgroundColor: Theme.teal,
     alignItems: 'center',
     justifyContent: 'center',
+    ...HoverShadow,
   },
   primaryBtnText: {
     color: '#FFFFFF',
@@ -1163,6 +1167,7 @@ const createStyles = (Theme: AppTheme) =>
     backgroundColor: Theme.bgInput,
     alignItems: 'center',
     justifyContent: 'center',
+    ...SoftShadow,
   },
   closeBtnText: {
     fontSize: 18,

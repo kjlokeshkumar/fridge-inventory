@@ -16,7 +16,7 @@ import {
   View,
 } from 'react-native';
 
-import { type AppTheme, getAppTheme } from '@/constants/Theme';
+import { type AppTheme, getAppTheme, HoverShadow, SoftShadow } from '@/constants/Theme';
 import { type AppVibe, getAppVibe, setAppVibe } from '@/lib/i18n';
 import {
   type AuthUser,
@@ -468,6 +468,7 @@ const createStyles = (Theme: AppTheme) =>
     borderColor: Theme.border,
     padding: 16,
     gap: 12,
+    ...SoftShadow,
   },
   sectionLabel: {
     fontSize: 12,
@@ -598,11 +599,12 @@ const createStyles = (Theme: AppTheme) =>
   },
   primaryButton: {
     height: 44,
-    borderRadius: 8,
+    borderRadius: 10,
     backgroundColor: Theme.teal,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 4,
+    ...HoverShadow,
   },
   primaryButtonText: {
     fontSize: 15,
@@ -635,12 +637,13 @@ const createStyles = (Theme: AppTheme) =>
   },
   doneButton: {
     height: 44,
-    borderRadius: 8,
+    borderRadius: 10,
     borderWidth: 1.5,
     borderColor: Theme.border,
     backgroundColor: Theme.bgCard,
     alignItems: 'center',
     justifyContent: 'center',
+    ...SoftShadow,
   },
   doneButtonText: {
     fontSize: 15,
@@ -648,6 +651,7 @@ const createStyles = (Theme: AppTheme) =>
     color: Theme.textMain,
   },
   pressed: {
-    opacity: 0.75,
+    opacity: 0.85,
+    transform: [{ scale: 0.97 }],
   },
 });
