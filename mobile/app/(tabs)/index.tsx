@@ -17,7 +17,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router, useFocusEffect } from 'expo-router';
-import { type AppTheme, HoverShadow, SoftShadow } from '@/constants/Theme';
+import { type AppTheme, Fonts, HoverShadow, SoftShadow } from '@/constants/Theme';
 import { AppIcon, ProfileBadge } from '@/components/AppIcon';
 import { useMobileCopy } from '@/lib/i18n';
 import {
@@ -1342,7 +1342,8 @@ const createStyles = (Theme: AppTheme) =>
   },
   screenTitle: {
     fontSize: 24,
-    fontWeight: '800',
+    fontFamily: Fonts.headingBold,
+    letterSpacing: 0.3,
     color: Theme.textMain,
   },
   addTopBtn: {
@@ -1356,8 +1357,8 @@ const createStyles = (Theme: AppTheme) =>
   },
   addTopBtnText: {
     color: '#FFFFFF',
-    fontSize: 15,
-    fontWeight: '700',
+    fontSize: 16,
+    fontFamily: Fonts.bold,
   },
   guideBtn: {
     minHeight: 38,
@@ -1735,7 +1736,7 @@ const createStyles = (Theme: AppTheme) =>
   },
   itemTitle: {
     fontSize: 17,
-    fontWeight: '700',
+    fontFamily: Fonts.bold,
     color: Theme.textMain,
   },
   expiryPill: {
@@ -1959,8 +1960,9 @@ const createStyles = (Theme: AppTheme) =>
     gap: 12,
   },
   modalTitle: {
-    fontSize: 20,
-    fontWeight: '800',
+    fontSize: 23,
+    fontFamily: Fonts.heading,
+    letterSpacing: 0.2,
     color: Theme.textMain,
   },
   modalLabel: {

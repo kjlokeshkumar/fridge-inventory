@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { useRouter } from 'expo-router';
-import { type AppTheme, HoverShadow, SoftShadow } from '@/constants/Theme';
+import { type AppTheme, Fonts, HoverShadow, SoftShadow } from '@/constants/Theme';
 import { AppIcon, type AppIconName } from '@/components/AppIcon';
 import { useMobileCopy } from '@/lib/i18n';
 import {
@@ -455,13 +455,15 @@ const createStyles = (Theme: AppTheme) =>
     gap: 4,
   },
   title: {
-    fontSize: 22,
-    fontWeight: '700',
+    fontSize: 24,
+    fontFamily: Fonts.headingBold,
+    letterSpacing: 0.3,
     color: Theme.textMain,
   },
   subtitle: {
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 16,
+    fontFamily: Fonts.regular,
+    lineHeight: 22,
     color: Theme.textMuted,
   },
   segmentedBar: {

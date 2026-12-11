@@ -16,7 +16,7 @@ import {
   View,
 } from 'react-native';
 
-import { type AppTheme, getAppTheme, HoverShadow, SoftShadow } from '@/constants/Theme';
+import { type AppTheme, Fonts, getAppTheme, HoverShadow, SoftShadow } from '@/constants/Theme';
 import { type AppVibe, getAppVibe, setAppVibe } from '@/lib/i18n';
 import {
   type AuthUser,
@@ -471,14 +471,15 @@ const createStyles = (Theme: AppTheme) =>
     ...SoftShadow,
   },
   sectionLabel: {
-    fontSize: 12,
-    fontWeight: '700',
-    letterSpacing: 0.8,
-    color: Theme.textMuted,
+    fontSize: 22,
+    fontFamily: Fonts.heading,
+    letterSpacing: 0.4,
+    color: Theme.textMain,
   },
   cardSubtitle: {
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 16,
+    fontFamily: Fonts.regular,
+    lineHeight: 22,
     color: Theme.textMuted,
   },
   segmentedRow: {

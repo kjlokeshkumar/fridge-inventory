@@ -20,8 +20,8 @@ function BrandHeaderTitle({ theme, isMadurai }: { theme: AppTheme; isMadurai: bo
         }}
         resizeMode="cover"
       />
-      <Text style={{ fontSize: 18, fontFamily: Fonts.bold, color: theme.textMain }}>
-        Sourashtra <Text style={{ color: theme.teal, fontFamily: Fonts.bold }}>Chef</Text>
+      <Text style={{ fontSize: 23, fontFamily: Fonts.headingBold, letterSpacing: 0.3, color: theme.textMain }}>
+        Sourashtra <Text style={{ color: theme.teal, fontFamily: Fonts.headingBold }}>Chef</Text>
       </Text>
       {isMadurai && (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 3, marginLeft: 2 }}>

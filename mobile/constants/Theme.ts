@@ -87,10 +87,12 @@ export function getAppTheme(vibe: AppVibe): AppTheme {
 }
 
 export const Fonts = {
-  regular: 'PlusJakartaSans_400Regular',
-  medium: 'PlusJakartaSans_500Medium',
-  semibold: 'PlusJakartaSans_600SemiBold',
-  bold: 'PlusJakartaSans_700Bold',
+  regular: 'NunitoSans_400Regular',
+  medium: 'NunitoSans_600SemiBold',
+  semibold: 'NunitoSans_600SemiBold',
+  bold: 'NunitoSans_700Bold',
+  heading: 'BarlowCondensed_700Bold',
+  headingBold: 'BarlowCondensed_800ExtraBold',
 } as const;
 
 export const HoverShadow = {

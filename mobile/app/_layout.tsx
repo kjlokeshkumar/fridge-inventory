@@ -1,4 +1,13 @@
 import {
+  BarlowCondensed_700Bold,
+  BarlowCondensed_800ExtraBold,
+} from '@expo-google-fonts/barlow-condensed';
+import {
+  NunitoSans_400Regular,
+  NunitoSans_600SemiBold,
+  NunitoSans_700Bold,
+} from '@expo-google-fonts/nunito-sans';
+import {
   PlusJakartaSans_400Regular,
   PlusJakartaSans_500Medium,
   PlusJakartaSans_600SemiBold,
@@ -32,6 +41,11 @@ export default function RootLayout() {
   const { theme } = useMobileCopy();
   const [loaded, error] = useFonts({
     SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
+    BarlowCondensed_700Bold,
+    BarlowCondensed_800ExtraBold,
+    NunitoSans_400Regular,
+    NunitoSans_600SemiBold,
+    NunitoSans_700Bold,
     PlusJakartaSans_400Regular,
     PlusJakartaSans_500Medium,
     PlusJakartaSans_600SemiBold,
@@ -51,10 +65,10 @@ export default function RootLayout() {
         border: theme.border,
       },
       fonts: {
-        regular: { fontFamily: 'PlusJakartaSans_400Regular', fontWeight: '400' as const },
-        medium: { fontFamily: 'PlusJakartaSans_500Medium', fontWeight: '500' as const },
-        bold: { fontFamily: 'PlusJakartaSans_700Bold', fontWeight: '700' as const },
-        heavy: { fontFamily: 'PlusJakartaSans_700Bold', fontWeight: '700' as const },
+        regular: { fontFamily: 'NunitoSans_400Regular', fontWeight: '400' as const },
+        medium: { fontFamily: 'NunitoSans_600SemiBold', fontWeight: '600' as const },
+        bold: { fontFamily: 'NunitoSans_700Bold', fontWeight: '700' as const },
+        heavy: { fontFamily: 'BarlowCondensed_800ExtraBold', fontWeight: '800' as const },
       },
     }),
     [theme]

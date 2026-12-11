@@ -1083,8 +1083,8 @@ const createStyles = (Theme: AppTheme) =>
   },
   recipeTitle: {
     flex: 1,
-    fontSize: 15,
-    fontWeight: '600',
+    fontSize: 16,
+    fontFamily: Fonts.bold,
     color: Theme.textMain,
   },
   dietTag: {
@@ -1156,8 +1156,9 @@ const createStyles = (Theme: AppTheme) =>
     marginBottom: 2,
   },
   modalTitle: {
-    fontSize: 18,
-    fontWeight: '700',
+    fontSize: 23,
+    fontFamily: Fonts.headingBold,
+    letterSpacing: 0.2,
     color: Theme.textMain,
   },
   closeBtn: {
