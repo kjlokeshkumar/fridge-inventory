@@ -67,7 +67,10 @@
     },
     "owner": "kjlokeshkumar",
     "updates": {
-      "url": "https://u.expo.dev/8167e20e-79c2-4a5f-98bf-9f7a842ac994"
+      "url": "https://u.expo.dev/8167e20e-79c2-4a5f-98bf-9f7a842ac994",
+      "requestHeaders": {
+        "expo-channel-name": "production"
+      }
     }
   }
 }
