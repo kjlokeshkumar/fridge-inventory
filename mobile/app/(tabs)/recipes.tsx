@@ -426,11 +426,13 @@ export default function RecipesScreen() {
                         disabled={!canOpen}
                         onPress={() => openSlotModal(label, slot, 'primary')}
                       >
-                        <Image
-                          source={{ uri: getRecipeImageUri(slot?.primaryRecipe || { title: mainTitle }) }}
-                          style={styles.slotThumb}
-                          resizeMode="cover"
-                        />
+                        <View style={styles.slotThumbWrap}>
+                          <Image
+                            source={{ uri: getRecipeImageUri(slot?.primaryRecipe || { title: mainTitle }) }}
+                            style={styles.slotThumb}
+                            resizeMode="cover"
+                          />
+                        </View>
                         <Text style={styles.mainDishText} numberOfLines={2}>
                           🍽️ {mainTitle}
                         </Text>
@@ -453,11 +455,13 @@ export default function RecipesScreen() {
                           }
                         >
                           {slot?.secondaryRecipe ? (
-                            <Image
-                              source={{ uri: getRecipeImageUri(slot.secondaryRecipe) }}
-                              style={styles.slotThumb}
-                              resizeMode="cover"
-                            />
+                            <View style={styles.slotThumbWrap}>
+                              <Image
+                                source={{ uri: getRecipeImageUri(slot.secondaryRecipe) }}
+                                style={styles.slotThumb}
+                                resizeMode="cover"
+                              />
+                            </View>
                           ) : null}
                           <Text style={styles.sideDishText} numberOfLines={2}>
                             <Text style={styles.sideDishPrefix}>+ Paired with: </Text>
@@ -521,11 +525,13 @@ export default function RecipesScreen() {
                   ]}
                   onPress={() => openRecipeModal(item)}
                 >
-                  <Image
-                    source={{ uri: getRecipeImageUri(item) }}
-                    style={styles.recipeThumb}
-                    resizeMode="cover"
-                  />
+                  <View style={styles.recipeThumbWrap}>
+                    <Image
+                      source={{ uri: getRecipeImageUri(item) }}
+                      style={styles.recipeThumb}
+                      resizeMode="cover"
+                    />
+                  </View>
                   <View style={styles.recipeRowTop}>
                     <Text style={styles.recipeTitle} numberOfLines={2}>
                       {formatRecipeTitle(item.title)}
@@ -612,11 +618,13 @@ export default function RecipesScreen() {
 
             {activeModalRecipe ? (
               <ScrollView contentContainerStyle={styles.modalScroll}>
-                <Image
-                  source={{ uri: getRecipeImageUri(activeModalRecipe) }}
-                  style={styles.modalHeroImage}
-                  resizeMode="cover"
-                />
+                <View style={styles.modalHeroWrap}>
+                  <Image
+                    source={{ uri: getRecipeImageUri(activeModalRecipe) }}
+                    style={styles.modalHeroImage}
+                    resizeMode="cover"
+                  />
+                </View>
 
                 {/* Time & Meta Pills */}
                 <View style={styles.metaBadgesRow}>
@@ -1278,25 +1286,55 @@ const createStyles = (Theme: AppTheme) =>
     marginTop: 8,
     lineHeight: 17,
   },
+  slotThumbWrap: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    padding: 2,
+    backgroundColor: Theme.bgCard,
+    borderWidth: 1,
+    borderColor: Theme.border,
+    ...SoftShadow,
+  },
   slotThumb: {
-    width: 52,
-    height: 52,
-    borderRadius: 8,
-    backgroundColor: Theme.bgStrip,
+    width: '100%',
+    height: '100%',
+    borderRadius: 26,
+    backgroundColor: Theme.bgCard,
+  },
+  recipeThumbWrap: {
+    width: '100%',
+    height: 158,
+    borderRadius: 18,
+    padding: 4,
+    marginBottom: 10,
+    backgroundColor: Theme.bgCard,
+    borderWidth: 1,
+    borderColor: Theme.border,
+    ...SoftShadow,
   },
   recipeThumb: {
     width: '100%',
-    height: 150,
-    borderRadius: 10,
+    height: '100%',
+    borderRadius: 14,
+    backgroundColor: Theme.bgCard,
+  },
+  modalHeroWrap: {
+    width: '100%',
+    height: 176,
+    borderRadius: 20,
+    padding: 4,
     marginBottom: 10,
-    backgroundColor: Theme.bgStrip,
+    backgroundColor: Theme.bgCard,
+    borderWidth: 1,
+    borderColor: Theme.border,
+    ...HoverShadow,
   },
   modalHeroImage: {
     width: '100%',
-    height: 165,
-    borderRadius: 12,
-    marginBottom: 10,
-    backgroundColor: Theme.bgStrip,
+    height: '100%',
+    borderRadius: 16,
+    backgroundColor: Theme.bgCard,
   },
   sectionTitle: {
     fontSize: 16,
