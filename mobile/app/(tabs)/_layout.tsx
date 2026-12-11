@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppIcon, ProfileBadge } from '@/components/AppIcon';
 import { Fonts, Theme } from '@/constants/Theme';
+import { useMobileCopy } from '@/lib/i18n';
 
 function BrandHeaderTitle() {
   return (
@@ -23,6 +24,7 @@ function BrandHeaderTitle() {
 export default function TabLayout() {
   const insets = useSafeAreaInsets();
   const bottomPad = Math.max(insets.bottom, 12) + 8;
+  const { copy } = useMobileCopy();
 
   return (
     <Tabs
@@ -68,7 +70,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Kitchen',
+          title: copy.tabKitchen,
           tabBarIcon: ({ focused }) => (
             <View
               style={{
@@ -85,7 +87,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="scan"
         options={{
-          title: 'Scan',
+          title: copy.tabScan,
           tabBarIcon: ({ focused }) => (
             <View
               style={{
@@ -102,7 +104,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="recipes"
         options={{
-          title: 'Recipes',
+          title: copy.tabRecipes,
           tabBarIcon: ({ focused }) => (
             <View
               style={{

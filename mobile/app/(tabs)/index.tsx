@@ -19,6 +19,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router, useFocusEffect } from 'expo-router';
 import { Theme } from '@/constants/Theme';
 import { AppIcon, ProfileBadge } from '@/components/AppIcon';
+import { useMobileCopy } from '@/lib/i18n';
 import {
   addInventoryItem,
   ApiError,
@@ -143,6 +144,7 @@ function getExpiryMeta(
 }
 
 export default function KitchenScreen() {
+  const { lang, copy } = useMobileCopy();
   const [activeTab, setActiveTab] = useState<TopTab>('available');
   const [availableSubTab, setAvailableSubTab] = useState<StorageSubTab>('fridge');
   const [toBuySubTab, setToBuySubTab] = useState<StorageSubTab>('fridge');
@@ -279,7 +281,7 @@ export default function KitchenScreen() {
   useFocusEffect(
     useCallback(() => {
       void loadData(false);
-    }, [loadData])
+    }, [loadData, lang])
   );
 
   const inStockCount = useMemo(
@@ -707,7 +709,7 @@ export default function KitchenScreen() {
           </Text>
           {item.quantity ? (
             <Text style={styles.toBuyQtyText} numberOfLines={1}>
-              Need: {item.quantity}
+              {copy.needPrefix} {item.quantity}
             </Text>
           ) : null}
         </View>
@@ -719,7 +721,7 @@ export default function KitchenScreen() {
           accessibilityLabel={`Move ${item.name} to ${target === 'pantry' ? 'Pantry' : 'Fridge'}`}
         >
           <Text style={styles.moveBtnText}>
-            {target === 'pantry' ? '→ Pantry' : '→ Fridge'}
+            {target === 'pantry' ? copy.toPantry : copy.toFridge}
           </Text>
         </Pressable>
 
@@ -777,7 +779,7 @@ export default function KitchenScreen() {
               style={({ pressed }) => [styles.guideBtn, pressed && styles.pressed]}
               accessibilityLabel="How Kitchen works"
             >
-              <Text style={styles.guideBtnText}>? How it works</Text>
+              <Text style={styles.guideBtnText}>{copy.howItWorks}</Text>
             </Pressable>
             <View style={styles.flexOne} />
             {activeTab === 'available' && !authRequired && (
@@ -786,7 +788,7 @@ export default function KitchenScreen() {
                 style={({ pressed }) => [styles.addTopBtn, pressed && styles.pressed]}
                 accessibilityLabel="Add inventory item"
               >
-                <Text style={styles.addTopBtnText}>+ Add</Text>
+                <Text style={styles.addTopBtnText}>{copy.addBtn}</Text>
               </Pressable>
             )}
           </View>
@@ -794,9 +796,9 @@ export default function KitchenScreen() {
           <View style={styles.topTabsBar} accessibilityRole="tablist">
             {(
               [
-                { id: 'available', icon: 'available', label: 'Available', count: `${inStockCount}/${inventory.length}` },
-                { id: 'toBuy', icon: 'toBuy', label: 'To Buy', count: `${checkedToBuyCount}/${activeToBuyItems.length}` },
-                { id: 'alerts', icon: 'alerts', label: 'Alerts', count: `${alertItems.length}` },
+                { id: 'available', icon: 'available', label: copy.available, count: `${inStockCount}/${inventory.length}` },
+                { id: 'toBuy', icon: 'toBuy', label: copy.toBuy, count: `${checkedToBuyCount}/${activeToBuyItems.length}` },
+                { id: 'alerts', icon: 'alerts', label: copy.alerts, count: `${alertItems.length}` },
               ] as const
             ).map((tab) => {
               const selected = activeTab === tab.id;
@@ -827,8 +829,8 @@ export default function KitchenScreen() {
               <View style={styles.subTabsBar} accessibilityRole="tablist">
                 {(
                   [
-                    { id: 'fridge', icon: 'fridge', label: `Fridge (${fridgeItems.length})` },
-                    { id: 'pantry', icon: 'pantry', label: `Pantry (${pantryItems.length})` },
+                    { id: 'fridge', icon: 'fridge', label: `${copy.fridge} (${fridgeItems.length})` },
+                    { id: 'pantry', icon: 'pantry', label: `${copy.pantry} (${pantryItems.length})` },
                   ] as const
                 ).map((sub) => {
                   const selected = availableSubTab === sub.id;
@@ -853,7 +855,7 @@ export default function KitchenScreen() {
                 <TextInput
                   value={searchQuery}
                   onChangeText={setSearchQuery}
-                  placeholder={`Search ${availableSubTab === 'pantry' ? 'pantry' : 'fridge'} items...`}
+                  placeholder={availableSubTab === 'pantry' ? copy.searchPantry : copy.searchFridge}
                   placeholderTextColor={Theme.textMuted}
                   style={styles.searchInput}
                   returnKeyType="search"
@@ -877,8 +879,8 @@ export default function KitchenScreen() {
               <View style={styles.subTabsBar} accessibilityRole="tablist">
                 {(
                   [
-                    { id: 'fridge', icon: 'fridge', label: `Fridge (${toBuyFridgeCount})` },
-                    { id: 'pantry', icon: 'pantry', label: `Pantry (${toBuyPantryCount})` },
+                    { id: 'fridge', icon: 'fridge', label: `${copy.fridge} (${toBuyFridgeCount})` },
+                    { id: 'pantry', icon: 'pantry', label: `${copy.pantry} (${toBuyPantryCount})` },
                   ] as const
                 ).map((sub) => {
                   const selected = toBuySubTab === sub.id;
@@ -903,7 +905,7 @@ export default function KitchenScreen() {
                 <TextInput
                   value={customInput}
                   onChangeText={setCustomInput}
-                  placeholder={`Add ${toBuySubTab === 'pantry' ? 'pantry' : 'fridge'} item...`}
+                  placeholder={toBuySubTab === 'pantry' ? copy.addPantryPlaceholder : copy.addFridgePlaceholder}
                   placeholderTextColor={Theme.textMuted}
                   style={styles.customInput}
                   returnKeyType="done"
@@ -927,11 +929,11 @@ export default function KitchenScreen() {
                   style={({ pressed }) => [styles.shareBtn, pressed && styles.pressed]}
                   accessibilityLabel="Share shopping list"
                 >
-                  <Text style={styles.shareBtnText}>Share</Text>
+                  <Text style={styles.shareBtnText}>{copy.share}</Text>
                 </Pressable>
               </View>
               <Text style={styles.toBuyFormulaHint}>
-                Auto-calculated: 7-Day Meal Plan − Available Inventory
+                {copy.toBuyFormula}
               </Text>
             </View>
           )}
@@ -999,13 +1001,13 @@ export default function KitchenScreen() {
                   {searchQuery.trim()
                     ? 'No matching items'
                     : availableSubTab === 'pantry'
-                      ? 'Pantry is empty'
-                      : 'Fridge is empty'}
+                      ? copy.emptyPantryTitle
+                      : copy.emptyFridgeTitle}
                 </Text>
                 <Text style={styles.emptySubtitle}>
                   {searchQuery.trim()
                     ? 'Try another search term.'
-                    : 'Tap + Add above to stock items.'}
+                    : copy.emptyStockHint}
                 </Text>
               </View>
             }
@@ -1040,11 +1042,11 @@ export default function KitchenScreen() {
               <View style={styles.emptyCard}>
                 <Text style={styles.emptyTitle}>
                   {checkedToBuyCount > 0 && uncheckedToBuyItems.length === 0
-                    ? 'All items bought!'
-                    : `No ${toBuySubTab === 'pantry' ? 'pantry' : 'fridge'} items to buy`}
+                    ? copy.allBoughtTitle
+                    : copy.noToBuyTitle}
                 </Text>
                 <Text style={styles.emptySubtitle}>
-                  Items missing from your 7-day meal plan appear here automatically, or add one above.
+                  {copy.noToBuyHint}
                 </Text>
               </View>
             }
@@ -1064,9 +1066,9 @@ export default function KitchenScreen() {
             }
             ListEmptyComponent={
               <View style={styles.emptyCard}>
-                <Text style={styles.emptyTitle}>No kitchen alerts</Text>
+                <Text style={styles.emptyTitle}>{copy.noAlertsTitle}</Text>
                 <Text style={styles.emptySubtitle}>
-                  Expired or out-of-stock items will appear here.
+                  {copy.noAlertsHint}
                 </Text>
               </View>
             }
@@ -1188,9 +1190,9 @@ export default function KitchenScreen() {
         >
           <View style={styles.modalBackdrop}>
             <View style={styles.guideCard}>
-              <Text style={styles.modalTitle}>How Sourashtra Kitchen Works</Text>
+              <Text style={styles.modalTitle}>{copy.guideTitle}</Text>
               <Text style={styles.guideSubtitle}>
-                Everything stays in sync automatically in 3 simple steps:
+                {copy.guideSub}
               </Text>
 
               <View style={styles.guideStepRow}>
@@ -1198,9 +1200,9 @@ export default function KitchenScreen() {
                   <AppIcon name="available" size={26} />
                 </View>
                 <View style={styles.guideStepBody}>
-                  <Text style={styles.guideStepTitle}>1. Available (Fridge &amp; Pantry)</Text>
+                  <Text style={styles.guideStepTitle}>{copy.guideStep1Title}</Text>
                   <Text style={styles.guideStepDesc}>
-                    Use the Scan tab to snap your groceries or tap + Add to track what you already have.
+                    {copy.guideStep1Desc}
                   </Text>
                 </View>
               </View>
@@ -1210,9 +1212,9 @@ export default function KitchenScreen() {
                   <AppIcon name="toBuy" size={26} />
                 </View>
                 <View style={styles.guideStepBody}>
-                  <Text style={styles.guideStepTitle}>2. To Buy (Auto-Calculated)</Text>
+                  <Text style={styles.guideStepTitle}>{copy.guideStep2Title}</Text>
                   <Text style={styles.guideStepDesc}>
-                    7-Day Meal Plan − Available = To Buy. Missing ingredients appear here automatically; tap → Fridge or → Pantry as you shop.
+                    {copy.guideStep2Desc}
                   </Text>
                 </View>
               </View>
@@ -1222,9 +1224,9 @@ export default function KitchenScreen() {
                   <AppIcon name="alerts" size={26} />
                 </View>
                 <View style={styles.guideStepBody}>
-                  <Text style={styles.guideStepTitle}>3. Alerts (Expiring &amp; Low)</Text>
+                  <Text style={styles.guideStepTitle}>{copy.guideStep3Title}</Text>
                   <Text style={styles.guideStepDesc}>
-                    Expired or out-of-stock items show up here so you can add them to To Buy with one tap.
+                    {copy.guideStep3Desc}
                   </Text>
                 </View>
               </View>
@@ -1236,7 +1238,7 @@ export default function KitchenScreen() {
                 }}
                 style={({ pressed }) => [styles.authPrimaryBtn, pressed && styles.pressed]}
               >
-                <Text style={styles.authPrimaryBtnText}>Got it</Text>
+                <Text style={styles.authPrimaryBtnText}>{copy.gotIt}</Text>
               </Pressable>
             </View>
           </View>

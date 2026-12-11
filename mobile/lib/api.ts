@@ -1,5 +1,6 @@
 import Constants from 'expo-constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { notifyAppPrefsChanged } from './i18n';
 
 export const API_BASE_URL: string =
   (Constants.expoConfig?.extra?.apiBaseUrl as string | undefined) ||
@@ -99,6 +100,7 @@ export const getLanguage = async (): Promise<'English' | 'Tamil'> => {
 
 export const setLanguage = async (lang: 'English' | 'Tamil') => {
   await AsyncStorage.setItem('appLanguage', lang);
+  notifyAppPrefsChanged();
 };
 
 export const fetchSession = () =>

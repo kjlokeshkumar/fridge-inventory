@@ -13,6 +13,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { useRouter } from 'expo-router';
 import { Theme } from '@/constants/Theme';
 import { AppIcon, type AppIconName } from '@/components/AppIcon';
+import { useMobileCopy } from '@/lib/i18n';
 import {
   analyzeImageFile,
   deleteInventoryItem,
@@ -47,6 +48,7 @@ const TARGET_OPTIONS: ReadonlyArray<{ id: ScanTarget; icon: AppIconName; label: 
 
 export default function ScanScreen() {
   const router = useRouter();
+  const { copy } = useMobileCopy();
   const [scanTarget, setScanTarget] = useState<ScanTarget>('auto');
   const [photo, setPhoto] = useState<SelectedPhoto | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -287,7 +289,7 @@ export default function ScanScreen() {
             ]}
           >
             <AppIcon name="scan" size={22} />
-            <Text style={styles.primaryActionText}>Take Photo</Text>
+            <Text style={styles.primaryActionText}>{copy.takePhoto}</Text>
           </Pressable>
 
           <Pressable
@@ -299,7 +301,7 @@ export default function ScanScreen() {
               pressed && styles.pressed,
             ]}
           >
-            <Text style={styles.secondaryActionText}>🖼️ Choose from Library</Text>
+            <Text style={styles.secondaryActionText}>🖼️ {copy.chooseLibrary}</Text>
           </Pressable>
         </View>
       )}
@@ -320,10 +322,10 @@ export default function ScanScreen() {
               {isAnalyzing ? (
                 <View style={styles.spinnerRow}>
                   <ActivityIndicator color="#FFFFFF" size="small" />
-                  <Text style={styles.analyzeBtnText}>Analyzing Photo...</Text>
+                  <Text style={styles.analyzeBtnText}>{copy.analyzingPhoto}</Text>
                 </View>
               ) : (
-                <Text style={styles.analyzeBtnText}>✨ Analyze Photo</Text>
+                <Text style={styles.analyzeBtnText}>✨ {copy.analyzePhoto}</Text>
               )}
             </Pressable>
 
@@ -332,7 +334,7 @@ export default function ScanScreen() {
                 onPress={() => setPhoto(null)}
                 style={({ pressed }) => [styles.clearBtn, pressed && styles.pressed]}
               >
-                <Text style={styles.clearBtnText}>Clear Photo</Text>
+                <Text style={styles.clearBtnText}>{copy.clearPhoto}</Text>
               </Pressable>
             )}
           </View>

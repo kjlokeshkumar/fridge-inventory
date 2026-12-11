@@ -16,6 +16,7 @@ import {
 } from 'react-native';
 
 import { Theme } from '@/constants/Theme';
+import { type AppVibe, getAppVibe, setAppVibe } from '@/lib/i18n';
 import {
   type AuthUser,
   API_BASE_URL,
@@ -48,6 +49,7 @@ export default function ModalScreen() {
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<AuthUser | null>(null);
   const [language, setLanguageState] = useState<LanguageOption>('English');
+  const [vibe, setVibeState] = useState<AppVibe>('classic');
   const [submitting, setSubmitting] = useState(false);
   const [appleAuthAvailable, setAppleAuthAvailable] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -102,8 +104,9 @@ export default function ModalScreen() {
     let active = true;
 
     async function loadInitialState() {
-      const [langResult, sessionResult] = await Promise.allSettled([
+      const [langResult, vibeResult, sessionResult] = await Promise.allSettled([
         getLanguage(),
+        getAppVibe(),
         fetchSession(),
       ]);
 
@@ -111,6 +114,10 @@ export default function ModalScreen() {
 
       if (langResult.status === 'fulfilled') {
         setLanguageState(langResult.value);
+      }
+
+      if (vibeResult.status === 'fulfilled') {
+        setVibeState(vibeResult.value);
       }
 
       if (sessionResult.status === 'fulfilled' && sessionResult.value.success) {
@@ -134,6 +141,21 @@ export default function ModalScreen() {
       setNotice(`Language set to ${next}.`);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to save language.');
+    }
+  }
+
+  async function handleSelectVibe(next: AppVibe) {
+    setError(null);
+    setVibeState(next);
+    try {
+      await setAppVibe(next);
+      setNotice(
+        next === 'madurai'
+          ? 'Theme set to Madurai Comedy Vibes!'
+          : 'Theme set to Classic 3D.',
+      );
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to save theme.');
     }
   }
 
@@ -291,6 +313,41 @@ export default function ModalScreen() {
                       selected && styles.segmentTextActive,
                     ]}>
                     {option === 'Tamil' ? 'தமிழ் (Tamil)' : 'English'}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.sectionLabel}>APP THEME / VIBE</Text>
+          <Text style={styles.cardSubtitle}>
+            Choose Classic 3D or playful Madurai Comedy Vibes captions.
+          </Text>
+          <View style={styles.segmentedRow}>
+            {(
+              [
+                { id: 'classic', label: 'Classic 3D' },
+                { id: 'madurai', label: 'Madurai Comedy' },
+              ] as const
+            ).map((option) => {
+              const selected = vibe === option.id;
+              return (
+                <Pressable
+                  key={option.id}
+                  onPress={() => handleSelectVibe(option.id)}
+                  style={({ pressed }) => [
+                    styles.segmentButton,
+                    selected && styles.segmentButtonActive,
+                    pressed && styles.pressed,
+                  ]}>
+                  <Text
+                    style={[
+                      styles.segmentText,
+                      selected && styles.segmentTextActive,
+                    ]}>
+                    {option.label}
                   </Text>
                 </Pressable>
               );

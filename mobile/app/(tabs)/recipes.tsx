@@ -18,6 +18,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { Fonts, Theme } from '@/constants/Theme';
 import { AppIcon, type AppIconName } from '@/components/AppIcon';
+import { useMobileCopy } from '@/lib/i18n';
 import { StepOperationIcon } from '@/components/StepOperationIcon';
 import { getIngredientImageUri, getRecipeImageUri } from '@/lib/recipeImages';
 import {
@@ -126,6 +127,7 @@ function getUniqueStepOperations(steps: string[]): { icon: string; label: string
 }
 
 export default function RecipesScreen() {
+  const { lang, copy } = useMobileCopy();
   const [activeTab, setActiveTab] = useState<TopTab>('plan');
   const [dietMode, setDietMode] = useState<DietMode>('both');
   const [seed, setSeed] = useState(0);
@@ -183,7 +185,7 @@ export default function RecipesScreen() {
   useEffect(() => {
     if (!prefsHydrated) return;
     void loadData(seed);
-  }, [loadData, seed, prefsHydrated]);
+  }, [loadData, seed, prefsHydrated, lang]);
 
   const weeklyPlan = useMemo(() => {
     if (apiWeeklyPlan && apiWeeklyPlan.length === 7 && dietMode === 'both') {
@@ -263,7 +265,7 @@ export default function RecipesScreen() {
                   activeTab === 'plan' && styles.segmentTextActive,
                 ]}
               >
-                📅 7-Day Plan
+                📅 {copy.planTab}
               </Text>
             </Pressable>
             <Pressable
@@ -276,7 +278,7 @@ export default function RecipesScreen() {
                   activeTab === 'recipes' && styles.segmentTextActive,
                 ]}
               >
-                🍳 Recipes
+                🍳 {copy.recipesTab}
               </Text>
             </Pressable>
           </View>
@@ -311,9 +313,9 @@ export default function RecipesScreen() {
               <View style={styles.dietRow}>
                 {(
                   [
-                    { key: 'veg', icon: 'veg', label: 'Veg' },
-                    { key: 'nonveg', icon: 'nonveg', label: 'Non-Veg' },
-                    { key: 'both', icon: 'bothDiet', label: 'Both' },
+                    { key: 'veg', icon: 'veg', label: copy.veg },
+                    { key: 'nonveg', icon: 'nonveg', label: copy.nonVeg },
+                    { key: 'both', icon: 'bothDiet', label: copy.both },
                   ] as const
                 ).map((item) => {
                   const selected = dietMode === item.key;
@@ -341,7 +343,7 @@ export default function RecipesScreen() {
                 style={styles.shuffleBtn}
                 onPress={() => setSeed((prev) => prev + 1)}
               >
-                <Text style={styles.shuffleBtnText}>🔀 Shuffle</Text>
+                <Text style={styles.shuffleBtnText}>🔀 {copy.shuffle}</Text>
               </Pressable>
             </View>
 
@@ -352,8 +354,9 @@ export default function RecipesScreen() {
             >
               <AppIcon name="toBuy" size={18} />
               <Text style={styles.toBuySyncText}>
-                Missing ingredients from this 7-day plan auto-fill{' '}
-                <Text style={styles.toBuySyncBold}>Kitchen → To Buy</Text> based on your Available inventory.
+                {copy.toBuySyncPrefix}
+                <Text style={styles.toBuySyncBold}>{copy.toBuySyncLink}</Text>
+                {copy.toBuySyncSuffix}
               </Text>
             </Pressable>
 
@@ -395,6 +398,14 @@ export default function RecipesScreen() {
                   const sideTitle = formatRecipeTitle(
                     slot?.pairedWithTitle || slot?.secondaryRecipe?.title
                   );
+                  const slotDisplayLabel =
+                    key === 'breakfast'
+                      ? copy.breakfast
+                      : key === 'lunch'
+                        ? copy.lunch
+                        : key === 'eveningSnack'
+                          ? copy.eveningSnacks
+                          : copy.dinner;
                   const canOpen = Boolean(slot?.primaryRecipe);
 
                   return (
@@ -402,7 +413,7 @@ export default function RecipesScreen() {
                       <View style={styles.slotHeader}>
                         <View style={styles.slotLabelRow}>
                           <AppIcon name={icon} size={18} />
-                          <Text style={styles.slotLabel}>{label}</Text>
+                          <Text style={styles.slotLabel}>{slotDisplayLabel}</Text>
                         </View>
                       </View>
 
@@ -472,11 +483,11 @@ export default function RecipesScreen() {
           <View style={styles.flex}>
             {/* Native Search Bar */}
             <View style={styles.searchWrap}>
-              <TextInput
+                <TextInput
                 style={styles.searchInput}
                 value={searchQuery}
                 onChangeText={setSearchQuery}
-                placeholder="Search recipes by dish or category…"
+                placeholder={copy.searchRecipes}
                 placeholderTextColor={Theme.textMuted}
                 returnKeyType="search"
                 clearButtonMode="while-editing"
