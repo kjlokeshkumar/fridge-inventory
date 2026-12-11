@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  ActivityIndicator,
   FlatList,
   Image,
   KeyboardAvoidingView,
@@ -20,6 +19,7 @@ import { type AppTheme, Fonts, HoverShadow, SoftShadow } from '@/constants/Theme
 import { AppIcon, type AppIconName } from '@/components/AppIcon';
 import { useMobileCopy } from '@/lib/i18n';
 import { StepOperationIcon } from '@/components/StepOperationIcon';
+import { TeaMasterLoader } from '@/components/TeaMasterLoader';
 import { getIngredientImageUri, getRecipeImageUri } from '@/lib/recipeImages';
 import {
   type DishFeedback,
@@ -131,7 +131,7 @@ function getUniqueStepOperations(steps: string[]): { icon: string; label: string
 }
 
 export default function RecipesScreen() {
-  const { lang, copy, theme } = useMobileCopy();
+  const { lang, vibe, copy, theme } = useMobileCopy();
   const styles = useMemo(() => createStyles(theme), [theme]);
   const [activeTab, setActiveTab] = useState<TopTab>('plan');
   const [dietMode, setDietMode] = useState<DietMode>('both');
@@ -365,8 +365,18 @@ export default function RecipesScreen() {
 
         {loading && recipes.length === 0 ? (
           <View style={styles.centered}>
-            <ActivityIndicator size="large" color={theme.teal} />
-            <Text style={styles.mutedText}>Loading Sourashtra recipes…</Text>
+            <TeaMasterLoader
+              theme={theme}
+              caption={
+                vibe === 'madurai'
+                  ? lang === 'Tamil'
+                    ? 'மதுரை மீட்டர் டீ ஆத்திக்கிட்டு இருக்கோம்…'
+                    : 'Meter tea aathikittu irukkom boss…'
+                  : lang === 'Tamil'
+                    ? 'சமையல் குறிப்புகள் தயாராகிறது…'
+                    : 'Brewing meter tea & recipes…'
+              }
+            />
           </View>
         ) : error && recipes.length === 0 ? (
           <View style={styles.centered}>
