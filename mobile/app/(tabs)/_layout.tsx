@@ -80,7 +80,7 @@ export default function TabLayout() {
                 borderRadius: 12,
                 backgroundColor: focused ? theme.tabBarActivePill : 'transparent',
               }}>
-              <AppIcon name="kitchen" size={24} dimmed={!focused} />
+              <AppIcon name="kitchen" size={28} dimmed={!focused} />
             </View>
           ),
         }}
@@ -97,7 +97,7 @@ export default function TabLayout() {
                 borderRadius: 12,
                 backgroundColor: focused ? theme.tabBarActivePill : 'transparent',
               }}>
-              <AppIcon name="scan" size={24} dimmed={!focused} />
+              <AppIcon name="scan" size={27} dimmed={!focused} />
             </View>
           ),
         }}
@@ -114,7 +114,7 @@ export default function TabLayout() {
                 borderRadius: 12,
                 backgroundColor: focused ? theme.tabBarActivePill : 'transparent',
               }}>
-              <AppIcon name="recipes" size={24} dimmed={!focused} />
+              <AppIcon name="recipes" size={28} dimmed={!focused} />
             </View>
           ),
         }}

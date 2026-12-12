@@ -270,6 +270,10 @@ export default function KitchenScreen() {
       const message = err instanceof Error ? err.message : 'Unable to load kitchen inventory.';
       if ((err instanceof ApiError && err.status === 401) || /authentication required/i.test(message)) {
         setAuthRequired(true);
+        setInventory([]);
+        setAlerts([]);
+        setWeeklyPlan([]);
+        setToBuyItems([]);
         setErrorMsg('');
       } else {
         setErrorMsg(message);
