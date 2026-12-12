@@ -1,5 +1,5 @@
-import { Link, Tabs } from 'expo-router';
-import { Image, Pressable, Text, View } from 'react-native';
+import { router, Tabs } from 'expo-router';
+import { Image, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppIcon, ProfileBadge } from '@/components/AppIcon';
@@ -9,19 +9,19 @@ import { setAppVibe, useMobileCopy } from '@/lib/i18n';
 
 function BrandHeaderTitle({ theme, isMadurai }: { theme: AppTheme; isMadurai: boolean }) {
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
       <Image
         source={require('@/assets/images/icon.png')}
         style={{
-          width: 26,
-          height: 26,
-          borderRadius: 6,
-          borderWidth: isMadurai ? 1.5 : 0,
-          borderColor: theme.accentGold,
+          width: 36,
+          height: 36,
+          borderRadius: 9,
+          borderWidth: isMadurai ? 1.5 : 1,
+          borderColor: isMadurai ? theme.rickshawYellow : theme.accentGold,
         }}
         resizeMode="cover"
       />
-      <Text style={{ fontSize: 23, fontFamily: Fonts.headingBold, letterSpacing: 0.3, color: theme.textMain }}>
+      <Text style={{ fontSize: 24, fontFamily: Fonts.headingBold, letterSpacing: 0.3, color: theme.textMain }}>
         Sourashtra <Text style={{ color: theme.teal, fontFamily: Fonts.headingBold }}>Chef</Text>
       </Text>
       {isMadurai && (
@@ -55,75 +55,18 @@ export default function TabLayout() {
           paddingTop: 6,
         },
         tabBarLabelStyle: {
-          fontSize: 12,
+          fontSize: 10.5,
           fontFamily: Fonts.semibold,
         },
         headerStyle: {
           backgroundColor: theme.headerBg,
         },
         headerTintColor: theme.textMain,
+        headerTitleAlign: 'center',
         headerTitle: () => <BrandHeaderTitle theme={theme} isMadurai={isMadurai} />,
         sceneStyle: {
           backgroundColor: theme.bgMain,
         },
-        headerRightContainerStyle: {
-          paddingRight: 16,
-        },
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            {isMadurai && (
-              <Pressable
-                onPress={() => {
-                  void setAppVibe('classic');
-                }}
-                accessibilityLabel="Madurai Comedy theme active. Tap to switch back to Classic 3D."
-                style={({ pressed }) => ({
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  gap: 5,
-                  backgroundColor: theme.sareeMaroon,
-                  borderWidth: 1.5,
-                  borderColor: theme.rickshawYellow,
-                  paddingHorizontal: 8,
-                  paddingVertical: 4,
-                  borderRadius: 999,
-                  opacity: pressed ? 0.75 : 1,
-                })}>
-                <View
-                  style={{
-                    width: 7,
-                    height: 7,
-                    borderRadius: 3.5,
-                    backgroundColor: theme.rickshawYellow,
-                  }}
-                />
-                <Text
-                  style={{
-                    fontSize: 11,
-                    fontFamily: Fonts.bold,
-                    color: theme.rickshawYellow,
-                  }}>
-                  🎨 Theme: Madurai ✕
-                </Text>
-              </Pressable>
-            )}
-            <Link href="/modal" asChild>
-              <Pressable
-                accessibilityLabel="Account & Settings"
-                style={({ pressed }) => ({
-                  padding: 2,
-                  borderRadius: 20,
-                  opacity: pressed ? 0.7 : 1,
-                })}>
-                <ProfileBadge
-                  size={34}
-                  bgColor={isMadurai ? theme.sareeMaroon : '#1F1A17'}
-                  borderColor={isMadurai ? theme.rickshawYellow : '#D97706'}
-                />
-              </Pressable>
-            </Link>
-          </View>
-        ),
       }}>
       <Tabs.Screen
         name="index"
@@ -227,6 +170,59 @@ export default function TabLayout() {
                 EN
               </Text>
             </View>
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="theme-toggle"
+        listeners={{
+          tabPress: (e) => {
+            e.preventDefault();
+            const nextVibe = isMadurai ? 'classic' : 'madurai';
+            void setAppVibe(nextVibe);
+            trackUserEvent('theme_selected', { vibe: nextVibe, source: 'tab_bar' });
+          },
+        }}
+        options={{
+          title: isMadurai ? 'Madurai' : 'Classic',
+          tabBarAccessibilityLabel: 'Switch between Classic 3D and Madurai Comedy theme',
+          tabBarIcon: () => (
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 3,
+                paddingHorizontal: 7,
+                paddingVertical: 5,
+                borderRadius: 10,
+                borderWidth: 1,
+                borderColor: isMadurai ? theme.rickshawYellow : theme.accentGold,
+                backgroundColor: isMadurai ? theme.sareeMaroon : theme.tabBarActivePill,
+              }}>
+              <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: isMadurai ? theme.rickshawYellow : '#266972' }} />
+              <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: isMadurai ? '#FFFFFF' : theme.accentGold }} />
+              <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: isMadurai ? theme.gopuramTeal : '#FAF4E8' }} />
+            </View>
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        listeners={{
+          tabPress: (e) => {
+            e.preventDefault();
+            router.push('/modal');
+          },
+        }}
+        options={{
+          title: 'Account',
+          tabBarAccessibilityLabel: 'Open Account and Settings',
+          tabBarIcon: () => (
+            <ProfileBadge
+              size={24}
+              bgColor={isMadurai ? theme.sareeMaroon : '#1F1A17'}
+              borderColor={isMadurai ? theme.rickshawYellow : '#D97706'}
+            />
           ),
         }}
       />
