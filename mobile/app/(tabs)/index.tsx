@@ -1518,6 +1518,7 @@ const createStyles = (Theme: AppTheme) =>
     fontSize: 12,
     fontWeight: '700',
     color: Theme.textMain,
+    textAlign: 'center',
   },
   topTabTextActive: {
     color: '#FFFFFF',
@@ -1553,6 +1554,7 @@ const createStyles = (Theme: AppTheme) =>
     fontSize: 14,
     fontWeight: '700',
     color: Theme.textMuted,
+    textAlign: 'center',
   },
   subTabTextActive: {
     color: '#FFFFFF',

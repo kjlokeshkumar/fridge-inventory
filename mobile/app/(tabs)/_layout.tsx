@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppIcon, ProfileBadge } from '@/components/AppIcon';
 import { AppTheme, Fonts } from '@/constants/Theme';
+import { setLanguage, trackUserEvent } from '@/lib/api';
 import { setAppVibe, useMobileCopy } from '@/lib/i18n';
 
 function BrandHeaderTitle({ theme, isMadurai }: { theme: AppTheme; isMadurai: boolean }) {
@@ -37,7 +38,7 @@ function BrandHeaderTitle({ theme, isMadurai }: { theme: AppTheme; isMadurai: bo
 export default function TabLayout() {
   const insets = useSafeAreaInsets();
   const bottomPad = Math.max(insets.bottom, 12) + 8;
-  const { copy, vibe, theme } = useMobileCopy();
+  const { lang, copy, vibe, theme } = useMobileCopy();
   const isMadurai = vibe === 'madurai';
 
   return (
@@ -102,7 +103,7 @@ export default function TabLayout() {
                     fontFamily: Fonts.bold,
                     color: theme.rickshawYellow,
                   }}>
-                  Madurai ✕
+                  🎨 Theme: Madurai ✕
                 </Text>
               </Pressable>
             )}
@@ -171,6 +172,60 @@ export default function TabLayout() {
                 backgroundColor: focused ? theme.tabBarActivePill : 'transparent',
               }}>
               <AppIcon name="recipes" size={24} dimmed={!focused} />
+            </View>
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="lang"
+        listeners={{
+          tabPress: (e) => {
+            e.preventDefault();
+            const nextLang = lang === 'Tamil' ? 'English' : 'Tamil';
+            void setLanguage(nextLang);
+            trackUserEvent('language_selected', { language: nextLang, source: 'tab_bar' });
+          },
+        }}
+        options={{
+          title: lang === 'Tamil' ? 'தமிழ்' : 'English',
+          tabBarAccessibilityLabel: 'Switch between Tamil and English',
+          tabBarIcon: () => (
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 3,
+                paddingHorizontal: 7,
+                paddingVertical: 3,
+                borderRadius: 10,
+                borderWidth: 1,
+                borderColor: isMadurai ? theme.rickshawYellow : theme.accentGold,
+                backgroundColor: theme.tabBarActivePill,
+              }}>
+              <Text
+                style={{
+                  fontSize: 11,
+                  fontFamily: Fonts.bold,
+                  color: lang === 'Tamil' ? theme.tabBarActiveText : theme.tabBarInactiveText,
+                }}>
+                த
+              </Text>
+              <Text
+                style={{
+                  fontSize: 10,
+                  fontFamily: Fonts.regular,
+                  color: theme.tabBarInactiveText,
+                }}>
+                /
+              </Text>
+              <Text
+                style={{
+                  fontSize: 11,
+                  fontFamily: Fonts.bold,
+                  color: lang === 'English' ? theme.tabBarActiveText : theme.tabBarInactiveText,
+                }}>
+                EN
+              </Text>
             </View>
           ),
         }}

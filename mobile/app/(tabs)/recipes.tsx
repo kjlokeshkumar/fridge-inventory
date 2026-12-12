@@ -1018,6 +1018,7 @@ const createStyles = (Theme: AppTheme) =>
     flex: 1,
     minHeight: 44,
     borderRadius: 8,
+    paddingHorizontal: 6,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1028,6 +1029,7 @@ const createStyles = (Theme: AppTheme) =>
     fontSize: 15,
     fontWeight: '600',
     color: Theme.textMain,
+    textAlign: 'center',
   },
   segmentTextActive: {
     color: '#FFFFFF',
