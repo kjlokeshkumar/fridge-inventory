@@ -8,9 +8,9 @@ interface TeaMasterLoaderProps {
 }
 
 /**
- * Animated Madurai "Tea Shop Anna" Meter-Tea (Aathu Tea) loader:
- * Alternately lifts the left and right stainless-steel tumblers high,
- * pouring a steaming frothy tea stream from one cup to the other.
+ * Animated Meter-Tea (Aathu Tea) loader:
+ * Alternately raises one stainless-steel tea pot high above the other,
+ * pouring a tall steaming stream straight into the lower pot with frothy splash.
  */
 export function TeaMasterLoader({ theme, caption }: TeaMasterLoaderProps) {
   const cycle = useRef(new Animated.Value(0)).current;
@@ -19,8 +19,8 @@ export function TeaMasterLoader({ theme, caption }: TeaMasterLoaderProps) {
     const loop = Animated.loop(
       Animated.timing(cycle, {
         toValue: 1,
-        duration: 2200,
-        easing: Easing.inOut(Easing.ease),
+        duration: 2600,
+        easing: Easing.inOut(Easing.cubic),
         useNativeDriver: true,
       })
     );
@@ -28,48 +28,62 @@ export function TeaMasterLoader({ theme, caption }: TeaMasterLoaderProps) {
     return () => loop.stop();
   }, [cycle]);
 
-  // Left tumbler: high + tilted during 0.08..0.42, low during 0.52..0.92
+  // Phase 1 (0.05..0.45): Left pot rises high & pours right into Right pot
+  // Phase 2 (0.55..0.95): Right pot rises high & pours left into Left pot
   const leftY = cycle.interpolate({
-    inputRange: [0, 0.14, 0.4, 0.52, 0.88, 1],
-    outputRange: [8, -42, -42, 10, 10, 8],
+    inputRange: [0, 0.14, 0.42, 0.54, 0.9, 1],
+    outputRange: [0, -74, -74, 4, 4, 0],
+  });
+  const leftX = cycle.interpolate({
+    inputRange: [0, 0.14, 0.42, 0.54, 0.9, 1],
+    outputRange: [0, 12, 12, 0, 0, 0],
   });
   const leftRotate = cycle.interpolate({
-    inputRange: [0, 0.14, 0.4, 0.52, 1],
-    outputRange: ['0deg', '42deg', '42deg', '0deg', '0deg'],
+    inputRange: [0, 0.14, 0.42, 0.52, 1],
+    outputRange: ['0deg', '58deg', '58deg', '0deg', '0deg'],
   });
 
-  // Right tumbler: low during 0..0.48, high + tilted during 0.58..0.90
   const rightY = cycle.interpolate({
-    inputRange: [0, 0.46, 0.6, 0.86, 1],
-    outputRange: [10, 10, -42, -42, 10],
+    inputRange: [0, 0.46, 0.62, 0.9, 1],
+    outputRange: [4, 4, -74, -74, 4],
+  });
+  const rightX = cycle.interpolate({
+    inputRange: [0, 0.46, 0.62, 0.9, 1],
+    outputRange: [0, 0, -12, -12, 0],
   });
   const rightRotate = cycle.interpolate({
-    inputRange: [0, 0.46, 0.6, 0.86, 1],
-    outputRange: ['0deg', '0deg', '-42deg', '-42deg', '0deg'],
+    inputRange: [0, 0.46, 0.62, 0.9, 1],
+    outputRange: ['0deg', '0deg', '-58deg', '-58deg', '0deg'],
   });
 
-  // Pouring stream from Left -> Right
-  const leftPourOpacity = cycle.interpolate({
-    inputRange: [0, 0.12, 0.18, 0.38, 0.44, 1],
+  // Left -> Right tall tea stream (aligned from tilted left pot lip down into right pot)
+  const leftStreamOpacity = cycle.interpolate({
+    inputRange: [0, 0.12, 0.17, 0.39, 0.44, 1],
     outputRange: [0, 0, 1, 1, 0, 0],
   });
+  const leftStreamScaleY = cycle.interpolate({
+    inputRange: [0, 0.12, 0.2, 0.39, 0.44, 1],
+    outputRange: [0.1, 0.1, 1, 1, 0.1, 0.1],
+  });
 
-  // Pouring stream from Right -> Left
-  const rightPourOpacity = cycle.interpolate({
-    inputRange: [0, 0.56, 0.62, 0.84, 0.9, 1],
+  // Right -> Left tall tea stream (aligned from tilted right pot lip down into left pot)
+  const rightStreamOpacity = cycle.interpolate({
+    inputRange: [0, 0.6, 0.65, 0.87, 0.92, 1],
     outputRange: [0, 0, 1, 1, 0, 0],
   });
-
-  // Subtle shoulder sway for Tea Master Anna
-  const annaSway = cycle.interpolate({
-    inputRange: [0, 0.25, 0.5, 0.75, 1],
-    outputRange: ['0deg', '-5deg', '0deg', '5deg', '0deg'],
+  const rightStreamScaleY = cycle.interpolate({
+    inputRange: [0, 0.6, 0.68, 0.87, 0.92, 1],
+    outputRange: [0.1, 0.1, 1, 1, 0.1, 0.1],
   });
 
-  // Rising steam bob
-  const steamY = cycle.interpolate({
-    inputRange: [0, 0.5, 1],
-    outputRange: [0, -8, 0],
+  // Froth splash pulse on the receiving pot
+  const rightFrothScale = cycle.interpolate({
+    inputRange: [0, 0.16, 0.3, 0.42, 1],
+    outputRange: [0.75, 1.12, 1.24, 0.8, 0.75],
+  });
+  const leftFrothScale = cycle.interpolate({
+    inputRange: [0, 0.64, 0.78, 0.9, 1],
+    outputRange: [0.75, 1.12, 1.24, 0.8, 0.75],
   });
 
   return (
@@ -83,73 +97,91 @@ export function TeaMasterLoader({ theme, caption }: TeaMasterLoaderProps) {
           },
         ]}
       >
-        {/* Tea Master Anna silhouette & towel */}
+        {/* Subtle warm Madurai stall backdrop glow */}
+        <View style={[styles.backdropGlow, { backgroundColor: theme.bgStrip }]} />
+
+        {/* Tall Stream: Left High Pot -> Right Low Pot */}
         <Animated.View
           style={[
-            styles.annaWrap,
-            { transform: [{ rotate: annaSway }] },
+            styles.teaStream,
+            styles.streamToRight,
+            {
+              opacity: leftStreamOpacity,
+              transform: [{ rotate: '-10deg' }, { scaleY: leftStreamScaleY }],
+            },
           ]}
         >
-          <View style={[styles.annaHead, { backgroundColor: '#6B3F2A' }]}>
-            <View style={styles.annaMustache} />
-          </View>
-          <View style={[styles.annaBody, { backgroundColor: theme.teal }]}>
-            <View style={[styles.annaTowel, { backgroundColor: '#FFFDF6' }]} />
-          </View>
+          <View style={styles.teaStreamCore} />
         </Animated.View>
 
-        {/* Left -> Right Tea Stream */}
+        {/* Tall Stream: Right High Pot -> Left Low Pot */}
         <Animated.View
           style={[
-            styles.pourStream,
-            styles.pourLeftToRight,
-            { opacity: leftPourOpacity },
-          ]}
-        />
-
-        {/* Right -> Left Tea Stream */}
-        <Animated.View
-          style={[
-            styles.pourStream,
-            styles.pourRightToLeft,
-            { opacity: rightPourOpacity },
-          ]}
-        />
-
-        {/* Steam wisps */}
-        <Animated.Text
-          style={[
-            styles.steamText,
-            { transform: [{ translateY: steamY }] },
+            styles.teaStream,
+            styles.streamToLeft,
+            {
+              opacity: rightStreamOpacity,
+              transform: [{ rotate: '10deg' }, { scaleY: rightStreamScaleY }],
+            },
           ]}
         >
-          ♨️
-        </Animated.Text>
+          <View style={styles.teaStreamCore} />
+        </Animated.View>
 
-        {/* Left & Right Stainless Steel Tumblers */}
-        <View style={styles.tumblersRow}>
+        {/* Two Stainless Steel Tea Pots */}
+        <View style={styles.potsRow}>
+          {/* Left Pot */}
           <Animated.View
             style={[
-              styles.tumbler,
+              styles.potWrap,
               {
-                transform: [{ translateY: leftY }, { rotate: leftRotate }],
+                transform: [
+                  { translateX: leftX },
+                  { translateY: leftY },
+                  { rotate: leftRotate },
+                ],
               },
             ]}
           >
-            <View style={styles.tumblerRim} />
-            <View style={styles.teaFill} />
+            <View style={styles.potHandleLeft} />
+            <View style={styles.potBody}>
+              <View style={styles.potRim} />
+              <View style={styles.potHighlight} />
+              <Animated.View
+                style={[
+                  styles.potFroth,
+                  { transform: [{ scaleX: leftFrothScale }] },
+                ]}
+              />
+              <View style={styles.potTea} />
+            </View>
           </Animated.View>
 
+          {/* Right Pot */}
           <Animated.View
             style={[
-              styles.tumbler,
+              styles.potWrap,
               {
-                transform: [{ translateY: rightY }, { rotate: rightRotate }],
+                transform: [
+                  { translateX: rightX },
+                  { translateY: rightY },
+                  { rotate: rightRotate },
+                ],
               },
             ]}
           >
-            <View style={styles.tumblerRim} />
-            <View style={styles.teaFill} />
+            <View style={styles.potBody}>
+              <View style={styles.potRim} />
+              <View style={styles.potHighlight} />
+              <Animated.View
+                style={[
+                  styles.potFroth,
+                  { transform: [{ scaleX: rightFrothScale }] },
+                ]}
+              />
+              <View style={styles.potTea} />
+            </View>
+            <View style={styles.potHandleRight} />
           </Animated.View>
         </View>
       </View>
@@ -167,9 +199,9 @@ const styles = StyleSheet.create({
     gap: 14,
   },
   stage: {
-    width: 172,
-    height: 144,
-    borderRadius: 24,
+    width: 184,
+    height: 168,
+    borderRadius: 26,
     borderWidth: 1.5,
     alignItems: 'center',
     justifyContent: 'flex-end',
@@ -177,95 +209,109 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     ...SoftShadow,
   },
-  annaWrap: {
+  backdropGlow: {
     position: 'absolute',
-    top: 12,
-    alignItems: 'center',
-    opacity: 0.92,
+    width: 136,
+    height: 136,
+    borderRadius: 68,
+    top: 16,
+    opacity: 0.45,
   },
-  annaHead: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'flex-end',
-    paddingBottom: 4,
-  },
-  annaMustache: {
-    width: 14,
-    height: 3,
-    borderRadius: 2,
-    backgroundColor: '#1E120D',
-  },
-  annaBody: {
-    width: 44,
-    height: 26,
-    borderTopLeftRadius: 14,
-    borderTopRightRadius: 14,
-    marginTop: 2,
-    overflow: 'hidden',
-    alignItems: 'flex-end',
-  },
-  annaTowel: {
-    width: 11,
-    height: 26,
-    marginRight: 5,
-    opacity: 0.95,
-  },
-  steamText: {
-    position: 'absolute',
-    bottom: 46,
-    fontSize: 16,
-    opacity: 0.75,
-  },
-  tumblersRow: {
+  potsRow: {
     flexDirection: 'row',
     alignItems: 'flex-end',
     justifyContent: 'space-between',
-    width: 96,
+    width: 118,
   },
-  tumbler: {
-    width: 24,
-    height: 30,
-    borderBottomLeftRadius: 6,
-    borderBottomRightRadius: 6,
-    borderTopLeftRadius: 2,
-    borderTopRightRadius: 2,
-    backgroundColor: '#D1D5DB',
+  potWrap: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  potBody: {
+    width: 36,
+    height: 44,
+    borderTopLeftRadius: 4,
+    borderTopRightRadius: 4,
+    borderBottomLeftRadius: 12,
+    borderBottomRightRadius: 12,
+    backgroundColor: '#E5E7EB',
     borderWidth: 1.5,
     borderColor: '#6B7280',
     overflow: 'hidden',
     justifyContent: 'flex-end',
   },
-  tumblerRim: {
+  potRim: {
     position: 'absolute',
     top: 0,
-    left: 0,
-    right: 0,
-    height: 4,
-    backgroundColor: '#F3F4F6',
+    left: -2,
+    right: -2,
+    height: 5,
+    backgroundColor: '#F9FAFB',
+    borderBottomWidth: 1,
+    borderBottomColor: '#9CA3AF',
   },
-  teaFill: {
-    height: 16,
-    backgroundColor: '#B45309',
-    borderTopWidth: 2,
-    borderTopColor: '#FDE68A',
-  },
-  pourStream: {
+  potHighlight: {
     position: 'absolute',
-    bottom: 24,
+    top: 6,
+    bottom: 4,
+    left: 5,
     width: 5,
-    height: 62,
     borderRadius: 3,
-    backgroundColor: '#D97706',
-    borderLeftWidth: 1.5,
-    borderLeftColor: '#FEF3C7',
+    backgroundColor: 'rgba(255, 255, 255, 0.65)',
+    zIndex: 2,
   },
-  pourLeftToRight: {
-    transform: [{ rotate: '-28deg' }],
+  potFroth: {
+    height: 6,
+    backgroundColor: '#FEF3C7',
+    borderTopLeftRadius: 4,
+    borderTopRightRadius: 4,
   },
-  pourRightToLeft: {
-    transform: [{ rotate: '28deg' }],
+  potTea: {
+    height: 18,
+    backgroundColor: '#B45309',
+  },
+  potHandleLeft: {
+    width: 8,
+    height: 20,
+    borderTopLeftRadius: 6,
+    borderBottomLeftRadius: 6,
+    borderWidth: 2,
+    borderRightWidth: 0,
+    borderColor: '#6B7280',
+    marginRight: -1,
+  },
+  potHandleRight: {
+    width: 8,
+    height: 20,
+    borderTopRightRadius: 6,
+    borderBottomRightRadius: 6,
+    borderWidth: 2,
+    borderLeftWidth: 0,
+    borderColor: '#6B7280',
+    marginLeft: -1,
+  },
+  teaStream: {
+    position: 'absolute',
+    top: 56,
+    width: 7,
+    height: 82,
+    borderRadius: 4,
+    backgroundColor: '#C26D23',
+    alignItems: 'center',
+    overflow: 'hidden',
+    zIndex: 1,
+  },
+  teaStreamCore: {
+    width: 2.5,
+    height: '100%',
+    backgroundColor: '#FDE68A',
+    opacity: 0.9,
+  },
+  streamToRight: {
+    right: 52,
+  },
+  streamToLeft: {
+    left: 52,
   },
   caption: {
     fontSize: 16,
