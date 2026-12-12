@@ -7,6 +7,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
+  Alert,
   Image,
   KeyboardAvoidingView,
   Platform,
@@ -24,6 +25,7 @@ import {
   type AuthUser,
   type SpiceLevel,
   API_BASE_URL,
+  deleteAccount,
   fetchProfiles,
   fetchSession,
   getLanguage,
@@ -330,6 +332,35 @@ export default function ModalScreen() {
     }
   }
 
+  function handleDeleteAccount() {
+    Alert.alert(
+      'Delete Account?',
+      'This will permanently delete your account, kitchen inventory, and saved preferences. This cannot be undone.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Delete Account',
+          style: 'destructive',
+          onPress: async () => {
+            setSubmitting(true);
+            setError(null);
+            setNotice(null);
+            try {
+              await deleteAccount();
+              setUser(null);
+              setProfileId(null);
+              setNotice('Your account and data have been permanently deleted.');
+            } catch (err) {
+              setError(err instanceof Error ? err.message : 'Failed to delete account.');
+            } finally {
+              setSubmitting(false);
+            }
+          },
+        },
+      ]
+    );
+  }
+
   const handleUpdateHousehold = async (nextSize: number) => {
     const clamped = Math.max(1, Math.min(12, nextSize));
     setHouseholdSize(clamped);
@@ -419,6 +450,16 @@ export default function ModalScreen() {
                 ) : (
                   <Text style={styles.signOutText}>Sign Out</Text>
                 )}
+              </Pressable>
+              <Pressable
+                onPress={handleDeleteAccount}
+                disabled={submitting}
+                style={({ pressed }) => [
+                  styles.deleteAccountButton,
+                  (pressed || submitting) && styles.pressed,
+                ]}
+                accessibilityLabel="Delete Account">
+                <Text style={styles.deleteAccountText}>Delete Account</Text>
               </Pressable>
             </View>
           ) : (
@@ -685,6 +726,19 @@ const createStyles = (Theme: AppTheme) =>
     fontSize: 15,
     fontWeight: '600',
     color: Theme.danger,
+  },
+  deleteAccountButton: {
+    height: 40,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 2,
+  },
+  deleteAccountText: {
+    fontSize: 13,
+    fontFamily: Fonts.bold,
+    color: Theme.danger,
+    textDecorationLine: 'underline',
   },
   form: {
     gap: 12,

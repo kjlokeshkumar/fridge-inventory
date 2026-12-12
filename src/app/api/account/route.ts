@@ -25,6 +25,12 @@ export async function DELETE(request: Request) {
       deleted_profiles AS (
         DELETE FROM profiles WHERE "userId" = ${user.id} RETURNING id
       ),
+      deleted_feedback AS (
+        DELETE FROM user_dish_feedback WHERE "userId" = ${user.id} RETURNING id
+      ),
+      deleted_events AS (
+        DELETE FROM user_events WHERE "userId" = ${user.id} RETURNING id
+      ),
       deleted_user AS (
         DELETE FROM users WHERE id = ${user.id} RETURNING id
       )

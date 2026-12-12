@@ -55,7 +55,7 @@ export async function DELETE(req: NextRequest) {
     const itemId = Number(body.id);
     if (!Number.isSafeInteger(itemId) || itemId <= 0) return NextResponse.json({ error: 'ID required' }, { status: 400 });
 
-    const result = await db`DELETE FROM inventory WHERE id = ${itemId} AND "userId" = ${user.id}`;
+    const result = await db`DELETE FROM inventory WHERE id = ${itemId} AND "userId" = ${user.id} RETURNING id`;
 
     if (result.length > 0) return NextResponse.json({ success: true, id: itemId });
     return NextResponse.json({ error: 'Item not found.' }, { status: 404 });

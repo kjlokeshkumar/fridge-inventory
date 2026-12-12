@@ -154,6 +154,14 @@ export const logoutAccount = async () => {
   return res;
 };
 
+export const deleteAccount = async () => {
+  const res = await apiFetch<{ success: boolean }>('/api/account', {
+    method: 'DELETE',
+  });
+  notifyAuthChanged();
+  return res;
+};
+
 export const fetchInventory = (lang = 'English') =>
   apiFetch<{ items: InventoryItem[] }>(`/api/inventory?lang=${encodeURIComponent(lang)}`);
 
