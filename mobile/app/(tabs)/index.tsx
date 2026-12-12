@@ -725,12 +725,10 @@ export default function KitchenScreen() {
         <Pressable
           onPress={() => void handleMoveToStorage(item, target)}
           disabled={busy}
-          style={({ pressed }) => [styles.moveBtn, pressed && styles.pressed]}
+          style={({ pressed }) => [styles.touch44, styles.moveBtn, pressed && styles.pressed]}
           accessibilityLabel={`Move ${item.name} to ${target === 'pantry' ? 'Pantry' : 'Fridge'}`}
         >
-          <Text style={styles.moveBtnText}>
-            {target === 'pantry' ? copy.toPantry : copy.toFridge}
-          </Text>
+          <AppIcon name={target === 'pantry' ? 'pantry' : 'fridge'} size={20} />
         </Pressable>
 
         <Pressable
@@ -1515,8 +1513,8 @@ const createStyles = (Theme: AppTheme) =>
     fontWeight: '800',
   },
   topTabLabel: {
-    fontSize: 12,
-    fontWeight: '700',
+    fontSize: 16,
+    fontFamily: Fonts.heading,
     color: Theme.textMain,
     textAlign: 'center',
   },
@@ -1570,10 +1568,11 @@ const createStyles = (Theme: AppTheme) =>
   },
   searchInput: {
     flex: 1,
-    fontSize: 16,
+    fontSize: 14,
+    fontFamily: Fonts.regular,
     color: Theme.textMain,
-    minHeight: 44,
-    paddingVertical: 8,
+    minHeight: 42,
+    paddingVertical: 6,
   },
   clearSearchBtn: {
     minWidth: 36,
@@ -1593,7 +1592,8 @@ const createStyles = (Theme: AppTheme) =>
   },
   customInput: {
     flex: 1,
-    fontSize: 16,
+    fontSize: 14,
+    fontFamily: Fonts.regular,
     color: Theme.textMain,
     backgroundColor: Theme.bgCard,
     borderRadius: 10,
@@ -1744,8 +1744,8 @@ const createStyles = (Theme: AppTheme) =>
     gap: 6,
   },
   itemTitle: {
-    fontSize: 17,
-    fontFamily: Fonts.bold,
+    fontSize: 14,
+    fontFamily: Fonts.semibold,
     color: Theme.textMain,
   },
   expiryPill: {
@@ -1870,14 +1870,10 @@ const createStyles = (Theme: AppTheme) =>
     color: Theme.textMuted,
   },
   moveBtn: {
-    minHeight: 44,
-    paddingHorizontal: 10,
     borderRadius: 10,
     backgroundColor: Theme.tealLight,
     borderWidth: 1,
     borderColor: Theme.border,
-    alignItems: 'center',
-    justifyContent: 'center',
     ...SoftShadow,
   },
   moveBtnText: {
